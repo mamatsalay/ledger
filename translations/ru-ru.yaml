@@ -1,0 +1,964 @@
+ledger:
+  extension-name: Финансы
+common:
+  ledger: Финансы
+  overview: Обзор
+  transactions: Операции
+  unauthorized-access: У вас нет доступа к этому разделу.
+resource:
+  account: Счёт учёта
+  accounts: Счета учёта
+  invoice: Счёт
+  invoices: Счета
+  invoice-template: Шаблон счёта
+  invoice-templates: Шаблоны счетов
+  journal: Проводка
+  journal-entries: Проводки
+  transaction: Операция
+  transactions: Операции
+  wallet: Кошелёк
+  wallets: Кошельки
+  gateway: Платёжный сервис
+  gateways: Платёжные сервисы
+  wallet-transaction: Операция кошелька
+  wallet-transactions: Операции кошелька
+column:
+  id: ID
+  number: Номер
+  name: Название
+  code: Код
+  type: Тип
+  status: Статус
+  direction: Направление
+  description: Описание
+  date: Дата
+  created-at: Создано
+  updated-at: Обновлено
+  amount: Сумма
+  balance: Остаток
+  balance-after: Остаток после
+  total: Итого
+  net-amount: Сумма за вычетом комиссии
+  fee: Комиссия
+  tax: Налог
+  currency: Валюта
+  gateway: Платёжный сервис
+  payment-method: Способ оплаты
+  reference: Основание
+  memo: Комментарий
+  period: Период
+  settled-at: Зачислено
+  failure-reason: Причина ошибки
+  due-date: Оплатить до
+  issued-at: Выставлен
+  invoice-date: Дата счёта
+  customer: Клиент
+  debit-account: Счёт дебета
+  credit-account: Счёт кредита
+  source: Источник
+  driver: Водитель
+  environment: Режим
+  default: По умолчанию
+  owner: Владелец
+  payer: Плательщик
+  payee: Получатель
+  frozen: Заморожен
+  orientation: Ориентация
+menu:
+  dashboard: Панель управления
+  billing: Счета и оплата
+  invoices: Счета
+  payments: Платежи
+  wallets: Кошельки
+  gateways: Платёжные сервисы
+  accounting: Бухгалтерия
+  chart-of-accounts: План счетов
+  journal-entries: Проводки
+  general-ledger: Главная книга
+  reports: Отчёты
+  income-statement: Отчёт о прибыли
+  balance-sheet: Баланс
+  trial-balance: Оборотная ведомость
+  cash-flow: Движение денег
+  ar-aging: Долги клиентов по срокам
+  wallet-summary: Сводка по кошелькам
+  settings: Настройки
+  invoice-settings: Настройки счетов
+  payment-settings: Настройки оплаты
+  accounting-settings: Настройки бухгалтерии
+  extensions: Расширения
+invoice:
+  no-transactions: По этому счёту операций нет.
+  canvas:
+    none-yet: Счетов пока нет
+    none-yet-note: Выставьте счёт за выполненный заказ или создайте его с нуля.
+    view: Вид
+    list: Список
+    todo: К выполнению
+    aging: По срокам
+    any-date: Любая дата
+    created-in: Создан в
+    new-invoice: Новый счёт
+    figures: Сколько должны
+    outstanding: Не оплачено
+    overdue: Просрочено
+    due-soon: Оплата в ближайшие 7 дней
+    drafts: Черновики
+    paid: Оплачено
+    paid-in: Оплачено за {month}
+    paid-this-month: Оплачено в этом месяце
+    and-others: '{count, plural, one {ещё # в другой валюте} few {ещё # в других валютах} many {ещё # в других валютах} other {ещё # в других валютах}}'
+    invoice: Счёт
+    customer: Клиент
+    due: Срок
+    amount: Сумма
+    document: Счёт {number}
+    order-deleted: '{order} (заказ удалён)'
+    the-customer: Этот клиент
+    send: Отправить счёт
+    send-reminder: Отправить напоминание
+    sent-to: Счёт {number} отправлен на {email}
+    marked-sent: Счёт {number} отмечен как отправленный
+    bill-to: Кому
+    issued: Выставлен
+    total: Итого
+    notes: Примечания
+    terms: Условия
+    order: Заказ
+    description: Описание
+    qty: Кол-во
+    rate: Цена
+    subtotal: Подытог
+    tax: Налог
+    total-due: К оплате
+  list:
+    invoice: Счёт
+    customer: Клиент
+    order: Заказ
+    issued: Выставлен
+    due: Срок
+    amount: Сумма
+    owed: Долг
+    status: Статус
+    sent-on: Отправлен
+    viewed-on: Просмотрен
+    paid-on: Оплачен
+    created-on: Создан
+    currency: Валюта
+    select-customer: Выберите клиента
+    select-order: Выберите заказ
+    actions: Действия со счётом
+  sheet:
+    owed: долг
+    progress: На каком этапе счёт
+    beside: Открыть рядом со счётом
+    open: Открыть
+    send: Отправить
+    remind: Отправить напоминание
+    record-payment: Внести оплату
+    edit: Изменить
+    duplicate: Дублировать
+    bill-again: Выставить ещё раз
+    copy-link: Копировать ссылку для клиента
+    download: Скачать PDF
+    more: Ещё
+    correct: Исправить счёт
+    refund: Вернуть оплату
+    refunds: Посмотреть возвраты
+    mark-sent: Отметить отправленным
+    customer-page: Открыть страницу клиента
+    void: Аннулировать
+    delete: Удалить
+    void-title: Счёт аннулирован
+    void-on: Аннулирован {date}
+    late-title: Срок был {date}, {days, plural, one {# день} few {# дня} many {# дней} other {# дня}} назад
+    no-email-title: У клиента {customer} не указана почта
+    no-email-text: Укажите её при отправке или скопируйте ссылку на счёт и отправьте сами.
+    last-reminder: Последнее напоминание отправлено {date}.
+    no-customer-title: В счёте не указан клиент
+    no-customer-text: Прежде чем отправить счёт, откройте его и выберите клиента.
+    open-customer: Открыть клиента
+    lines: Позиции
+    no-lines: В счёте нет позиций.
+    price: Цена
+    credited: Корректировочные счета
+    sent-back: Возвращено
+    still-owed: Осталось оплатить
+    payments-and-credits: Оплаты и корректировки
+    no-payments: Оплат пока нет.
+    payments-failed: Не удалось загрузить оплаты.
+    loading: Загрузка…
+    date: Дата
+    what: Что
+    how: Как
+    from-credit: Использован аванс
+    orders: Заказы
+    send-receipt: Отправить квитанцию
+    a-payment: Оплата
+    a-refund: Возврат
+    a-credit: Корректировочный счёт
+    a-transaction: Операция
+    method: Способ
+    reference: Основание
+    payer: Кто оплатил
+    status: Статус
+    id: Операция
+    open-transaction: Открыть операцию
+    nothing-to-pay: Оплачивать нечего.
+    note: Примечание для клиента
+    issued: Выставлен
+    due: Срок
+    no-due-date: Нет
+    currency: Валюта
+    template: Шаблон
+    built-in: Встроенный
+    changed: Последнее изменение
+    document: Документ
+    payments: Платежи
+    activity: История
+  email:
+    title: Отправить {number}
+    reminder-title: Отправить напоминание
+    to: Кому
+    cc: Копия
+    add-cc: Добавить копию
+    cc-placeholder: Адреса разделяйте запятыми
+    save-address: Сохранить для клиента {customer}
+    subject-label: Тема
+    message-label: Сообщение
+    subject: Счёт {number} от {company}
+    reminder-subject: 'Напоминание: счёт {number} от {company}'
+    hello: Здравствуйте!
+    about: Направляем счёт {number} на сумму {amount}. Посмотреть и оплатить его можно по кнопке в этом письме.
+    about-due: Направляем счёт {number} на сумму {amount}, срок оплаты {due}. Посмотреть и оплатить его можно по кнопке в этом письме.
+    reminder: Счёт {number} на сумму {amount} ещё не оплачен. Если вы уже оплатили его, не обращайте внимания на это письмо.
+    reminder-due: 'Срок оплаты счёта {number} на сумму {amount}: {due}. Если вы уже оплатили его, не обращайте внимания на это письмо.'
+    reminder-late: Счёт {number} на сумму {amount} нужно было оплатить до {due}. Если вы уже оплатили его, не обращайте внимания на это письмо.
+    thanks: Спасибо,
+    attach: Приложить PDF
+    remind: Напоминать, если счёт не оплачен
+    remind-when: За 3 дня до срока, в день оплаты и через 7 дней после
+    test: Отправить мне пробное письмо
+    test-sent: Пробное письмо отправлено вам
+    send: Отправить
+    send-reminder: Отправить напоминание
+    again: Повторить
+    reminder-sent: Напоминание по счёту {number} отправлено на {email}
+    bad-address: Введите адрес полностью, например name@company.com.
+    bad-cc: Один из адресов указан не полностью.
+    not-sent: Письмо не отправлено
+    failed: При отправке произошла ошибка. Счёт не изменился.
+  activity:
+    created: Счёт создан
+    created-from: Счёт создан по заказу {order}
+    sent: Отправлен клиенту
+    sent-to: Отправлен на {email}
+    reminded: Напоминание отправлено на {email}
+    marked-sent: Отмечен отправленным без письма
+    receipt: Квитанция отправлена на {email}
+    statement: Включён в сводку, отправленную на {email}
+    credit-used: Использован аванс {amount} из {number}
+    copied: 'Копия: {emails}'
+    by: '{name}'
+    automatic: Автоматически
+    viewed: Клиент открыл счёт
+    voided: Аннулирован
+    paid: Получена оплата {amount}
+    refunded: Возвращено {amount}
+    credited: Выставлен корректировочный счёт {number} на {amount}
+  todo:
+    chase: Напомнить об оплате
+    chase-total: '{amount} просрочено'
+    chase-note: Срок оплаты прошёл
+    send: Отправить
+    send-note: Созданы, но не отправлены
+    bill: Выставить счёт
+    bill-note: Выполненные заказы без счёта
+    create-all: 'Создать все: {count}'
+    remind-both: Напомнить обоим
+    remind-all: 'Напомнить всем: {count}'
+    reminded: напомнили {date}
+    never-reminded: ещё не напоминали
+    no-invoice: Нет счёта
+    delivered: Доставлен {date}
+    not-billable: Не выставлять
+    create-invoice: Создать счёт
+    set-aside: '{order} убран из заказов, по которым нужен счёт.'
+    undo: Отменить
+    wait: Ожидают оплаты
+    wait-total: '{amount}, срок ещё не наступил'
+    wait-note: Срок не наступил
+    record-payment: Внести оплату
+    remind: Напомнить
+    edit: Изменить
+    draft-since: Черновик с {date}
+    no-due-date: Без срока оплаты
+    due-today: Срок сегодня
+    due: Срок {date}
+    part-paid: '{amount} оплачено'
+    opened: открыт {date}
+    not-opened: ещё не открыт
+    no-customer: Нет клиента
+    no-order: Нет заказа
+    nothing: Всё сделано
+    nothing-note: По всем выполненным заказам выставлены счета. Нет просроченных, неотправленных и неоплаченных счетов.
+    left: '{count, plural, one {Ещё # счёт} few {Ещё # счёта} many {Ещё # счетов} other {Ещё # счёта}} в списке.'
+    failed: Не удалось загрузить счета.
+    retry: Повторить
+  form:
+    edit-title: Изменить {number}
+    bill-to: Кому
+    choose-customer: Выберите клиента
+    no-email: Нет почты
+    optional: Необязательно
+    none: Нет
+    search-order: Номер заказа
+    dates: Даты
+    pick-day: Выберите день
+    pay-within: Срок оплаты
+    on-receipt: При получении
+    days: '{count, plural, one {# день} few {# дня} many {# дней} other {# дня}}'
+    custom-term: Другая дата
+    tax-percent: Налог, %
+    what-for: За что выставляете счёт?
+    add-line: Добавить позицию
+    add-from-order: Добавить из заказа
+    add-saved: Добавить сохранённую услугу
+    remove-line: Удалить позицию
+    no-price: У позиции {name} нет цены. Укажите цену или удалите позицию.
+    no-description: Укажите, за что каждая позиция.
+    add-one: Добавьте хотя бы одну позицию.
+    nothing-yet: Пока ничего не добавлено
+    note-and-terms: Примечание и условия
+    note: Примечание
+    more: Ещё
+    number: Номер
+    number-later: Номер появится после сохранения
+    automatic: Автоматически
+    save-draft: Сохранить черновик
+    save: Сохранить
+    save-and-send: Сохранить и отправить
+    save-and-send-again: Сохранить и отправить ещё раз
+    needs-email: У клиента не указана почта.
+    needs-customer: Сначала выберите клиента.
+    customer-gets: Что получит клиент
+    template-note: 'Оформление: {name}'
+    preview: Предпросмотр
+    back: Вернуться к форме
+    opened: '{customer} уже открывал этот счёт'
+    was-sent: У клиента {customer} уже есть этот счёт
+    sent-note: 'Клиент увидит изменения по той же ссылке. Чтобы уменьшить сумму, лучше выставить корректировочный счёт: тогда учёт сойдётся у обеих сторон.'
+    use-credit-note: Выставить корректировочный счёт
+    keep-title: Оставить счёт?
+    leave-title: Выйти без сохранения?
+    keep-body: Есть несохранённые изменения.
+    keep-writing: Продолжить
+    discard: Не сохранять
+    closed: Счёт {number} больше нельзя изменить. Выставьте исправление.
+  pay:
+    received-on: Дата получения
+    title: Внести оплату
+    amount: Полученная сумма
+    how: Как
+    reference: Основание
+    reference-placeholder: Номер перевода или чека
+    today: Сегодня
+    too-much: Долг всего {amount}.
+    email-receipt: Отправить квитанцию клиенту {customer}
+    owed-now: Долг сейчас
+    this-payment: Эта оплата
+    left: Останется
+    over: Больше на
+    not-recorded: Оплата не записана
+    failed: Ничего не изменилось. Попробуйте ещё раз.
+    done: '{amount} внесено по счёту {number}'
+    done-paid: '{amount} внесено. Счёт {number} оплачен'
+  receipt:
+    title: Отправить квитанцию
+    about: Клиент получит сумму оплаты по счёту {number}, остаток и счёт в PDF.
+    send: Отправить квитанцию
+    sent: Квитанция отправлена на {email}
+    not-sent: Оплата записана, но квитанция не отправлена. {why}
+  statement:
+    title: Отправить клиенту {customer} сводку по долгам
+    about: В ней {count, plural, one {# неоплаченный счёт} few {# неоплаченных счёта} many {# неоплаченных счетов} other {# неоплаченного счёта}} со ссылками на оплату.
+    message: Эти счета ещё не оплачены. Если вы уже оплатили их, не обращайте внимания на это письмо.
+    send: Отправить сводку
+    sent: Сводка отправлена на {email}
+  several:
+    remind-title: Отправить {count, plural, one {# напоминание} few {# напоминания} many {# напоминаний} other {# напоминания}}?
+    send-title: Отправить {count, plural, one {# счёт} few {# счёта} many {# счетов} other {# счёта}} по почте?
+    to: 'Кому: {customers}.'
+    left-out: '{count, plural, one {# счёт уже оплачен и пропущен} few {# счёта уже оплачены и пропущены} many {# счетов уже оплачены и пропущены} other {# счёта уже оплачены и пропущены}}.'
+    remind: Отправить напоминания
+    send: Отправить
+    pdf: Скачать PDF
+    reminded: 'Напоминания отправлены: {customers}'
+    sent: 'Отправлено: {customers}'
+    not-sent: Не отправлено. {list}
+    nothing-to-send: Среди них нет счетов, которые нужно отправить или оплатить.
+  bill:
+    an-order: Выставить счёт по заказу
+    pick-title: Выполнены, счёта ещё нет
+    pick-note: Выберите несколько заказов одного клиента, чтобы выставить общий счёт.
+    search: Заказ, клиент или адрес
+    accept: '{count, plural, =0 {Выставить счёт} one {Выставить счёт: # заказ} few {Выставить счёт: # заказа} many {Выставить счёт: # заказов} other {Выставить счёт: # заказа}}'
+    no-price: Нет цены
+    none: Все выполненные заказы уже со счетами.
+    failed: Не удалось загрузить заказы.
+    made-one: Счёт {number} создан
+    made: '{count, plural, one {Создан # счёт} few {Создано # счёта} many {Создано # счетов} other {Создано # счёта}}'
+  charge:
+    title: Сохранённые услуги
+    add: Добавить
+    keep: Сохранить
+    done: Готово
+    remove: Убрать {name} из сохранённых услуг
+    added: '{name}: добавлено в счёт'
+    none: Пока ничего не сохранено. Сохраните позицию из счёта, чтобы использовать её снова.
+    failed: Не удалось загрузить сохранённые услуги.
+    from-invoice: В этом счёте
+  credit:
+    has: У клиента {customer} есть аванс {amount}
+    has-note: Остался от корректировки предыдущего счёта.
+    use-here: Использовать {amount}
+    title: Использовать аванс {amount} для счёта {number}?
+    pays-it: Счёт будет оплачен полностью.
+    pays-part: После этого останется оплатить {left}.
+    use: Использовать аванс
+    used: Аванс {amount} использован для счёта {number}
+  aging:
+    not_due: Срок не наступил
+    late_30: Просрочка 1–30 дней
+    late_60: 31–60
+    late_over: Более 60
+    total: Общий долг
+    none: Нет
+    search: Поиск клиентов
+    export: Экспорт
+    send-statement: Отправить сводку
+    nothing: Вам никто не должен
+    no-match: Нет клиентов по запросу «{query}»
+    failed: Не удалось загрузить долги клиентов.
+  customer:
+    due: '{number}, срок {date}'
+    paid: Оплачено, спасибо
+    refunded: Возвращено
+    nothing: Оплачивать нечего
+    see: Посмотреть {number}
+    download-receipt: Скачать квитанцию
+    pay-now: Оплатить
+    how: Как вы хотите оплатить?
+    reference: Номер платежа (необязательно)
+    back: Назад
+    continue: Перейти к оплате
+    working: Подождите…
+    cancelled: '{company} отменила этот счёт'
+    cancelled-note: Вам ничего не нужно делать.
+    the-sender: Отправитель
+    no-online: Этот счёт нельзя оплатить онлайн
+    no-online-note: Уточните у компании {company}, как его оплатить.
+    download-failed: Не удалось скачать файл. Попробуйте ещё раз.
+  void:
+    title: Аннулировать счёт {number}?
+    accept: Аннулировать счёт
+    keep: Оставить
+    about: Клиент больше не сможет его оплатить, и сумма уйдёт из долгов. Счёт останется в учёте как аннулированный. Отменить это нельзя.
+    why: Причина (необязательно)
+    why-placeholder: Например, счёт выставлен дважды
+    done: Счёт {number} аннулирован
+  correct:
+    title: Исправить {number}
+    about: У клиента {customer} уже есть этот счёт. Укажите, что в нём не так, и мы подберём правильный способ исправления.
+    about-paid: По этому счёту уже получены деньги, поэтому изменить его нельзя. Укажите, что в нём не так, и мы подберём правильный способ исправления.
+    some: Часть счёта неверна
+    some-note: Выставите корректировочный счёт. Это второй документ, который уменьшает сумму уже отправленного счёта, поэтому учёт у вас и у клиента сойдётся.
+    some-paid-note: Выставите корректировочный счёт. Он уменьшит сумму, а уже оплаченное вернётся клиенту или останется авансом.
+    refund: Нужно вернуть деньги
+    refund-note: Верните клиенту всю оплату или её часть.
+    all: Весь счёт неверный
+    all-note: Аннулируйте его. Клиент больше не сможет его оплатить, а в учёте он останется аннулированным.
+    wording: Неверна только дата, примечание или мелочь
+    wording-note: Измените счёт. Клиент увидит изменения по той же ссылке.
+    not-now: В счёте {number} нечего исправлять.
+  actions:
+    preview-invoice: Предпросмотр счёта {number}
+    preview-invoice-fallback: Предпросмотр счёта
+    download-pdf: Скачать PDF
+    record-payment: Внести оплату
+    record-payment-title: 'Внести оплату: {number}'
+    copy-payment-link: Копировать ссылку на оплату
+    copy-invoice-url: Копировать ссылку на счёт
+    payment-link-copied: Ссылка на счёт скопирована.
+    payment-link-copy-failed: Не удалось скопировать ссылку на счёт. Скопируйте её вручную.
+    send: Отправить счёт
+    void: Аннулировать счёт
+    edit: Изменить счёт
+driver-cash:
+  payments: Платежи
+  title: Наличные у водителей
+  subtitle: Наличные, полученные водителями при доставке, и суммы, сданные в кассу. Каждая сдача проводится по счёту «Деньги в пути».
+  export: Экспорт
+  open-desk: Открыть кассу
+  needs-fleet-ops: Данные о наличных поступают из Fleet-Ops. Установите Fleet-Ops, чтобы видеть их.
+  held-now: Сейчас у водителей
+  held-sub: '{drivers, plural, one {# водитель} few {# водителя} many {# водителей} other {# водителя}} · {orders, plural, one {# заказ} few {# заказа} many {# заказов} other {# заказа}}'
+  waiting-desk: Ожидают в кассе
+  waiting-sub: '{count, plural, =0 {Подтверждать нечего} one {Подтвердить # сдачу} few {Подтвердить # сдачи} many {Подтвердить # сдач} other {Подтвердить # сдачи}}'
+  handed-in-today: Сдано сегодня
+  handed-in-week: Сдано за эту неделю
+  handed-in-last_week: Сдано за прошлую неделю
+  handed-in-month: Сдано за этот месяц
+  handed-in-sub: '{count, plural, one {# сдача} few {# сдачи} many {# сдач} other {# сдачи}}'
+  handed-in-revenue: '{amount} выручка'
+  handed-in-invoiced: '{amount} по счетам'
+  differences-today: Расхождения за сегодня
+  differences-week: Расхождения за эту неделю
+  differences-last_week: Расхождения за прошлую неделю
+  differences-month: Расхождения за этот месяц
+  differences-sub: 'недостача: {short} · излишек: {over} · под вопросом: {questioned}'
+  float: Лимит наличных
+  limit-per-driver: До {amount} на водителя
+  no-limit: Без лимита
+  set-limit: Задать
+  driver: Водитель
+  orders: Заказы
+  holding: На руках
+  since: С
+  over-limit: Выше лимита
+  near-limit: Близко к лимиту
+  waiting: Ожидают оплаты
+  nobody-holding: Ни у кого из водителей нет наличных.
+  handins: Сдача наличных
+  period-today: Сегодня
+  period-week: Эта неделя
+  period-last_week: Прошлая неделя
+  period-month: Этот месяц
+  when: Когда
+  app-says: По приложению
+  counted: Пересчитано
+  status: Статус
+  entry: Проводка
+  held: на руках
+  no-handins: За этот период наличные не сдавали.
+  today-at: Сегодня {time}
+  yesterday: Вчера
+  yesterday-at: Вчера {time}
+  status-waiting: Ожидают оплаты
+  status-confirmed: Подтверждено
+  status-short: Недостача
+  status-over: Излишек
+  status-disputed: Под вопросом
+  status-short-amount: Недостача {amount}
+  status-over-amount: Излишек {amount}
+  csv-name: sdacha-nalichnyh
+  desk-title: Касса
+  signed-in-as: Вы вошли как {name}
+  your-code: Ваш код для сдачи
+  code-help: Водитель, который сдаёт вам наличные, вводит этот код в телефоне. После использования код меняется.
+  code-until: Действует до {time}
+  new-code: Новый код
+  waiting-for-you: Ожидают вас
+  nothing-waiting: Нет сдач, которые нужно подтвердить.
+  orders-count: '{count, plural, one {# заказ} few {# заказа} many {# заказов} other {# заказа}}'
+  method-code: по коду
+  method-signature: подпись
+  method-console: в консоли
+  taken-method-code: код
+  taken-method-signature: подпись
+  taken-method-console: в консоли
+  waiting-for: ожидает {duration}
+  minutes: '{count} мин'
+  hours: '{hours} ч {minutes} мин'
+  confirm: Подтвердить
+  question: Поставить под вопрос
+  confirmed: 'Сдача подтверждена: {name}.'
+  questioned: 'Сдача под вопросом: {name}.'
+  short-by: недостача {amount}
+  over-by: излишек {amount}
+  short-help: Сдача будет записана с недостачей. Разница сохранится в записи, водитель получит уведомление. Из его оплаты здесь ничего не удерживается.
+  over-help: Сдача будет записана с излишком. Разница сохранится в записи, водитель получит уведомление.
+  your-note: Ваше примечание
+  confirm-as-short: Подтвердить с недостачей
+  confirm-as-over: Подтвердить с излишком
+  count-again: Пересчитать
+  holding-title: Водители с наличными
+  over-amount: Излишек {amount}
+  orders-oldest: '{orders} · самый старый с {date}'
+  you-counted: Вы насчитали {amount}
+  record-count: Записать сумму
+  count-recorded: 'Сумма записана: {name}.'
+  count-help: Введите сумму, которую вы насчитали, до подтверждения водителем. Если она отличается от суммы в приложении, водитель увидит разницу и отправит её с примечанием или пересчитает вместе с вами.
+  recent: Последние сдачи
+  all-in-driver-cash: Все наличные у водителей
+  nothing-recent: Наличные ещё не сдавали.
+  taken-by: Кто принял
+  over-banner: '{name}: на руках {amount}, лимит {limit} превышен.'
+  over-banner-stop: Новые заказы с оплатой наличными не предлагаются, пока водитель не сдаст деньги.
+  over-banner-tell: Диспетчер уведомлён.
+  over-banner-none: Попросите сдать наличные в кассу.
+  message: 'Написать: {name}'
+  message-title: 'Написать: {name}'
+  message-send: Отправить
+  message-heading: Сдайте наличные
+  message-body: У вас на руках {amount}, это больше лимита {limit}. Сдайте, пожалуйста, наличные в кассу.
+  message-label: Сообщение
+  message-sent: 'Сообщение отправлено: {name}.'
+  settings-title: Наличные у водителей
+  settings-limit: Сколько наличных может быть у водителя
+  settings-limit-help: Ноль означает без лимита. Водители, у которых сумма близка к лимиту (90%) или выше него, отмечены в разделах «Наличные у водителей» и «Касса».
+  settings-when-over: Если водитель превысил лимит
+  settings-tell-dispatch: Сообщить диспетчеру
+  settings-stop-cod: Не предлагать заказы с наличными
+  settings-when-over-help: '«Сообщить диспетчеру»: уведомление о превышении лимита уйдёт всем, для кого оно настроено. «Не предлагать заказы с наличными»: водитель не получит новых заказов с оплатой наличными, пока не сдаст деньги.'
+credit-note:
+  title: Корректировочные счета
+  issue: Выставить корректировочный счёт
+  issue-for: 'Выставить корректировочный счёт: {number}'
+  issued: Корректировочный счёт {number} выставлен.
+  issued-refund-failed: Корректировочный счёт {number} выставлен, но возврат не прошёл. Повторите возврат из этого документа.
+  not-available: Для этого счёта корректировка недоступна.
+  nothing-chosen: Укажите, сколько единиц каждой позиции скорректировать, или введите сумму.
+  too-much: Это больше, чем осталось к корректировке.
+  left-to-credit: 'Осталось к корректировке: {amount}'
+  credited: Скорректировано {amount}
+  about: Корректировочный счёт отменяет весь отправленный счёт или его часть, например при повреждении груза или неверной цене. Он уменьшает долг клиента или возвращает оплаченное.
+  line: Позиция
+  credit-everything: Скорректировать всё оставшееся
+  of: из {count}
+  units-of: 'Количество к корректировке: {name}'
+  no-lines-left: Все позиции скорректированы полностью.
+  other-amount: Другая сумма
+  other-amount-help: Сумма, которая не относится к позициям, например уступка клиенту. Налог на неё не начисляется.
+  other-description: За что
+  other-credit: Скорректировать
+  reason: Причина
+  reason-help: Видна в корректировочном счёте и сохраняется в проводке.
+  reason-placeholder: Почему выставлена корректировка
+  refund: Вернуть оплаченное
+  refund-help: Вернуть клиенту переплату через тот же платёжный сервис, если он использовался. Если выключено, сумма останется авансом клиента.
+  credit-total: Сумма корректировки
+  off-the-balance: Уменьшение долга
+  to-refund: К возврату
+  kept-as-credit: Останется авансом
+  applied: Применено
+  refunded: Возвращено
+  refunded-by-hand: Возврат записан
+  refund-pending: Возврат выполняется
+  refund-failed: Возврат не прошёл
+  retry-refund: Повторить возврат
+  refund-sent: Возврат отправлен.
+  refund-failed-again: Платёжный сервис снова отклонил возврат.
+  journal: Проводка
+  not-posted: Проводки нет, потому что по счёту не было признанной выручки.
+ledger-pallet:
+  invoices: Счета
+  invoice: Счёт
+  credit-notes: Корректировочные счета
+  create-invoice: Создать счёт
+  open-in-ledger: Открыть в разделе «Финансы»
+  open-invoice-in-ledger: Открыть счёт в разделе «Финансы»
+  pay-link: Ссылка на оплату
+  paid-and-balance: Оплачено {paid} · Остаток {balance}
+  invoiced-when-it-ships: Счёт создаётся автоматически при отгрузке.
+  not-invoiced: Счёт ещё не выставлен.
+  shipped-not-invoiced: Отгружено без счёта. Его можно создать.
+  not-invoiced-yet: '{amount} ещё без счёта.'
+  shipment-undone: Отгрузка отменена, но по счёту есть оплаты или корректировки. Проверьте его в разделе «Финансы».
+  off-invoice: '{amount} списано со счёта {invoice}'
+  refunded: Возвращено {amount}
+  refunded-by-hand: Возврат {amount} записан
+  refund-pending: Возвращаем {amount}
+  refund-failed: Возврат {amount} не прошёл. Повторите в разделе «Финансы»
+  kept-as-credit: '{amount} осталось авансом'
+  state:
+    open: Счёт выставлен
+    part: Оплачен частично
+    paid: Оплачено
+    credited: Скорректирован
+  status:
+    draft: Черновик
+    sent: Отправлен
+    viewed: Просмотрен
+    partial: Оплачен частично
+    overdue: Просрочено
+    paid: Оплачено
+    credited: Скорректирован
+    refunded: Возвращено
+    refund_pending: Ожидает возврата
+    partial_refund_pending: Ожидает возврата
+    void: Аннулировать
+    cancelled: Отменён
+accounting-sync:
+  title: Синхронизация с бухгалтерией
+  subtitle: Передаёт счета и оплаты в бухгалтерскую программу.
+  menu-description: Подключите бухгалтерскую программу и следите за тем, что в неё передано.
+  accounting-system: бухгалтерская программа
+  loading: Загрузка…
+  load-failed: Не удалось загрузить синхронизацию с бухгалтерией.
+  try-again: Повторить
+  save: Сохранить
+  close: Закрыть
+  empty-title: Расширение для бухгалтерии не установлено
+  empty-body: Установите расширение, например Xero или QuickBooks Online, чтобы передавать счета и оплаты в бухгалтерскую программу.
+  connect-first: Сначала подключите бухгалтерскую программу.
+  provider: Бухгалтерская программа
+  provider-description: Передавать счета и оплаты в {label}.
+  tab-connection: Подключение
+  tab-mapping: Соответствие счетов
+  tab-options: Параметры
+  tab-log: Журнал
+  state-connected: Подключено
+  state-pending: Выберите организацию
+  state-needs_reconnect: Нужно переподключить
+  state-paused: Приостановлено
+  state-not_connected: Не подключено
+  state-not_configured: Не настроено
+  connect: Подключить {label}
+  reconnect: Переподключить
+  disconnect: Отключить
+  disconnect-title: Отключить {label}?
+  disconnect-body: Обмен данными с {label} прекратится. Всё, что уже передано, там останется.
+  pause: Приостановить
+  resume: Возобновить
+  start-again: Начать заново
+  choose-tenant: Этому входу доступно несколько организаций {label}. Выберите, какую подключить.
+  use-tenant: Подключить эту
+  no-tenants: Организации не найдены. Начните заново.
+  not-configured: Администратор должен добавить данные приложения {label}.
+  needs-reconnect: '{label} нужно переподключить. Записи ждут и будут переданы после подключения.'
+  paused-until: '{label} на паузе до {time}, затем обмен продолжится сам.'
+  organisation: Организация
+  connected-by: Кто подключил
+  last-sync: Последняя синхронизация
+  last-pull: Последняя проверка оплат
+  last-error: 'Последняя ошибка:'
+  never: Никогда
+  connected-notice: '{label}: подключено.'
+  pending-notice: Выберите организацию {label} для подключения.
+  error-notice: Не удалось подключить {label}.
+  paused-notice: '{label}: приостановлено.'
+  resumed-notice: '{label}: синхронизация возобновлена.'
+  disconnected-notice: '{label}: отключено.'
+  mapping-incomplete: Соответствие счетов для {label} заполнено не полностью
+  open-mapping: Открыть соответствие
+  mapping-sales: Счёт продаж
+  mapping-sales-help: Счёт в {label}, на который попадают позиции счетов.
+  mapping-sales-row: Позиции счетов
+  mapping-payments: Счета для оплат
+  mapping-payments-help: Счёт в {label}, на который попадает оплата, в зависимости от способа.
+  mapping-payment-method: Способ оплаты
+  mapping-payment-default: Любой другой способ
+  mapping-taxes: Ставки налога
+  mapping-taxes-help: Ставка налога в {label} для каждого процента, который используется в счетах.
+  mapping-tax: Налог
+  mapping-no-taxes: Налог в счетах пока не используется.
+  mapping-ledger: Финансы
+  mapping-choose: Выберите…
+  mapping-refresh: Обновить из {label}
+  mapping-refreshed: Списки обновлены из {label}.
+  mapping-fetched: Списки из {label} на {time}.
+  mapping-saved: Соответствие сохранено.
+  mapping-archived: В {label} эта запись в архиве. Выберите другую.
+  archived: в архиве
+  options-invoices: Счета
+  options-payments: Оплаты и контакты
+  options-provider: Параметры {label}
+  options-saved: Параметры сохранены.
+  trigger: Передавать счета
+  trigger-help: Когда счёт передаётся в {label}.
+  trigger-on_send: При отправке клиенту
+  trigger-manual: Только по кнопке «Синхронизировать»
+  start-date: Дата начала
+  start-date-help: Счета с более ранней датой сами не передаются. Пусто означает без ограничения.
+  push-payments: Передавать оплаты
+  push-payments-help: Передавать записанную здесь оплату в {label}.
+  pull-payments: Получать оплаты
+  pull-payments-help: Записывать здесь оплату, внесённую в {label}.
+  update-contacts: Обновлять контакты
+  update-contacts-help: Менять контакт в {label}, когда клиент меняется здесь. Если выключено, контакт только создаётся или связывается.
+  filter-state: Состояние
+  filter-record: Запись
+  filter-from: С
+  filter-to: Кому
+  filter-all: Все
+  filter-clear: Очистить
+  job-in_progress: Выполняется
+  job-queued: В очереди
+  job-running: Выполняется
+  job-waiting: Повтор
+  job-held: Удержано
+  job-blocked: Заблокировано
+  job-succeeded: Синхронизировано
+  job-skipped: Пропущено
+  job-failed: Ошибка
+  job-cancelled: Отменён
+  record-customer: Клиент
+  record-invoice: Счёт
+  record-payment: Оплата
+  action-push_contact: Передать контакт
+  action-push_invoice: Отправить счёт
+  action-void_invoice: Аннулировать счёт
+  action-push_payment: Передать оплату
+  action-pull_payments: Получать оплаты
+  log-when: Когда
+  log-record: Запись
+  log-action: Действие
+  log-state: Состояние
+  log-message: Сообщение
+  log-actions: Действия
+  log-attempts: '{count, plural, one {# попытка} few {# попытки} many {# попыток} other {# попытки}}'
+  log-showing: '{from}–{to} из {total}'
+  log-page: Страница {page} из {pages}
+  log-previous: Предыдущая страница
+  log-next: Следующая страница
+  log-empty: Очередь пока пуста.
+  log-no-match: Ничего не найдено по этим фильтрам.
+  retry: Повторить
+  retry-all: Повторить все с ошибкой
+  retry-queued: Снова в очереди.
+  retry-all-queued: '{count, plural, =0 {Повторять нечего.} one {# запись снова в очереди.} few {# записи снова в очереди.} many {# записей снова в очереди.} other {# записи снова в очереди.}}'
+  backfill: Синхронизировать счета с даты
+  backfill-help: Поставить в очередь все счета с этой даты, которых ещё нет в {label}.
+  backfill-since: С
+  backfill-button: Синхронизировать счета
+  backfill-none: Нет счетов для синхронизации с {since}.
+  backfill-title: Передать счета в {label}?
+  backfill-body: '{count, plural, one {# счёт} few {# счёта} many {# счетов} other {# счёта}} с {since} будет поставлено в очередь для {label}.'
+  backfill-confirm: '{count, plural, one {Передать # счёт} few {Передать # счёта} many {Передать # счетов} other {Передать # счёта}}'
+  backfill-queued: '{count, plural, one {# счёт в очереди.} few {# счёта в очереди.} many {# счетов в очереди.} other {# счёта в очереди.}}'
+  job-title: 'Синхронизация: {record}'
+  job-next-attempt: Следующая попытка {time}
+  job-message: Сообщение от {label}
+  job-link: В {label}
+  job-attempts: Попытки
+  job-attempt: Попытка {number}
+  job-no-attempts: Попыток ещё не было.
+  open-in-ledger: Открыть в разделе «Финансы»
+  view-in: Открыть в {label}
+  link-pending: Ожидает
+  link-synced: Синхронизировано
+  link-failed: Ошибка
+  link-needs_attention: Изменено там
+  link-out_of_sync: Данные расходятся
+  link-skipped: Пропущено
+  link-voided: Аннулирован
+  link-deleted_there: Удалено там
+  link-none: Не синхронизировано
+  resolve-overwrite: Перезаписать
+  resolve-stop: Больше не синхронизировать этот счёт
+  resolve-recreate: Создать заново
+  resolved-overwrite: Поставлено в очередь на перезапись.
+  resolved-stop: Запись больше не синхронизируется.
+  resolved-recreate: Поставлено в очередь на создание.
+  column: Синхронизация
+  sync-now: Синхронизировать
+  sync-queued: Поставлено в очередь.
+  reset: Сбросить
+  reset-title: Сбросить {label}?
+  reset-body: 'Будут удалены данные об организации {organisation}: какие счета и оплаты переданы, соответствие счетов и загруженные списки. В {label} ничего не изменится. После этого можно подключить другую организацию.'
+  reset-notice: '{label}: сброшено.'
+  still-linked: Связь с организацией {organisation} сохранена. Подключите её снова, чтобы продолжить, или сбросьте, чтобы выбрать другую.
+  credentials-add: Добавить данные приложения
+  credentials-edit: Данные приложения
+  credentials-title: Данные приложения {label}
+  credentials-help: Данные приложения, которое эта система зарегистрировала в {label}. Через него подключаются все организации.
+  credentials-env: '{label} настроен через окружение сервера. Здесь пока ничего не сохранено.'
+  credentials-saved: Данные приложения {label} сохранены.
+ledger-settings:
+  using-organization-currency: Используется валюта организации ({currency}). Выберите другую, чтобы изменить.
+  default-currency-placeholder: 'По умолчанию: {currency}'
+  invoice:
+    numbering: Нумерация счетов
+    prefix: Префикс номера счёта
+    prefix-help: Ставится перед номером каждого нового счёта, например 'INV-000001'.
+    currency-terms: Валюта и срок оплаты
+    default-currency: Валюта по умолчанию
+    default-currency-help: Валюта новых счетов, если в самом счёте не указана другая.
+    payment-terms: Срок оплаты по умолчанию
+    payment-terms-help: Через сколько дней после даты счёта нужно оплатить.
+    payment-terms-placeholder: Выберите срок оплаты
+    default-text: Текст счёта по умолчанию
+    notes: Примечание по умолчанию
+    notes-help: Появляется внизу каждого нового счёта. В отдельном счёте его можно изменить.
+    notes-placeholder: 'Например: Спасибо за сотрудничество!'
+    terms: Условия по умолчанию
+    terms-help: Стандартные условия, которые подставляются в каждый новый счёт.
+    terms-placeholder: 'Например: Оплата в течение 30 дней с даты счёта.'
+    template-section: Шаблон счёта по умолчанию
+    template: Шаблон по умолчанию
+    template-sub: Оставьте пустым, чтобы использовать системный.
+    template-help: Шаблон для всех новых счетов, в том числе созданных по заказам Fleet-Ops.
+    template-placeholder: Выберите шаблон счёта
+    no-templates: Шаблонов счетов пока нет.
+    create-template: Создать шаблон
+    automation: Автоматизация
+    auto-send: Отправлять при создании
+    auto-send-sub: Отправлять счёт клиенту по почте сразу после создания.
+    auto-remind: Напоминать клиентам автоматически
+    auto-remind-sub: Письмо за 3 дня до срока оплаты, в день оплаты и через 7 дней после.
+    pallet-auto-invoice: Выставлять счёт по заказам Pallet при отгрузке
+    pallet-auto-invoice-sub: Счёт по заказу в Pallet создаётся при отгрузке. Если выключено, его создают вручную из заказа.
+  payment:
+    gateway-section: Платёжный сервис по умолчанию
+    gateway-help: Используется для оплаты всех счетов, если в счёте не указан другой. В списке только активные.
+    gateway: Сервис по умолчанию
+    gateway-placeholder: Выберите платёжный сервис
+    no-gateways: Активных платёжных сервисов пока нет.
+    add-gateway: Добавить сервис
+    behaviour: Правила оплаты
+    partial: Разрешить частичную оплату
+    partial-sub: Клиент может оплатить часть счёта, а не всю сумму.
+    wallet-credit: Автоматически списывать с кошелька
+    wallet-credit-sub: Сначала использовать остаток кошелька, а затем платёжный сервис.
+    notifications: Уведомления об оплате
+    receipt: Отправлять квитанцию
+    receipt-sub: Отправлять клиенту квитанцию после успешной оплаты.
+  accounting:
+    currency-fiscal-year: Валюта и финансовый год
+    base-currency: Основная валюта
+    base-currency-help: Валюта всех финансовых отчётов и плана счетов.
+    fiscal-year-start: Начало финансового года
+    fiscal-year-start-help: Месяц, с которого начинается финансовый год организации. Влияет на отчёты по периодам.
+    fiscal-year-start-placeholder: Выберите месяц
+    default-accounts: Счета учёта по умолчанию
+    default-accounts-help: Используются в проводках, если в самой операции не выбран другой счёт.
+    revenue-account: Счёт доходов
+    revenue-account-help: Для доходных позиций в счетах и продажах.
+    revenue-account-placeholder: Выберите счёт доходов
+    expense-account: Счёт расходов
+    expense-account-help: Для расходных позиций в счетах поставщиков и закупках.
+    expense-account-placeholder: Выберите счёт расходов
+    ar-account: Дебиторская задолженность
+    ar-account-help: Счёт, на котором учитывается, сколько должны клиенты.
+    ar-account-placeholder: Выберите счёт для долгов клиентов
+    ap-account: Кредиторская задолженность
+    ap-account-help: Счёт, на котором учитывается, сколько вы должны подрядчикам.
+    ap-account-placeholder: Выберите счёт для долгов подрядчикам
+    journal-entries: Проводки
+    auto-post: Проводить автоматически
+    auto-post-sub: Проводить в главной книге сразу при создании, без ручного подтверждения.
+ledger-customer:
+  balance: Остаток
+  due: срок {date}
+  due-date: Срок
+  error: Не удалось загрузить счета.
+  filters:
+    all: Все
+    draft: Черновик
+    paid: Оплачено
+    unpaid: Не оплачено
+  first-due: ближайший срок {date}
+  in-total: 'Всего: {count, number}'
+  invoices: Счета
+  issued: Выставлен
+  more: Показать ещё
+  none: Счетов пока нет.
+  none-filtered: Здесь нет счетов.
+  none-unpaid: Всё оплачено.
+  retry: Повторить
+  status: Статус
+  total: Итого
+  unpaid-invoices: Неоплаченные счета
+  unpaid-pill: '{count, plural, one {# неоплаченный счёт} few {# неоплаченных счёта} many {# неоплаченных счетов} other {# неоплаченного счёта}}'
+  view-all: Все счета
