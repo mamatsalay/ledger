@@ -35,7 +35,7 @@
 
             <div class="field-info-container">
                 <div class="field-name">{{t "ledger-ui.frozen"}}</div>
-                <div class="field-value">{{if @resource.is_frozen "Yes" "No"}}</div>
+                <div class="field-value">{{if @resource.is_frozen (t "ledger-ui.yes") (t "ledger-ui.no")}}</div>
             </div>
 
             <div class="col-span-2 text-[11px] uppercase tracking-wide ledger-muted font-semibold mt-3">

@@ -28,7 +28,7 @@
                             <p class="text-sm ledger-muted mt-0.5">{{this.data.period}}</p>
                         {{/if}}
                     </div>
-                    <Badge @color={{if this.data.profitable "green" "red"}}>{{if this.data.profitable "Profitable" "Net Loss"}}</Badge>
+                    <Badge @color={{if this.data.profitable "green" "red"}}>{{if this.data.profitable (t "ledger-ui.profitable") (t "ledger-ui.net-loss")}}</Badge>
                 </div>
 
                 {{! Revenue }}

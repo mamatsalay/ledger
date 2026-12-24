@@ -10,8 +10,8 @@
             <button
                 type="button"
                 class="ledger-statement-button is-icon"
-                title={{if this.allExpanded "Collapse all" "Expand all"}}
-                aria-label={{if this.allExpanded "Collapse all" "Expand all"}}
+                title={{if this.allExpanded (t "ledger-ui.collapse-all") (t "ledger-ui.expand-all")}}
+                aria-label={{if this.allExpanded (t "ledger-ui.collapse-all") (t "ledger-ui.expand-all")}}
                 {{on "click" this.toggleExpandAll}}
             ><FaIcon @icon={{if this.allExpanded "chevron-up" "chevron-down"}} /></button>
         </:controls>
@@ -113,7 +113,7 @@
                 @size="sm"
                 @type="default"
                 @icon={{if this.allExpanded "chevron-up" "chevron-down"}}
-                @helpText={{if this.allExpanded "Collapse All" "Expand All"}}
+                @helpText={{if this.allExpanded (t "ledger-ui.collapse-all-2") (t "ledger-ui.expand-all-2")}}
                 {{on "click" this.toggleExpandAll}}
             />
         </div>

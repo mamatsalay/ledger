@@ -2,7 +2,7 @@
     <Report::Frame @currency={{this.companyCurrency}} @isLoading={{this.loadReport.isRunning}}>
         <:controls>
             {{#if this.data}}
-                <span class="ledger-statement-pill {{if this.data.balanced 'is-ok' 'is-bad'}}">{{if this.data.balanced "Balanced" "Unbalanced"}}</span>
+                <span class="ledger-statement-pill {{if this.data.balanced 'is-ok' 'is-bad'}}">{{if this.data.balanced (t "ledger-ui.balanced") (t "ledger-ui.unbalanced")}}</span>
             {{/if}}
             <Report::Period @mode="as-of" @day={{this.as_of}} @preset={{this.asOfPreset}} @onChoose={{this.chooseAsOf}} />
         </:controls>
@@ -63,7 +63,7 @@
                             <p class="text-sm ledger-muted mt-0.5">{{t "ledger-ui.as-of"}} {{format-date-fns this.data.as_of_date "MMMM d, yyyy"}}</p>
                         {{/if}}
                     </div>
-                    <Badge @color={{if this.data.balanced "green" "red"}}>{{if this.data.balanced "Balanced" "Unbalanced"}}</Badge>
+                    <Badge @color={{if this.data.balanced "green" "red"}}>{{if this.data.balanced (t "ledger-ui.balanced") (t "ledger-ui.unbalanced")}}</Badge>
                 </div>
 
                 <div class="border ledger-line rounded-lg overflow-hidden">

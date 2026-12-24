@@ -1391,3 +1391,28 @@ ledger-ui:
   no-transactions-in-this-period: No transactions in this period
   top-wallets-by-balance: Top Wallets by Balance
   no-wallets-found: No wallets found
+  connected: Connected
+  manage-gateway: Manage gateway
+  connect-gateway: Connect gateway
+  ready: Ready
+  missing: Missing
+  review: Review
+  unnamed-gateway: Unnamed gateway
+  test-again: Test Again
+  test-credentials: Test Credentials
+  balanced: Balanced
+  unbalanced: Unbalanced
+  profitable: Profitable
+  net-loss: Net Loss
+  period: Period
+  on-a-day: On a day
+  custom-range: Custom range
+  none: None
+  'yes': 'Yes'
+  collapse-all: Collapse all
+  expand-all: Expand all
+  collapse-all-2: Collapse All
+  expand-all-2: Expand All
+  operating-activities-2: Operating activities
+  investing-activities: Investing activities
+  financing-activities-2: Financing activities

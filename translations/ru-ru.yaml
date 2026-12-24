@@ -1382,3 +1382,28 @@ ledger-ui:
   no-transactions-in-this-period: За этот период транзакций нет
   top-wallets-by-balance: Крупнейшие кошельки по балансу
   no-wallets-found: Кошельков не найдено
+  connected: Подключено
+  manage-gateway: Управлять платёжной системой
+  connect-gateway: Подключить платёжную систему
+  ready: Готово
+  missing: Не хватает
+  review: Проверить
+  unnamed-gateway: Платёжная система без названия
+  test-again: Проверить снова
+  test-credentials: Проверить данные для входа
+  balanced: Сходится
+  unbalanced: Не сходится
+  profitable: Прибыль
+  net-loss: Чистый убыток
+  period: Период
+  on-a-day: На дату
+  custom-range: Свой период
+  none: Нет
+  'yes': Да
+  collapse-all: Свернуть всё
+  expand-all: Развернуть всё
+  collapse-all-2: Свернуть всё
+  expand-all-2: Развернуть всё
+  operating-activities-2: Операционная деятельность
+  investing-activities: Инвестиционная деятельность
+  financing-activities-2: Финансовая деятельность

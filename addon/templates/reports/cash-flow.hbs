@@ -12,9 +12,9 @@
                     </div>
                     {{#each
                         (array
-                            (hash label="Operating activities" items=this.data.operating total=this.data.net_operating)
-                            (hash label="Investing activities" items=this.data.investing total=this.data.net_investing)
-                            (hash label="Financing activities" items=this.data.financing total=this.data.net_financing)
+                            (hash label=(t "ledger-ui.operating-activities-2") items=this.data.operating total=this.data.net_operating)
+                            (hash label=(t "ledger-ui.investing-activities") items=this.data.investing total=this.data.net_investing)
+                            (hash label=(t "ledger-ui.financing-activities-2") items=this.data.financing total=this.data.net_financing)
                         )
                         as |section|
                     }}

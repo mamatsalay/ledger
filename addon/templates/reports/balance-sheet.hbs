@@ -2,7 +2,7 @@
     <Report::Frame @currency={{this.companyCurrency}} @isLoading={{this.loadReport.isRunning}}>
         <:controls>
             {{#if this.data}}
-                <span class="ledger-statement-pill {{if this.data.balanced 'is-ok' 'is-bad'}}">{{if this.data.balanced "Balanced" "Unbalanced"}}</span>
+                <span class="ledger-statement-pill {{if this.data.balanced 'is-ok' 'is-bad'}}">{{if this.data.balanced (t "ledger-ui.balanced") (t "ledger-ui.unbalanced")}}</span>
             {{/if}}
             <Report::Period @mode="as-of" @day={{this.as_of}} @preset={{this.asOfPreset}} @onChoose={{this.chooseAsOf}} />
         </:controls>
@@ -15,9 +15,9 @@
                     </div>
                     {{#each
                         (array
-                            (hash label="Assets" items=this.data.assets total=this.data.total_assets)
-                            (hash label="Liabilities" items=this.data.liabilities total=this.data.total_liabilities)
-                            (hash label="Equity" items=this.data.equity total=this.data.total_equity)
+                            (hash label=(t "ledger-ui.assets") items=this.data.assets total=this.data.total_assets)
+                            (hash label=(t "ledger-ui.liabilities") items=this.data.liabilities total=this.data.total_liabilities)
+                            (hash label=(t "ledger-ui.equity") items=this.data.equity total=this.data.total_equity)
                         )
                         as |section|
                     }}
@@ -71,13 +71,13 @@
                             <p class="text-sm ledger-muted mt-0.5">{{t "ledger-ui.as-of"}} {{format-date-fns this.data.as_of_date "MMMM d, yyyy"}}</p>
                         {{/if}}
                     </div>
-                    <Badge @color={{if this.data.balanced "green" "red"}}>{{if this.data.balanced "Balanced" "Unbalanced"}}</Badge>
+                    <Badge @color={{if this.data.balanced "green" "red"}}>{{if this.data.balanced (t "ledger-ui.balanced") (t "ledger-ui.unbalanced")}}</Badge>
                 </div>
                 {{#each
                     (array
-                        (hash label="Assets" items=this.data.assets total=this.data.total_assets)
-                        (hash label="Liabilities" items=this.data.liabilities total=this.data.total_liabilities)
-                        (hash label="Equity" items=this.data.equity total=this.data.total_equity)
+                        (hash label=(t "ledger-ui.assets") items=this.data.assets total=this.data.total_assets)
+                        (hash label=(t "ledger-ui.liabilities") items=this.data.liabilities total=this.data.total_liabilities)
+                        (hash label=(t "ledger-ui.equity") items=this.data.equity total=this.data.total_equity)
                     )
                     as |section|
                 }}

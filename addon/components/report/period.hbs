@@ -6,7 +6,7 @@
         <FaIcon @icon="chevron-down" @size="xs" />
     </dd.Trigger>
     <dd.Content class="ledger-statement-popover">
-        <div class="ledger-statement-presets" role="listbox" aria-label={{if this.isAsOf "As of" "Period"}}>
+        <div class="ledger-statement-presets" role="listbox" aria-label={{if this.isAsOf (t "ledger-ui.as-of") (t "ledger-ui.period")}}>
             {{#each this.presets as |preset|}}
                 <button
                     type="button"
@@ -19,7 +19,7 @@
             {{/each}}
         </div>
         <div class="ledger-statement-compare">
-            <span class="ledger-statement-heading">{{if this.isAsOf "On a day" "Custom range"}}</span>
+            <span class="ledger-statement-heading">{{if this.isAsOf (t "ledger-ui.on-a-day") (t "ledger-ui.custom-range")}}</span>
             {{#if this.isAsOf}}
                 <input type="date" class="ledger-statement-date" aria-label={{t "ledger-ui.as-of"}} value={{@day}} {{on "change" (fn this.chooseDay dd)}} />
             {{else}}
