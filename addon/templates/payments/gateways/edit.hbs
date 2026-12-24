@@ -2,13 +2,13 @@
     <section class="flex-shrink-0 border-b ledger-line ledger-surface px-4 py-4 shadow-sm md:px-6">
         <div class="mx-auto flex w-full max-w-6xl flex-col gap-3 md:flex-row md:items-start md:justify-between">
             <div class="min-w-0">
-                <div class="text-xs font-semibold uppercase ledger-muted">Payment gateway setup</div>
-                <h1 class="truncate text-lg font-bold ledger-ink">Edit {{@model.name}}</h1>
-                <p class="mt-1 text-sm ledger-muted">Review provider credentials, routing, status, webhook details, and operational readiness for this gateway.</p>
+                <div class="text-xs font-semibold uppercase ledger-muted">{{t "ledger-ui.payment-gateway-setup"}}</div>
+                <h1 class="truncate text-lg font-bold ledger-ink">{{t "ledger-ui.edit"}} {{@model.name}}</h1>
+                <p class="mt-1 text-sm ledger-muted">{{t "ledger-ui.review-provider-credentials-routing-status-webho"}}</p>
             </div>
             <div class="flex flex-shrink-0 items-center gap-2">
-                <Button @icon="eye" @text="View" @size="sm" @onClick={{this.view}} />
-                <Button @icon="times" @text="Cancel" @size="sm" @onClick={{this.cancel}} />
+                <Button @icon="eye" @text={{t "ledger-ui.view"}} @size="sm" @onClick={{this.view}} />
+                <Button @icon="times" @text={{t "ledger-ui.cancel"}} @size="sm" @onClick={{this.cancel}} />
             </div>
         </div>
     </section>

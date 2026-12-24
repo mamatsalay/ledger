@@ -5,7 +5,7 @@
             <div class="mt-1">{{this.statusMessage}}</div>
         </div>
 
-        <InputGroup @name="Customer Refund Link" @helpText="Send this Fleetbase link to the customer. It opens a Taler wallet handoff page.">
+        <InputGroup @name={{t "ledger-ui.customer-refund-link"}} @helpText={{t "ledger-ui.send-this-fleetbase-link-to-the-customer"}}>
             <div class="flex min-w-0 items-center justify-between gap-3 rounded-md border ledger-line ledger-surface px-3 py-2">
                 <ClickToCopy @value={{@options.refundUrl}} class="min-w-0 flex-1">
                     <a href={{@options.refundUrl}} target="_blank" rel="noopener noreferrer" class="block truncate font-mono text-xs ledger-accent hover:underline">
@@ -13,44 +13,44 @@
                     </a>
                 </ClickToCopy>
                 <ClickToCopy @value={{@options.refundUrl}} class="flex-shrink-0">
-                    <span class="text-xs font-semibold ledger-accent ledger-hover-ink">Copy</span>
+                    <span class="text-xs font-semibold ledger-accent ledger-hover-ink">{{t "ledger-ui.copy"}}</span>
                 </ClickToCopy>
             </div>
         </InputGroup>
 
         {{#if @options.talerRefundUri}}
-            <InputGroup @name="Wallet URI" @helpText="Advanced fallback for copying directly into a GNU Taler wallet.">
+            <InputGroup @name={{t "ledger-ui.wallet-uri"}} @helpText={{t "ledger-ui.advanced-fallback-for-copying-directly-into-a"}}>
                 <div class="flex min-w-0 items-center justify-between gap-3 rounded-md border ledger-line ledger-surface px-3 py-2">
                     <ClickToCopy @value={{@options.talerRefundUri}} class="min-w-0 flex-1">
                         <span class="block truncate font-mono text-xs ledger-muted">{{@options.talerRefundUri}}</span>
                     </ClickToCopy>
                     <ClickToCopy @value={{@options.talerRefundUri}} class="flex-shrink-0">
-                        <span class="text-xs font-semibold ledger-accent ledger-hover-ink">Copy</span>
+                        <span class="text-xs font-semibold ledger-accent ledger-hover-ink">{{t "ledger-ui.copy"}}</span>
                     </ClickToCopy>
                 </div>
             </InputGroup>
         {{/if}}
 
-        <InputGroup @name="Customer Email" @helpText="Defaults to the invoice customer email when available.">
+        <InputGroup @name={{t "ledger-ui.customer-email"}} @helpText={{t "ledger-ui.defaults-to-the-invoice-customer-email-when"}}>
             <div class="flex items-center gap-2">
                 <Input @value={{this.email}} @type="email" class="form-input w-full" placeholder="customer@example.com" {{on "input" this.setEmail}} />
-                <Button class="whitespace-nowrap" @icon="paper-plane" @text="Send Email" @size="sm" @type="default" @onClick={{this.sendRefundUri}} />
+                <Button class="whitespace-nowrap" @icon="paper-plane" @text={{t "ledger-ui.send-email"}} @size="sm" @type="default" @onClick={{this.sendRefundUri}} />
             </div>
         </InputGroup>
 
         <div class="grid grid-cols-2 gap-3">
             <div class="rounded-md border ledger-line p-3">
-                <div class="text-xs ledger-muted">Refund Status</div>
+                <div class="text-xs ledger-muted">{{t "ledger-ui.refund-status"}}</div>
                 <div class="text-sm font-semibold ledger-ink">{{n-a @options.refundStatus}}</div>
             </div>
             <div class="rounded-md border ledger-line p-3">
-                <div class="text-xs ledger-muted">Wallet Status</div>
+                <div class="text-xs ledger-muted">{{t "ledger-ui.wallet-status"}}</div>
                 <div class="text-sm font-semibold ledger-ink">{{n-a @options.walletStatus}}</div>
             </div>
         </div>
 
         <div class="mt-3 text-xs ledger-muted">
-            Gateway refund transaction:
+            {{t "ledger-ui.gateway-refund-transaction"}}
             {{n-a @options.gatewayTransactionId}}
         </div>
     </div>

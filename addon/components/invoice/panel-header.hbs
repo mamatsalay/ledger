@@ -29,10 +29,10 @@
                     </span>
                     <span class="text-xs ledger-muted">
                         {{#if @resource.dueDate}}
-                            Due
+                            {{t "ledger-ui.due"}}
                             {{@resource.dueDate}}
                         {{else}}
-                            No due date
+                            {{t "ledger-ui.no-due-date"}}
                         {{/if}}
                     </span>
                 </div>

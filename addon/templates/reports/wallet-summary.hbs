@@ -5,11 +5,11 @@
         </:controls>
         <:default>
             {{#if this.data}}
-                <div role="table" aria-label="Wallets by owner" class="ledger-statement-table is-cols-3">
+                <div role="table" aria-label={{t "ledger-ui.wallets-by-owner"}} class="ledger-statement-table is-cols-3">
                     <div role="row" class="ledger-statement-row is-head">
-                        <span role="columnheader">Wallets by owner</span>
-                        <span role="columnheader" class="is-amount">Wallets</span>
-                        <span role="columnheader" class="is-amount">Balance</span>
+                        <span role="columnheader">{{t "ledger-ui.wallets-by-owner"}}</span>
+                        <span role="columnheader" class="is-amount">{{t "ledger-ui.wallets"}}</span>
+                        <span role="columnheader" class="is-amount">{{t "ledger-ui.balance"}}</span>
                     </div>
                     {{#each this.data.wallet_counts as |row|}}
                         <div role="row" class="ledger-statement-row is-line is-flat">
@@ -19,18 +19,18 @@
                             <span role="cell" class="is-amount">{{format-currency row.total_balance (or row.currency this.companyCurrency)}}</span>
                         </div>
                     {{else}}
-                        <div role="row" class="ledger-statement-row is-line is-empty"><span role="cell">No wallets</span></div>
+                        <div role="row" class="ledger-statement-row is-line is-empty"><span role="cell">{{t "ledger-ui.no-wallets"}}</span></div>
                     {{/each}}
                 </div>
 
                 {{#if this.periodStats.length}}
-                    <div role="table" aria-label="Activity in the period" class="ledger-statement-table is-cols-5n">
+                    <div role="table" aria-label={{t "ledger-ui.activity-in-the-period"}} class="ledger-statement-table is-cols-5n">
                         <div role="row" class="ledger-statement-row is-head">
-                            <span role="columnheader">Activity in the period</span>
-                            <span role="columnheader" class="is-amount">Credits</span>
-                            <span role="columnheader" class="is-amount">Count</span>
-                            <span role="columnheader" class="is-amount">Debits</span>
-                            <span role="columnheader" class="is-amount">Count</span>
+                            <span role="columnheader">{{t "ledger-ui.activity-in-the-period"}}</span>
+                            <span role="columnheader" class="is-amount">{{t "ledger-ui.credits"}}</span>
+                            <span role="columnheader" class="is-amount">{{t "ledger-ui.count"}}</span>
+                            <span role="columnheader" class="is-amount">{{t "ledger-ui.debits"}}</span>
+                            <span role="columnheader" class="is-amount">{{t "ledger-ui.count"}}</span>
                         </div>
                         {{#each this.periodStats as |stat|}}
                             <div role="row" class="ledger-statement-row is-line is-flat">
@@ -45,12 +45,12 @@
                 {{/if}}
 
                 {{#if this.data.top_wallets}}
-                    <div role="table" aria-label="Top wallets" class="ledger-statement-table is-cols-4">
+                    <div role="table" aria-label={{t "ledger-ui.top-wallets-2"}} class="ledger-statement-table is-cols-4">
                         <div role="row" class="ledger-statement-row is-head">
-                            <span role="columnheader">Top wallets</span>
-                            <span role="columnheader">Type</span>
-                            <span role="columnheader">Wallet</span>
-                            <span role="columnheader" class="is-amount">Balance</span>
+                            <span role="columnheader">{{t "ledger-ui.top-wallets-2"}}</span>
+                            <span role="columnheader">{{t "ledger-ui.type"}}</span>
+                            <span role="columnheader">{{t "ledger-ui.wallet"}}</span>
+                            <span role="columnheader" class="is-amount">{{t "ledger-ui.balance"}}</span>
                         </div>
                         {{#each this.data.top_wallets as |wallet|}}
                             <div role="row" class="ledger-statement-row is-line is-flat">
@@ -63,12 +63,12 @@
                     </div>
                 {{/if}}
             {{else}}
-                <div class="ledger-statement-state">No wallet activity for this period.</div>
+                <div class="ledger-statement-state">{{t "ledger-ui.no-wallet-activity-for-this-period"}}</div>
             {{/if}}
         </:default>
     </Report::Frame>
 {{else}}
-    <Layout::Section::Header @title="Wallet Summary" @actionsWrapperClass="flex flex-row items-center space-x-2">
+    <Layout::Section::Header @title={{t "ledger-ui.wallet-summary"}} @actionsWrapperClass="flex flex-row items-center space-x-2">
         <div class="flex flex-row items-center space-x-2">
             <DatePicker
                 @value={{this.dateRange}}
@@ -76,10 +76,10 @@
                 @onSelect={{this.onDateRangeChanged}}
                 @autoClose={{true}}
                 @buttons={{array "clear"}}
-                @placeholder="Select period"
+                @placeholder={{t "ledger-ui.select-period"}}
                 class="w-52 form-input form-input-sm"
             />
-            <Button @size="sm" @type="default" @icon="refresh" @helpText="Refresh" {{on "click" this.reload}} />
+            <Button @size="sm" @type="default" @icon="refresh" @helpText={{t "ledger-ui.refresh"}} {{on "click" this.reload}} />
         </div>
     </Layout::Section::Header>
     <Layout::Section::Body class="overflow-y-auto h-full">
@@ -89,7 +89,7 @@
             {{else if this.data}}
                 <div class="flex items-center justify-between mb-6">
                     <div>
-                        <h2 class="text-lg font-semibold ledger-ink">Wallet Summary</h2>
+                        <h2 class="text-lg font-semibold ledger-ink">{{t "ledger-ui.wallet-summary"}}</h2>
                         {{#if this.data.period}}
                             <p class="text-sm ledger-muted mt-0.5">
                                 {{this.data.period.from}}
@@ -103,15 +103,15 @@
                 {{! Wallet counts by owner type }}
                 <div class="mb-6 border ledger-line rounded-lg overflow-hidden">
                     <div class="ledger-subtle px-4 py-2 border-b ledger-line">
-                        <h3 class="text-xs font-semibold ledger-muted uppercase tracking-wider">Wallets by Owner Type</h3>
+                        <h3 class="text-xs font-semibold ledger-muted uppercase tracking-wider">{{t "ledger-ui.wallets-by-owner-type"}}</h3>
                     </div>
                     <table class="w-full text-sm overflow-hidden">
                         <thead>
                             <tr class="ledger-subtle border-b ledger-line">
-                                <th class="px-4 py-2.5 text-left text-xs font-semibold ledger-muted uppercase tracking-wider">Owner Type</th>
-                                <th class="px-4 py-2.5 text-right text-xs font-semibold ledger-muted uppercase tracking-wider">Count</th>
-                                <th class="px-4 py-2.5 text-right text-xs font-semibold ledger-muted uppercase tracking-wider">Total Balance</th>
-                                <th class="px-4 py-2.5 text-left text-xs font-semibold ledger-muted uppercase tracking-wider">Currency</th>
+                                <th class="px-4 py-2.5 text-left text-xs font-semibold ledger-muted uppercase tracking-wider">{{t "ledger-ui.owner-type"}}</th>
+                                <th class="px-4 py-2.5 text-right text-xs font-semibold ledger-muted uppercase tracking-wider">{{t "ledger-ui.count"}}</th>
+                                <th class="px-4 py-2.5 text-right text-xs font-semibold ledger-muted uppercase tracking-wider">{{t "ledger-ui.total-balance"}}</th>
+                                <th class="px-4 py-2.5 text-left text-xs font-semibold ledger-muted uppercase tracking-wider">{{t "ledger-ui.currency"}}</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -127,7 +127,7 @@
                                     <td class="px-4 py-2 ledger-muted font-mono text-xs">{{or row.currency "—"}}</td>
                                 </tr>
                             {{else}}
-                                <tr><td colspan="4" class="px-4 py-6 text-center ledger-muted text-sm">No wallet data</td></tr>
+                                <tr><td colspan="4" class="px-4 py-6 text-center ledger-muted text-sm">{{t "ledger-ui.no-wallet-data-2"}}</td></tr>
                             {{/each}}
                         </tbody>
                     </table>
@@ -137,16 +137,16 @@
                 {{#if this.periodStats.length}}
                     <div class="mb-6 border ledger-line rounded-lg overflow-hidden">
                         <div class="ledger-subtle px-4 py-2 border-b ledger-line">
-                            <h3 class="text-xs font-semibold ledger-muted uppercase tracking-wider">Period Transaction Activity</h3>
+                            <h3 class="text-xs font-semibold ledger-muted uppercase tracking-wider">{{t "ledger-ui.period-transaction-activity"}}</h3>
                         </div>
                         <table class="w-full text-sm overflow-hidden">
                             <thead>
                                 <tr class="ledger-subtle border-b ledger-line">
-                                    <th class="px-4 py-2.5 text-left text-xs font-semibold ledger-muted uppercase tracking-wider">Currency</th>
-                                    <th class="px-4 py-2.5 text-right text-xs font-semibold ledger-muted uppercase tracking-wider">Credits</th>
-                                    <th class="px-4 py-2.5 text-right text-xs font-semibold ledger-muted uppercase tracking-wider">Credit Count</th>
-                                    <th class="px-4 py-2.5 text-right text-xs font-semibold ledger-muted uppercase tracking-wider">Debits</th>
-                                    <th class="px-4 py-2.5 text-right text-xs font-semibold ledger-muted uppercase tracking-wider">Debit Count</th>
+                                    <th class="px-4 py-2.5 text-left text-xs font-semibold ledger-muted uppercase tracking-wider">{{t "ledger-ui.currency"}}</th>
+                                    <th class="px-4 py-2.5 text-right text-xs font-semibold ledger-muted uppercase tracking-wider">{{t "ledger-ui.credits"}}</th>
+                                    <th class="px-4 py-2.5 text-right text-xs font-semibold ledger-muted uppercase tracking-wider">{{t "ledger-ui.credit-count"}}</th>
+                                    <th class="px-4 py-2.5 text-right text-xs font-semibold ledger-muted uppercase tracking-wider">{{t "ledger-ui.debits"}}</th>
+                                    <th class="px-4 py-2.5 text-right text-xs font-semibold ledger-muted uppercase tracking-wider">{{t "ledger-ui.debit-count"}}</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -163,7 +163,7 @@
                                         <td class="px-4 py-2 text-right ledger-muted">{{stat.debit_count}}</td>
                                     </tr>
                                 {{else}}
-                                    <tr><td colspan="5" class="px-4 py-6 text-center ledger-muted text-sm">No transactions in this period</td></tr>
+                                    <tr><td colspan="5" class="px-4 py-6 text-center ledger-muted text-sm">{{t "ledger-ui.no-transactions-in-this-period"}}</td></tr>
                                 {{/each}}
                             </tbody>
                         </table>
@@ -174,15 +174,15 @@
                 {{#if this.data.top_wallets}}
                     <div class="mb-6 border ledger-line rounded-lg overflow-hidden">
                         <div class="ledger-subtle px-4 py-2 border-b ledger-line">
-                            <h3 class="text-xs font-semibold ledger-muted uppercase tracking-wider">Top Wallets by Balance</h3>
+                            <h3 class="text-xs font-semibold ledger-muted uppercase tracking-wider">{{t "ledger-ui.top-wallets-by-balance"}}</h3>
                         </div>
                         <table class="w-full text-sm overflow-hidden">
                             <thead>
                                 <tr class="ledger-subtle border-b ledger-line">
-                                    <th class="px-4 py-2.5 text-left text-xs font-semibold ledger-muted uppercase tracking-wider">Wallet</th>
-                                    <th class="px-4 py-2.5 text-left text-xs font-semibold ledger-muted uppercase tracking-wider">Owner</th>
-                                    <th class="px-4 py-2.5 text-left text-xs font-semibold ledger-muted uppercase tracking-wider">Type</th>
-                                    <th class="px-4 py-2.5 text-right text-xs font-semibold ledger-muted uppercase tracking-wider">Balance</th>
+                                    <th class="px-4 py-2.5 text-left text-xs font-semibold ledger-muted uppercase tracking-wider">{{t "ledger-ui.wallet"}}</th>
+                                    <th class="px-4 py-2.5 text-left text-xs font-semibold ledger-muted uppercase tracking-wider">{{t "ledger-ui.owner"}}</th>
+                                    <th class="px-4 py-2.5 text-left text-xs font-semibold ledger-muted uppercase tracking-wider">{{t "ledger-ui.type"}}</th>
+                                    <th class="px-4 py-2.5 text-right text-xs font-semibold ledger-muted uppercase tracking-wider">{{t "ledger-ui.balance"}}</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -198,7 +198,7 @@
                                         </td>
                                     </tr>
                                 {{else}}
-                                    <tr><td colspan="4" class="px-4 py-6 text-center ledger-muted text-sm">No wallets found</td></tr>
+                                    <tr><td colspan="4" class="px-4 py-6 text-center ledger-muted text-sm">{{t "ledger-ui.no-wallets-found"}}</td></tr>
                                 {{/each}}
                             </tbody>
                         </table>
@@ -206,7 +206,7 @@
                 {{/if}}
             {{else}}
                 <div class="flex flex-col items-center justify-center py-20 ledger-muted">
-                    <p class="text-sm">No report data available. Select a period and refresh.</p>
+                    <p class="text-sm">{{t "ledger-ui.no-report-data-available-select-a-period"}}</p>
                 </div>
             {{/if}}
         </div>

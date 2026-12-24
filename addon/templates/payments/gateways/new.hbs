@@ -2,11 +2,11 @@
     <section class="flex-shrink-0 border-b ledger-line ledger-surface px-4 py-4 shadow-sm md:px-6">
         <div class="mx-auto flex w-full max-w-6xl flex-col gap-3 md:flex-row md:items-start md:justify-between">
             <div>
-                <div class="text-xs font-semibold uppercase ledger-muted">Payment gateway setup</div>
-                <h1 class="text-lg font-bold ledger-ink">Connect Payment Gateway</h1>
-                <p class="mt-1 text-sm ledger-muted">Choose a supported provider, enter credentials, configure checkout routing, and prepare the gateway for invoice payments.</p>
+                <div class="text-xs font-semibold uppercase ledger-muted">{{t "ledger-ui.payment-gateway-setup"}}</div>
+                <h1 class="text-lg font-bold ledger-ink">{{t "ledger-ui.connect-payment-gateway"}}</h1>
+                <p class="mt-1 text-sm ledger-muted">{{t "ledger-ui.choose-a-supported-provider-enter-credentials-co"}}</p>
             </div>
-            <Button @icon="times" @text="Cancel" @size="sm" @onClick={{this.cancel}} />
+            <Button @icon="times" @text={{t "ledger-ui.cancel"}} @size="sm" @onClick={{this.cancel}} />
         </div>
     </section>
 

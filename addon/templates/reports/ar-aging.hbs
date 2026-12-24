@@ -7,7 +7,7 @@
             {{#if this.data}}
                 <div class="ledger-statement-tiles">
                     <div class="ledger-statement-tile is-total">
-                        <span class="ledger-statement-heading">Outstanding</span>
+                        <span class="ledger-statement-heading">{{t "ledger-ui.outstanding"}}</span>
                         <span class="ledger-statement-figure">{{format-currency this.data.grand_total this.companyCurrency}}</span>
                     </div>
                     {{#each this.bucketSummary as |bucket|}}
@@ -17,13 +17,13 @@
                         </div>
                     {{/each}}
                 </div>
-                <div role="table" aria-label="Outstanding invoices" class="ledger-statement-table is-cols-5">
+                <div role="table" aria-label={{t "ledger-ui.outstanding-invoices"}} class="ledger-statement-table is-cols-5">
                     <div role="row" class="ledger-statement-row is-head">
-                        <span role="columnheader">Invoice</span>
-                        <span role="columnheader">Customer</span>
-                        <span role="columnheader">Due</span>
-                        <span role="columnheader">Age</span>
-                        <span role="columnheader" class="is-amount">Balance</span>
+                        <span role="columnheader">{{t "ledger-ui.invoice"}}</span>
+                        <span role="columnheader">{{t "ledger-ui.customer"}}</span>
+                        <span role="columnheader">{{t "ledger-ui.due"}}</span>
+                        <span role="columnheader">{{t "ledger-ui.age"}}</span>
+                        <span role="columnheader" class="is-amount">{{t "ledger-ui.balance"}}</span>
                     </div>
                     {{#each this.allInvoices as |invoice|}}
                         <div role="row" class="ledger-statement-row is-line is-flat">
@@ -38,26 +38,26 @@
                             <span role="cell" class="is-amount">{{format-currency invoice.balance (or invoice.currency this.companyCurrency)}}</span>
                         </div>
                     {{else}}
-                        <div role="row" class="ledger-statement-row is-line is-empty"><span role="cell">No outstanding receivables</span></div>
+                        <div role="row" class="ledger-statement-row is-line is-empty"><span role="cell">{{t "ledger-ui.no-outstanding-receivables"}}</span></div>
                     {{/each}}
                 </div>
             {{else}}
-                <div class="ledger-statement-state">No receivables aging for this day.</div>
+                <div class="ledger-statement-state">{{t "ledger-ui.no-receivables-aging-for-this-day"}}</div>
             {{/if}}
         </:default>
     </Report::Frame>
 {{else}}
-    <Layout::Section::Header @title="AR Aging" @actionsWrapperClass="flex flex-row items-center space-x-2">
+    <Layout::Section::Header @title={{t "ledger-ui.ar-aging"}} @actionsWrapperClass="flex flex-row items-center space-x-2">
         <div class="flex flex-row items-center space-x-2">
             <DatePicker
                 @value={{this.as_of}}
                 @onSelect={{this.onDateChanged}}
                 @autoClose={{true}}
                 @buttons={{array "clear"}}
-                @placeholder="As of date"
+                @placeholder={{t "ledger-ui.as-of-date"}}
                 class="w-44 form-input form-input-sm"
             />
-            <Button @size="sm" @type="default" @icon="refresh" @helpText="Refresh" {{on "click" this.reload}} />
+            <Button @size="sm" @type="default" @icon="refresh" @helpText={{t "ledger-ui.refresh"}} {{on "click" this.reload}} />
         </div>
     </Layout::Section::Header>
     <Layout::Section::Body class="overflow-y-auto h-full">
@@ -67,14 +67,14 @@
             {{else if this.data}}
                 <div class="flex items-center justify-between mb-6">
                     <div>
-                        <h2 class="text-lg font-semibold ledger-ink">Accounts Receivable Aging</h2>
+                        <h2 class="text-lg font-semibold ledger-ink">{{t "ledger-ui.accounts-receivable-aging"}}</h2>
                         {{#if this.data.as_of_date}}
-                            <p class="text-sm ledger-muted mt-0.5">As of {{format-date-fns this.data.as_of_date "MMMM d, yyyy"}}</p>
+                            <p class="text-sm ledger-muted mt-0.5">{{t "ledger-ui.as-of"}} {{format-date-fns this.data.as_of_date "MMMM d, yyyy"}}</p>
                         {{/if}}
                     </div>
                     {{#if this.data.grand_total}}
                         <div class="text-right">
-                            <p class="text-xs ledger-muted uppercase tracking-wide">Total Outstanding</p>
+                            <p class="text-xs ledger-muted uppercase tracking-wide">{{t "ledger-ui.total-outstanding"}}</p>
                             <p class="text-lg font-bold ledger-ink">{{format-currency this.data.grand_total this.companyCurrency}}</p>
                         </div>
                     {{/if}}
@@ -91,16 +91,16 @@
 
                 <div class="border ledger-line rounded-lg overflow-hidden">
                     <div class="ledger-subtle px-4 py-2 border-b ledger-line">
-                        <h3 class="text-xs font-semibold ledger-muted uppercase tracking-wider">Outstanding Invoices</h3>
+                        <h3 class="text-xs font-semibold ledger-muted uppercase tracking-wider">{{t "ledger-ui.outstanding-invoices-2"}}</h3>
                     </div>
                     <table class="w-full text-sm overflow-hidden">
                         <thead>
                             <tr class="border-b ledger-line ledger-subtle">
-                                <th class="px-4 py-2 text-left text-xs font-semibold ledger-muted uppercase tracking-wider">Invoice</th>
-                                <th class="px-4 py-2 text-left text-xs font-semibold ledger-muted uppercase tracking-wider">Customer</th>
-                                <th class="px-4 py-2 text-left text-xs font-semibold ledger-muted uppercase tracking-wider">Due Date</th>
-                                <th class="px-4 py-2 text-right text-xs font-semibold ledger-muted uppercase tracking-wider">Balance</th>
-                                <th class="px-4 py-2 text-center text-xs font-semibold ledger-muted uppercase tracking-wider">Bucket</th>
+                                <th class="px-4 py-2 text-left text-xs font-semibold ledger-muted uppercase tracking-wider">{{t "ledger-ui.invoice"}}</th>
+                                <th class="px-4 py-2 text-left text-xs font-semibold ledger-muted uppercase tracking-wider">{{t "ledger-ui.customer"}}</th>
+                                <th class="px-4 py-2 text-left text-xs font-semibold ledger-muted uppercase tracking-wider">{{t "ledger-ui.due-date"}}</th>
+                                <th class="px-4 py-2 text-right text-xs font-semibold ledger-muted uppercase tracking-wider">{{t "ledger-ui.balance"}}</th>
+                                <th class="px-4 py-2 text-center text-xs font-semibold ledger-muted uppercase tracking-wider">{{t "ledger-ui.bucket"}}</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -117,14 +117,14 @@
                                     </td>
                                 </tr>
                             {{else}}
-                                <tr><td colspan="5" class="px-4 py-6 text-center ledger-muted text-sm">No outstanding receivables</td></tr>
+                                <tr><td colspan="5" class="px-4 py-6 text-center ledger-muted text-sm">{{t "ledger-ui.no-outstanding-receivables"}}</td></tr>
                             {{/each}}
                         </tbody>
                     </table>
                 </div>
             {{else}}
                 <div class="flex flex-col items-center justify-center py-20 ledger-muted">
-                    <p class="text-sm">No report data available. Select a date and refresh.</p>
+                    <p class="text-sm">{{t "ledger-ui.no-report-data-available-select-a-date"}}</p>
                 </div>
             {{/if}}
         </div>

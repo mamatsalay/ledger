@@ -1,7 +1,7 @@
 <Modal::Default @modalIsOpened={{@modalIsOpened}} @options={{@options}} @confirm={{@onConfirm}} @decline={{@onDecline}}>
     <div class="modal-body-container">
         {{#if this.hasRefunds}}
-            <InputGroup @name="Customer Email" @helpText="Used when sending a refund URI from the rows below.">
+            <InputGroup @name={{t "ledger-ui.customer-email"}} @helpText={{t "ledger-ui.used-when-sending-a-refund-uri-from"}}>
                 <Input @value={{this.email}} @type="email" class="form-input w-full" placeholder="customer@example.com" {{on "input" this.setEmail}} />
             </InputGroup>
 
@@ -24,9 +24,9 @@
                                 </div>
                             </div>
                             <div class="flex flex-shrink-0 items-center gap-2">
-                                <Button class="whitespace-nowrap" @icon="rotate" @text="Verify Status" @size="xs" @type="default" @onClick={{fn this.verifyRefundStatus refund}} />
+                                <Button class="whitespace-nowrap" @icon="rotate" @text={{t "ledger-ui.verify-status"}} @size="xs" @type="default" @onClick={{fn this.verifyRefundStatus refund}} />
                                 {{#if refund.refund_url}}
-                                    <Button class="whitespace-nowrap" @icon="paper-plane" @text="Send Email" @size="xs" @type="default" @onClick={{fn this.sendRefundUri refund}} />
+                                    <Button class="whitespace-nowrap" @icon="paper-plane" @text={{t "ledger-ui.send-email"}} @size="xs" @type="default" @onClick={{fn this.sendRefundUri refund}} />
                                 {{/if}}
                             </div>
                         </div>
@@ -39,7 +39,7 @@
                                     </a>
                                 </ClickToCopy>
                                 <ClickToCopy @value={{refund.refund_url}} class="flex-shrink-0">
-                                    <span class="text-xs font-semibold ledger-accent ledger-hover-ink">Copy</span>
+                                    <span class="text-xs font-semibold ledger-accent ledger-hover-ink">{{t "ledger-ui.copy"}}</span>
                                 </ClickToCopy>
                             </div>
                             {{#if refund.taler_refund_uri}}
@@ -48,13 +48,13 @@
                                         <span class="block truncate font-mono text-[11px] ledger-muted">{{refund.taler_refund_uri}}</span>
                                     </ClickToCopy>
                                     <ClickToCopy @value={{refund.taler_refund_uri}} class="flex-shrink-0">
-                                        <span class="text-xs font-semibold ledger-accent ledger-hover-ink">Copy URI</span>
+                                        <span class="text-xs font-semibold ledger-accent ledger-hover-ink">{{t "ledger-ui.copy-uri"}}</span>
                                     </ClickToCopy>
                                 </div>
                             {{/if}}
                         {{else}}
                             <div class="mt-3 rounded-md ledger-subtle p-2 text-xs ledger-muted">
-                                This refund does not expose a customer refund URI.
+                                {{t "ledger-ui.this-refund-does-not-expose-a-customer"}}
                             </div>
                         {{/if}}
                     </div>
@@ -62,7 +62,7 @@
             </div>
         {{else}}
             <div class="rounded-md border ledger-line p-4 text-sm ledger-muted">
-                No refund URI has been issued for this invoice yet.
+                {{t "ledger-ui.no-refund-uri-has-been-issued-for"}}
             </div>
         {{/if}}
     </div>

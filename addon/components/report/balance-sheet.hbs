@@ -1,15 +1,15 @@
 <div class="space-y-6">
     <div class="flex items-center justify-between">
-        <h2 class="text-lg font-semibold ledger-ink">Balance Sheet</h2>
+        <h2 class="text-lg font-semibold ledger-ink">{{t "ledger-ui.balance-sheet"}}</h2>
         {{#if @data.as_of}}
-            <span class="text-sm ledger-muted">As of {{format-date-fns @data.as_of "MMMM d, yyyy"}}</span>
+            <span class="text-sm ledger-muted">{{t "ledger-ui.as-of"}} {{format-date-fns @data.as_of "MMMM d, yyyy"}}</span>
         {{/if}}
         <Badge @color={{if @data.balanced "green" "red"}}>{{if @data.balanced "Balanced" "Unbalanced"}}</Badge>
     </div>
 
     {{! Assets }}
     <div>
-        <h3 class="text-sm font-semibold ledger-ink uppercase tracking-wide mb-2">Assets</h3>
+        <h3 class="text-sm font-semibold ledger-ink uppercase tracking-wide mb-2">{{t "ledger-ui.assets"}}</h3>
         <table class="w-full text-sm">
             <tbody>
                 {{#each @data.assets as |item|}}
@@ -22,7 +22,7 @@
             </tbody>
             <tfoot>
                 <tr class="border-t-2 ledger-line">
-                    <td colspan="2" class="py-2 font-semibold ledger-ink">Total Assets</td>
+                    <td colspan="2" class="py-2 font-semibold ledger-ink">{{t "ledger-ui.total-assets"}}</td>
                     <td class="py-2 text-right font-bold ledger-ink">{{format-currency @data.total_assets @data.currency}}</td>
                 </tr>
             </tfoot>
@@ -31,7 +31,7 @@
 
     {{! Liabilities }}
     <div>
-        <h3 class="text-sm font-semibold ledger-ink uppercase tracking-wide mb-2">Liabilities</h3>
+        <h3 class="text-sm font-semibold ledger-ink uppercase tracking-wide mb-2">{{t "ledger-ui.liabilities"}}</h3>
         <table class="w-full text-sm">
             <tbody>
                 {{#each @data.liabilities as |item|}}
@@ -44,7 +44,7 @@
             </tbody>
             <tfoot>
                 <tr class="border-t-2 ledger-line">
-                    <td colspan="2" class="py-2 font-semibold ledger-ink">Total Liabilities</td>
+                    <td colspan="2" class="py-2 font-semibold ledger-ink">{{t "ledger-ui.total-liabilities"}}</td>
                     <td class="py-2 text-right font-bold ledger-ink">{{format-currency @data.total_liabilities @data.currency}}</td>
                 </tr>
             </tfoot>
@@ -53,7 +53,7 @@
 
     {{! Equity }}
     <div>
-        <h3 class="text-sm font-semibold ledger-ink uppercase tracking-wide mb-2">Equity</h3>
+        <h3 class="text-sm font-semibold ledger-ink uppercase tracking-wide mb-2">{{t "ledger-ui.equity"}}</h3>
         <table class="w-full text-sm">
             <tbody>
                 {{#each @data.equity as |item|}}
@@ -66,7 +66,7 @@
             </tbody>
             <tfoot>
                 <tr class="border-t-2 ledger-line">
-                    <td colspan="2" class="py-2 font-semibold ledger-ink">Total Equity</td>
+                    <td colspan="2" class="py-2 font-semibold ledger-ink">{{t "ledger-ui.total-equity"}}</td>
                     <td class="py-2 text-right font-bold ledger-ink">{{format-currency @data.total_equity @data.currency}}</td>
                 </tr>
             </tfoot>

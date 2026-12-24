@@ -971,3 +971,423 @@ ledger-customer:
     unpaid-invoices: Unpaid invoices
     unpaid-pill: '{count, plural, one {# unpaid invoice} other {# unpaid invoices}}'
     view-all: All invoices
+
+ledger-ui:
+  account-details: Account Details
+  account-information: Account Information
+  account-name: Account Name
+  account-code: Account Code
+  type: Type
+  status: Status
+  currency: Currency
+  description: Description
+  balance: Balance
+  current-balance: Current Balance
+  record-info: Record Info
+  internal-id: Internal ID
+  created: Created
+  last-updated: Last Updated
+  e-g-cash-and-cash-equivalents: e.g. Cash and Cash Equivalents
+  account-type: Account Type
+  select-account-type: Select account type
+  select-currency: Select currency
+  select-status: Select status
+  optional-description-of-this-account: Optional description of this account...
+  total-debits: Total Debits
+  total-credits: Total Credits
+  net-balance: Net Balance
+  gnu-taler-payment-qr-code: GNU Taler payment QR code
+  gnu-taler-payment-ready: GNU Taler payment ready
+  open-your-taler-wallet-or-scan-the: Open your Taler wallet or scan the QR code with a wallet on another device.
+  open-your-taler-wallet-from-this-browser: 'Open your Taler wallet from this browser, or copy the payment URI into a wallet.'
+  qr-code-unavailable-for-this-payment-response: QR code unavailable for this payment response.
+  open-gnu-taler-wallet: Open GNU Taler Wallet
+  loading-refund: Loading refund...
+  gnu-taler-refund: GNU Taler Refund
+  open-this-refund-with-your-gnu-taler: Open this refund with your GNU Taler wallet.
+  this-refund-is-for-invoice: This refund is for invoice
+  if-your-wallet-does-not-open-automatically: '. If your wallet does not open automatically, scan the QR code or copy the wallet URI.'
+  gnu-taler-refund-qr-code: GNU Taler refund QR code
+  copy: Copy
+  copy-uri: Copy URI
+  manual: Manual
+  recent-gateway-activity: Recent Gateway Activity
+  latest-webhook-payment-refund-and-settlement-rec: 'Latest webhook, payment, refund, and settlement records for this gateway.'
+  no-timestamp: No timestamp
+  no-gateway-activity-has-been-recorded-yet: No gateway activity has been recorded yet.
+  actions: Actions
+  provider-operations-an-operator-is-likely-to: Provider operations an operator is likely to need next.
+  webhook-url-unavailable-until-this-gateway-has: Webhook URL unavailable until this gateway has a driver.
+  provider-status: Provider status
+  provider-status-2: Provider Status
+  usability-signals-at-a-glance: Usability signals at a glance.
+  gateway-setup: Gateway Setup
+  configuration-ledger-uses-for-routing-provider-s: 'Configuration Ledger uses for routing, provider setup, and checkout availability.'
+  edit-gateway: Edit Gateway
+  identity: Identity
+  routing: Routing
+  provider-configuration: Provider Configuration
+  provider-tools: Provider Tools
+  run-provider-facing-checks-and-provisioning-acti: Run provider-facing checks and provisioning actions with a clear expected result.
+  refresh: Refresh
+  reload-diagnostics-without-changing-the-provider: Reload diagnostics without changing the provider.
+  expected-result: 'Expected result:'
+  provider-tool-results: Provider tool results
+  last-results: Last Results
+  pending: Pending
+  this-gateway-driver-does-not-expose-provider: This gateway driver does not expose provider diagnostics.
+  choose-payment-gateway: Choose Payment Gateway
+  select-the-provider-ledger-should-use-for: 'Select the provider Ledger should use for invoice checkout, payment confirmation, refunds, and settlement tracking.'
+  selected: Selected
+  gateway-credentials: Gateway Credentials
+  enter-the-provider-configuration-ledger-stores-o: Enter the provider configuration Ledger stores on this gateway. Tokens are saved on the gateway record and are never shown in invoice checkout.
+  select-option: Select option
+  this-gateway-does-not-require-provider-credentia: This gateway does not require provider credentials.
+  choose-a-payment-gateway-before-entering-credent: Choose a payment gateway before entering credentials.
+  selected-gateway-driver: Selected gateway driver
+  routing-and-status: Routing And Status
+  name-the-gateway-choose-the-environment-and: 'Name the gateway, choose the environment, and configure where customers and providers return payment events.'
+  gateway-name: Gateway name
+  e-g-gnu-taler-sandbox: e.g. GNU Taler Sandbox
+  code: Code
+  e-g-taler-sandbox: e.g. taler_sandbox
+  environment: Environment
+  select-environment: Select environment
+  return-url: Return URL
+  the-url-the-customer-is-redirected-to: The URL the customer is redirected to after payment.
+  webhook-callback-url: Webhook / Callback URL
+  the-registered-provider-webhook-endpoint-for-thi: The registered provider webhook endpoint for this gateway.
+  optional-operating-notes-for-this-gateway: Optional operating notes for this gateway.
+  gateway-checkout-readiness: Gateway checkout readiness
+  checkout-readiness: Checkout Readiness
+  driver-selected: Driver selected
+  credentials: Credentials
+  review-gateway-setup: Review Gateway Setup
+  confirm-the-configuration-before-saving-existing: Confirm the configuration before saving. Existing gateways can run a live credential check from here.
+  gateway: Gateway
+  mode: Mode
+  gateway-after-saving-steps: Gateway after saving steps
+  after-saving: After Saving
+  use-the-gateway-details-screen-to-register: 'Use the gateway details screen to register webhooks, create test orders, and inspect diagnostics.'
+  for-gnu-taler-sandbox-gateways-can-use: 'For GNU Taler, sandbox gateways can use the hosted Fleetbase Merchant Backend URL when no backend URL is supplied, but API tokens must still be configured.'
+  back: Back
+  next: Next
+  cancel: Cancel
+  payment-gateways: Payment Gateways
+  configure-checkout-providers-manual-methods-webh: 'Configure checkout providers, manual methods, webhooks, refunds, and settlement readiness from one workflow.'
+  add-gateway: Add Gateway
+  connected-gateways: Connected Gateways
+  review-configured-providers-checkout-availabilit: 'Review configured providers, checkout availability, environments, and operational status.'
+  supported-gateways: Supported Gateways
+  connect-supported-gateway-drivers-or-manage-exis: Connect supported gateway drivers or manage existing configured accounts.
+  loading-gateway-status: Loading gateway status
+  date: Date
+  event-type: Event Type
+  gateway-ref: Gateway Ref
+  amount: Amount
+  refund: Refund
+  reconciliation: Reconciliation
+  no-webhook-events-recorded: No webhook events recorded
+  invoice-information: Invoice Information
+  invoice-number: Invoice Number
+  invoice-date: Invoice Date
+  due-date: Due Date
+  overdue: Overdue
+  order: Order
+  template: Template
+  sent-at: Sent At
+  viewed-at: Viewed At
+  paid-at: Paid At
+  invoice-url: Invoice URL
+  customer: Customer
+  name: Name
+  email: Email
+  phone: Phone
+  line-items: Line Items
+  qty: Qty
+  unit-price: Unit Price
+  tax: Tax %
+  subtotal: Subtotal
+  tax-2: Tax
+  total: Total
+  no-line-items-recorded: No line items recorded.
+  payment-summary: Payment Summary
+  total-amount: Total Amount
+  amount-paid: Amount Paid
+  balance-due: Balance Due
+  notes: Notes
+  terms: Terms
+  invoice-details: Invoice Details
+  auto-generated-if-left-blank: Auto-generated if left blank
+  invoice-template: Invoice Template
+  select-a-template-optional: Select a template (optional)
+  search-contacts-or-vendors: Search contacts or vendors…
+  dates: Dates
+  notes-terms: Notes & Terms
+  add-any-notes-or-payment-instructions-for: Add any notes or payment instructions for the customer…
+  payment-terms-e-g-net-30: 'Payment terms, e.g. Net 30…'
+  item-description: Item description
+  no-line-items-yet: No line items yet.
+  add-one: Add one
+  add-line-item: Add line item
+  due: Due
+  no-due-date: No due date
+  journal-entry: Journal Entry
+  entry-information: Entry Information
+  entry-number: Entry Number
+  entry-date: Entry Date
+  source: Source
+  double-entry: Double-Entry
+  debit: Debit
+  debit-account: Debit Account
+  debit-account-code: Debit Account Code
+  credit: Credit
+  credit-account: Credit Account
+  credit-account-code: Credit Account Code
+  e-g-je-0001: e.g. JE-0001
+  select-entry-type: Select entry type
+  select-debit-account: Select debit account
+  select-credit-account: Select credit account
+  describe-the-purpose-of-this-journal-entry: Describe the purpose of this journal entry...
+  system: System
+  dashboard-period: Dashboard period
+  remaining-refundable: 'Remaining refundable:'
+  paid: Paid
+  refunded: Refunded
+  available: Available
+  payment: Payment
+  refunds-are-issued-against-the-original-successf: Refunds are issued against the original successful gateway payment.
+  select-payment: Select payment...
+  reference: 'Reference:'
+  refund-type: Refund Type
+  use-full-for-the-selected-payment-s: 'Use full for the selected payment''s remaining refundable amount, or custom for a partial refund.'
+  the-amount-cannot-exceed-the-remaining-refundabl: The amount cannot exceed the remaining refundable amount.
+  reason: Reason
+  optional-note-recorded-with-the-gateway-refund: Optional note recorded with the gateway refund and Ledger reversal.
+  reason-for-refund: Reason for refund
+  gnu-taler-may-return-a-refund-uri: GNU Taler may return a refund URI. Share it with the customer so they can open it with their Taler wallet and accept the refund.
+  customer-email: Customer Email
+  used-when-sending-a-refund-uri-from: Used when sending a refund URI from the rows below.
+  verify-status: Verify Status
+  send-email: Send Email
+  this-refund-does-not-expose-a-customer: This refund does not expose a customer refund URI.
+  no-refund-uri-has-been-issued-for: No refund URI has been issued for this invoice yet.
+  customer-refund-link: Customer Refund Link
+  send-this-fleetbase-link-to-the-customer: Send this Fleetbase link to the customer. It opens a Taler wallet handoff page.
+  wallet-uri: Wallet URI
+  advanced-fallback-for-copying-directly-into-a: Advanced fallback for copying directly into a GNU Taler wallet.
+  defaults-to-the-invoice-customer-email-when: Defaults to the invoice customer email when available.
+  refund-status: Refund Status
+  wallet-status: Wallet Status
+  gateway-refund-transaction: 'Gateway refund transaction:'
+  amount-to-add-to-this-wallet: Amount to add to this wallet.
+  optional-note-for-this-transaction: Optional note for this transaction.
+  manual-top-up: Manual top-up
+  from: From
+  to-wallet: To Wallet
+  select-the-destination-wallet-to-transfer-funds: Select the destination wallet to transfer funds into.
+  search-wallets: Search wallets...
+  amount-to-transfer: Amount to transfer.
+  optional-note-for-this-transfer: Optional note for this transfer.
+  internal-transfer: Internal transfer
+  no-invoice-found-for-this-order: No invoice found for this order.
+  an-invoice-is-generated-automatically-when-a: An invoice is generated automatically when a service rate is purchased.
+  view: View
+  open-in-ledger: Open in Ledger
+  open-full-invoice-in-ledger: Open full invoice in Ledger
+  accounts-receivable-aging: Accounts Receivable Aging
+  as-of: As of
+  invoice: Invoice
+  days-overdue: Days Overdue
+  bucket: Bucket
+  no-outstanding-receivables: No outstanding receivables
+  total-outstanding: Total Outstanding
+  balance-sheet: Balance Sheet
+  assets: Assets
+  total-assets: Total Assets
+  liabilities: Liabilities
+  total-liabilities: Total Liabilities
+  equity: Equity
+  total-equity: Total Equity
+  cash-flow-statement: Cash Flow Statement
+  operating-activities: Operating Activities
+  net-operating-cash-flow: Net Operating Cash Flow
+  financing-activities: Financing Activities
+  net-financing-cash-flow: Net Financing Cash Flow
+  net-change-in-cash: Net Change in Cash
+  reports: Reports
+  the-report-couldn-t-load: The report couldn’t load.
+  try-again: Try again
+  income-statement: Income Statement
+  revenue: Revenue
+  total-revenue: Total Revenue
+  expenses: Expenses
+  total-expenses: Total Expenses
+  net-income: Net Income
+  to: To
+  apply: Apply
+  compare-to: Compare to
+  account: Account
+  change: Change
+  transaction-details: Transaction Details
+  transaction-information: Transaction Information
+  reference-id: Reference ID
+  direction: Direction
+  gateway-transaction-id: Gateway Transaction ID
+  payment-method: Payment Method
+  card: Card
+  reference-2: Reference
+  amounts: Amounts
+  fee: Fee
+  net-amount: Net Amount
+  balance-after: Balance After
+  settlement: Settlement
+  exchange-rate: Exchange Rate
+  settled-currency: Settled Currency
+  settled-amount: Settled Amount
+  settled-at: Settled At
+  parties: Parties
+  payer: Payer
+  payee: Payee
+  initiated-by: Initiated By
+  ip-address: IP Address
+  failure-information: Failure Information
+  failure-code: Failure Code
+  failure-reason: Failure Reason
+  description-notes: Description & Notes
+  core-information: Core Information
+  select-type: Select type
+  select-direction: Select direction
+  fee-amount: Fee Amount
+  tax-amount: Tax Amount
+  gateway-payment: Gateway & Payment
+  e-g-stripe: e.g. stripe
+  gateway-transaction-reference: Gateway transaction reference
+  select-payment-method: Select payment method
+  external-reference: External reference
+  short-description-of-this-transaction: Short description of this transaction
+  internal-notes: Internal notes...
+  wallet-details: Wallet Details
+  wallet-information: Wallet Information
+  wallet-name: Wallet Name
+  frozen: Frozen
+  owner-details: Owner Details
+  owner: Owner
+  owner-type: Owner Type
+  email-phone: Email / Phone
+  e-g-main-wallet: e.g. Main Wallet
+  select-wallet-type: Select wallet type
+  owner-uuid: Owner UUID
+  select-owner-type: Select owner type
+  settings: Settings
+  freeze-this-wallet: Freeze this wallet
+  frozen-wallets-cannot-send-or-receive-funds: Frozen wallets cannot send or receive funds.
+  recent-financial-activity: Recent Financial Activity
+  latest-journal-entries-posted-to-the-ledger: Latest journal entries posted to the ledger
+  no-recent-journal-entries: No recent journal entries.
+  ar-aging-risk: AR Aging Risk
+  open-invoices: open invoices
+  no-outstanding-receivables-2: No outstanding receivables.
+  ar-aging-summary: AR Aging Summary
+  no-ar-aging-data: No AR aging data.
+  cash-flow-summary: Cash Flow Summary
+  net-cash-change: net cash change
+  no-cash-flow-data-yet: No cash flow data yet.
+  invoice-pipeline: Invoice Pipeline
+  invoices-open-balance-tracked-by-status: invoices · open balance tracked by status
+  no-invoices-yet: No invoices yet.
+  invoice-summary: Invoice Summary
+  no-invoice-data: No invoice data.
+  active-wallets: Active Wallets
+  open-invoices-2: Open Invoices
+  outstanding-ar: Outstanding AR
+  overdue-ar: Overdue AR
+  wallet-balance: Wallet Balance
+  financial-reports: Financial Reports
+  jump-into-the-source-reports-behind-the: Jump into the source reports behind the dashboard
+  cash-flow: Cash Flow
+  ar-aging: AR Aging
+  wallet-summary: Wallet Summary
+  general-ledger: General Ledger
+  revenue-chart: Revenue Chart
+  no-revenue-data-for-this-period: No revenue data for this period.
+  revenue-trend: Revenue Trend
+  revenue-2: revenue ·
+  no-revenue-data-yet: No revenue data yet.
+  top-wallets: Top Wallets
+  no-wallet-data: No wallet data.
+  wallet-balances: Wallet Balances
+  grouped-by-currency-with-top-active-wallets: Grouped by currency with top active wallets
+  account-type-2: Account type
+  ref: Ref
+  no-journal-entries-for-this-account: No journal entries for this account
+  in-this-period: in this period
+  totals: Totals
+  no-accounts-yet-create-accounts-in-the: No accounts yet. Create accounts in the chart of accounts to see their entries here.
+  select-date-range: Select date range
+  ref-2: 'Ref #'
+  in-the-selected-period: in the selected period
+  no-accounts-found: No accounts found.
+  create-accounts-in-the-chart-of-accounts: Create accounts in the Chart of Accounts to see entries here.
+  search-ledger: Search Ledger...
+  invoice-templates: Invoice Templates
+  webhook: 'Webhook:'
+  created-2: 'Created:'
+  updated: 'Updated:'
+  delete: Delete
+  gateway-sections: Gateway sections
+  payment-gateway-setup: Payment gateway setup
+  edit: Edit
+  review-provider-credentials-routing-status-webho: 'Review provider credentials, routing, status, webhook details, and operational readiness for this gateway.'
+  connect-payment-gateway: Connect Payment Gateway
+  choose-a-supported-provider-enter-credentials-co: 'Choose a supported provider, enter credentials, configure checkout routing, and prepare the gateway for invoice payments.'
+  outstanding: Outstanding
+  outstanding-invoices: Outstanding invoices
+  age: Age
+  no-receivables-aging-for-this-day: No receivables aging for this day.
+  as-of-date: As of date
+  outstanding-invoices-2: Outstanding Invoices
+  no-report-data-available-select-a-date: No report data available. Select a date and refresh.
+  balance-sheet-2: Balance sheet
+  'no': 'No'
+  total-liabilities-equity: Total liabilities & equity
+  no-balance-sheet-for-this-day: No balance sheet for this day.
+  total-liabilities-equity-2: Total Liabilities & Equity
+  cash-flow-2: Cash flow
+  activity: Activity
+  net-cash: Net cash
+  net: Net
+  net-change-in-cash-2: Net change in cash
+  no-cash-flow-for-this-period: No cash flow for this period.
+  select-period: Select period
+  no-operating-activity-data: No operating activity data
+  no-financing-activity-data: No financing activity data
+  no-report-data-available-select-a-period: No report data available. Select a period and refresh.
+  no-revenue-recorded: No revenue recorded
+  no-expenses-recorded: No expenses recorded
+  run-report: Run Report
+  select-a-report-and-click-run-report: Select a report and click "Run Report" to generate it.
+  trial-balance: Trial balance
+  no-account-balances-on-this-day: No account balances on this day
+  no-trial-balance-for-this-day: No trial balance for this day.
+  trial-balance-2: Trial Balance
+  no-account-data-available: No account data available
+  wallets-by-owner: Wallets by owner
+  wallets: Wallets
+  no-wallets: No wallets
+  activity-in-the-period: Activity in the period
+  credits: Credits
+  count: Count
+  debits: Debits
+  top-wallets-2: Top wallets
+  wallet: Wallet
+  no-wallet-activity-for-this-period: No wallet activity for this period.
+  wallets-by-owner-type: Wallets by Owner Type
+  total-balance: Total Balance
+  no-wallet-data-2: No wallet data
+  period-transaction-activity: Period Transaction Activity
+  credit-count: Credit Count
+  debit-count: Debit Count
+  no-transactions-in-this-period: No transactions in this period
+  top-wallets-by-balance: Top Wallets by Balance
+  no-wallets-found: No wallets found

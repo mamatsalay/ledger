@@ -1,6 +1,6 @@
 <div class="space-y-6">
     <div class="flex items-center justify-between">
-        <h2 class="text-lg font-semibold ledger-ink">Cash Flow Statement</h2>
+        <h2 class="text-lg font-semibold ledger-ink">{{t "ledger-ui.cash-flow-statement"}}</h2>
         {{#if @data.period}}
             <span class="text-sm ledger-muted">{{@data.period}}</span>
         {{/if}}
@@ -8,7 +8,7 @@
 
     {{! Operating Activities }}
     <div>
-        <h3 class="text-sm font-semibold ledger-ink uppercase tracking-wide mb-2">Operating Activities</h3>
+        <h3 class="text-sm font-semibold ledger-ink uppercase tracking-wide mb-2">{{t "ledger-ui.operating-activities"}}</h3>
         <table class="w-full text-sm">
             <tbody>
                 {{#each @data.operating as |item|}}
@@ -20,7 +20,7 @@
             </tbody>
             <tfoot>
                 <tr class="border-t-2 ledger-line">
-                    <td class="py-2 font-semibold ledger-ink">Net Operating Cash Flow</td>
+                    <td class="py-2 font-semibold ledger-ink">{{t "ledger-ui.net-operating-cash-flow"}}</td>
                     <td class="py-2 text-right font-bold {{if (gt @data.net_operating 0) 'ledger-ok' 'ledger-critical'}}">{{format-currency @data.net_operating @data.currency}}</td>
                 </tr>
             </tfoot>
@@ -29,7 +29,7 @@
 
     {{! Financing Activities }}
     <div>
-        <h3 class="text-sm font-semibold ledger-ink uppercase tracking-wide mb-2">Financing Activities</h3>
+        <h3 class="text-sm font-semibold ledger-ink uppercase tracking-wide mb-2">{{t "ledger-ui.financing-activities"}}</h3>
         <table class="w-full text-sm">
             <tbody>
                 {{#each @data.financing as |item|}}
@@ -41,7 +41,7 @@
             </tbody>
             <tfoot>
                 <tr class="border-t-2 ledger-line">
-                    <td class="py-2 font-semibold ledger-ink">Net Financing Cash Flow</td>
+                    <td class="py-2 font-semibold ledger-ink">{{t "ledger-ui.net-financing-cash-flow"}}</td>
                     <td class="py-2 text-right font-bold {{if (gt @data.net_financing 0) 'ledger-ok' 'ledger-critical'}}">{{format-currency @data.net_financing @data.currency}}</td>
                 </tr>
             </tfoot>
@@ -51,7 +51,7 @@
     {{! Net Change }}
     <div class="border-t-2 ledger-line pt-4">
         <div class="flex justify-between items-center">
-            <span class="text-base font-bold ledger-ink">Net Change in Cash</span>
+            <span class="text-base font-bold ledger-ink">{{t "ledger-ui.net-change-in-cash"}}</span>
             <span class="text-base font-bold {{if (gt @data.net_change 0) 'ledger-ok' 'ledger-critical'}}">
                 {{format-currency @data.net_change @data.currency}}
             </span>

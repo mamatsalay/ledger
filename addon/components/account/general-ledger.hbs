@@ -7,15 +7,15 @@
         {{#if this.summary}}
             <div class="grid grid-cols-3 gap-3 p-4 border-b ledger-line">
                 <div class="ledger-subtle rounded p-3 text-center">
-                    <p class="text-xs ledger-muted mb-1">Total Debits</p>
+                    <p class="text-xs ledger-muted mb-1">{{t "ledger-ui.total-debits"}}</p>
                     <p class="text-sm font-semibold ledger-ink">{{format-currency this.summary.total_debits @resource.currency}}</p>
                 </div>
                 <div class="ledger-subtle rounded p-3 text-center">
-                    <p class="text-xs ledger-muted mb-1">Total Credits</p>
+                    <p class="text-xs ledger-muted mb-1">{{t "ledger-ui.total-credits"}}</p>
                     <p class="text-sm font-semibold ledger-ink">{{format-currency this.summary.total_credits @resource.currency}}</p>
                 </div>
                 <div class="ledger-subtle rounded p-3 text-center">
-                    <p class="text-xs ledger-muted mb-1">Net Balance</p>
+                    <p class="text-xs ledger-muted mb-1">{{t "ledger-ui.net-balance"}}</p>
                     <p class="text-sm font-semibold ledger-ink">{{format-currency this.summary.net_balance @resource.currency}}</p>
                 </div>
             </div>

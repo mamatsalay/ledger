@@ -8,12 +8,12 @@
         </:controls>
         <:default>
             {{#if this.data}}
-                <div role="table" aria-label="Trial balance" class="ledger-statement-table is-cols-4">
+                <div role="table" aria-label={{t "ledger-ui.trial-balance"}} class="ledger-statement-table is-cols-4">
                     <div role="row" class="ledger-statement-row is-head">
-                        <span role="columnheader">Account</span>
-                        <span role="columnheader">Type</span>
-                        <span role="columnheader" class="is-amount">Debit</span>
-                        <span role="columnheader" class="is-amount">Credit</span>
+                        <span role="columnheader">{{t "ledger-ui.account"}}</span>
+                        <span role="columnheader">{{t "ledger-ui.type"}}</span>
+                        <span role="columnheader" class="is-amount">{{t "ledger-ui.debit"}}</span>
+                        <span role="columnheader" class="is-amount">{{t "ledger-ui.credit"}}</span>
                     </div>
                     {{#each this.data.accounts as |row|}}
                         <div role="row" class="ledger-statement-row is-line is-flat">
@@ -23,32 +23,32 @@
                             <span role="cell" class="is-amount">{{if row.credit (format-currency row.credit this.companyCurrency) "—"}}</span>
                         </div>
                     {{else}}
-                        <div role="row" class="ledger-statement-row is-line is-empty"><span role="cell">No account balances on this day</span></div>
+                        <div role="row" class="ledger-statement-row is-line is-empty"><span role="cell">{{t "ledger-ui.no-account-balances-on-this-day"}}</span></div>
                     {{/each}}
                     <div role="row" class="ledger-statement-row is-total{{unless this.data.balanced ' is-bad'}}">
-                        <span role="rowheader">Totals</span>
+                        <span role="rowheader">{{t "ledger-ui.totals"}}</span>
                         <span role="cell"></span>
                         <span role="cell" class="is-amount">{{format-currency this.data.total_debits this.companyCurrency}}</span>
                         <span role="cell" class="is-amount">{{format-currency this.data.total_credits this.companyCurrency}}</span>
                     </div>
                 </div>
             {{else}}
-                <div class="ledger-statement-state">No trial balance for this day.</div>
+                <div class="ledger-statement-state">{{t "ledger-ui.no-trial-balance-for-this-day"}}</div>
             {{/if}}
         </:default>
     </Report::Frame>
 {{else}}
-    <Layout::Section::Header @title="Trial Balance" @actionsWrapperClass="flex flex-row items-center space-x-2">
+    <Layout::Section::Header @title={{t "ledger-ui.trial-balance-2"}} @actionsWrapperClass="flex flex-row items-center space-x-2">
         <div class="flex flex-row items-center space-x-2">
             <DatePicker
                 @value={{this.as_of}}
                 @onSelect={{this.onDateChanged}}
                 @autoClose={{true}}
                 @buttons={{array "clear"}}
-                @placeholder="As of date"
+                @placeholder={{t "ledger-ui.as-of-date"}}
                 class="w-44 form-input form-input-sm"
             />
-            <Button @size="sm" @type="default" @icon="refresh" @helpText="Refresh" {{on "click" this.reload}} />
+            <Button @size="sm" @type="default" @icon="refresh" @helpText={{t "ledger-ui.refresh"}} {{on "click" this.reload}} />
         </div>
     </Layout::Section::Header>
     <Layout::Section::Body class="overflow-y-auto h-full">
@@ -58,9 +58,9 @@
             {{else if this.data}}
                 <div class="flex items-center justify-between mb-6">
                     <div>
-                        <h2 class="text-lg font-semibold ledger-ink">Trial Balance</h2>
+                        <h2 class="text-lg font-semibold ledger-ink">{{t "ledger-ui.trial-balance-2"}}</h2>
                         {{#if this.data.as_of_date}}
-                            <p class="text-sm ledger-muted mt-0.5">As of {{format-date-fns this.data.as_of_date "MMMM d, yyyy"}}</p>
+                            <p class="text-sm ledger-muted mt-0.5">{{t "ledger-ui.as-of"}} {{format-date-fns this.data.as_of_date "MMMM d, yyyy"}}</p>
                         {{/if}}
                     </div>
                     <Badge @color={{if this.data.balanced "green" "red"}}>{{if this.data.balanced "Balanced" "Unbalanced"}}</Badge>
@@ -70,11 +70,11 @@
                     <table class="w-full text-sm overflow-hidden">
                         <thead>
                             <tr class="ledger-subtle border-b ledger-line">
-                                <th class="px-4 py-2.5 text-left text-xs font-semibold ledger-muted uppercase tracking-wider">Code</th>
-                                <th class="px-4 py-2.5 text-left text-xs font-semibold ledger-muted uppercase tracking-wider">Account</th>
-                                <th class="px-4 py-2.5 text-left text-xs font-semibold ledger-muted uppercase tracking-wider">Type</th>
-                                <th class="px-4 py-2.5 text-right text-xs font-semibold ledger-muted uppercase tracking-wider">Debit</th>
-                                <th class="px-4 py-2.5 text-right text-xs font-semibold ledger-muted uppercase tracking-wider">Credit</th>
+                                <th class="px-4 py-2.5 text-left text-xs font-semibold ledger-muted uppercase tracking-wider">{{t "ledger-ui.code"}}</th>
+                                <th class="px-4 py-2.5 text-left text-xs font-semibold ledger-muted uppercase tracking-wider">{{t "ledger-ui.account"}}</th>
+                                <th class="px-4 py-2.5 text-left text-xs font-semibold ledger-muted uppercase tracking-wider">{{t "ledger-ui.type"}}</th>
+                                <th class="px-4 py-2.5 text-right text-xs font-semibold ledger-muted uppercase tracking-wider">{{t "ledger-ui.debit"}}</th>
+                                <th class="px-4 py-2.5 text-right text-xs font-semibold ledger-muted uppercase tracking-wider">{{t "ledger-ui.credit"}}</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -93,12 +93,12 @@
                                     </td>
                                 </tr>
                             {{else}}
-                                <tr><td colspan="5" class="px-4 py-6 text-center ledger-muted text-sm">No account data available</td></tr>
+                                <tr><td colspan="5" class="px-4 py-6 text-center ledger-muted text-sm">{{t "ledger-ui.no-account-data-available"}}</td></tr>
                             {{/each}}
                         </tbody>
                         <tfoot>
                             <tr class="ledger-subtle border-t-2 ledger-line">
-                                <td colspan="3" class="px-4 py-2.5 font-semibold ledger-ink">Totals</td>
+                                <td colspan="3" class="px-4 py-2.5 font-semibold ledger-ink">{{t "ledger-ui.totals"}}</td>
                                 <td class="px-4 py-2.5 text-right font-bold ledger-ink">{{format-currency this.data.total_debits this.companyCurrency}}</td>
                                 <td class="px-4 py-2.5 text-right font-bold ledger-ink">{{format-currency this.data.total_credits this.companyCurrency}}</td>
                             </tr>
@@ -107,7 +107,7 @@
                 </div>
             {{else}}
                 <div class="flex flex-col items-center justify-center py-20 ledger-muted">
-                    <p class="text-sm">No report data available. Select a date and refresh.</p>
+                    <p class="text-sm">{{t "ledger-ui.no-report-data-available-select-a-date"}}</p>
                 </div>
             {{/if}}
         </div>

@@ -5,10 +5,10 @@
         </:controls>
         <:default>
             {{#if this.data}}
-                <div role="table" aria-label="Cash flow" class="ledger-statement-table">
+                <div role="table" aria-label={{t "ledger-ui.cash-flow-2"}} class="ledger-statement-table">
                     <div role="row" class="ledger-statement-row is-head">
-                        <span role="columnheader">Activity</span>
-                        <span role="columnheader" class="is-amount">Net cash</span>
+                        <span role="columnheader">{{t "ledger-ui.activity"}}</span>
+                        <span role="columnheader" class="is-amount">{{t "ledger-ui.net-cash"}}</span>
                     </div>
                     {{#each
                         (array
@@ -26,25 +26,25 @@
                                 <span role="cell" class="is-amount {{if (lt item.net 0) 'is-bad'}}">{{format-currency item.net (or item.currency this.companyCurrency)}}</span>
                             </div>
                         {{else}}
-                            <div role="row" class="ledger-statement-row is-line is-empty"><span role="cell">No {{lowercase section.label}}</span></div>
+                            <div role="row" class="ledger-statement-row is-line is-empty"><span role="cell">{{t "ledger-ui.no"}} {{lowercase section.label}}</span></div>
                         {{/each}}
                         <div role="row" class="ledger-statement-row is-subtotal">
-                            <span role="rowheader">Net {{lowercase section.label}}</span>
+                            <span role="rowheader">{{t "ledger-ui.net"}} {{lowercase section.label}}</span>
                             <span role="cell" class="is-amount">{{format-currency section.total this.companyCurrency}}</span>
                         </div>
                     {{/each}}
                     <div role="row" class="ledger-statement-row is-total">
-                        <span role="rowheader">Net change in cash</span>
+                        <span role="rowheader">{{t "ledger-ui.net-change-in-cash-2"}}</span>
                         <span role="cell" class="is-amount">{{format-currency this.data.net_change this.companyCurrency}}</span>
                     </div>
                 </div>
             {{else}}
-                <div class="ledger-statement-state">No cash flow for this period.</div>
+                <div class="ledger-statement-state">{{t "ledger-ui.no-cash-flow-for-this-period"}}</div>
             {{/if}}
         </:default>
     </Report::Frame>
 {{else}}
-    <Layout::Section::Header @title="Cash Flow" @actionsWrapperClass="flex flex-row items-center space-x-2">
+    <Layout::Section::Header @title={{t "ledger-ui.cash-flow"}} @actionsWrapperClass="flex flex-row items-center space-x-2">
         <div class="flex flex-row items-center space-x-2">
             <DatePicker
                 @value={{this.dateRange}}
@@ -52,10 +52,10 @@
                 @onSelect={{this.onDateRangeChanged}}
                 @autoClose={{true}}
                 @buttons={{array "clear"}}
-                @placeholder="Select period"
+                @placeholder={{t "ledger-ui.select-period"}}
                 class="w-52 form-input form-input-sm"
             />
-            <Button @size="sm" @type="default" @icon="refresh" @helpText="Refresh" {{on "click" this.reload}} />
+            <Button @size="sm" @type="default" @icon="refresh" @helpText={{t "ledger-ui.refresh"}} {{on "click" this.reload}} />
         </div>
     </Layout::Section::Header>
     <Layout::Section::Body class="overflow-y-auto h-full">
@@ -65,7 +65,7 @@
             {{else if this.data}}
                 <div class="flex items-center justify-between mb-6">
                     <div>
-                        <h2 class="text-lg font-semibold ledger-ink">Cash Flow Statement</h2>
+                        <h2 class="text-lg font-semibold ledger-ink">{{t "ledger-ui.cash-flow-statement"}}</h2>
                         {{#if this.data.period}}
                             <p class="text-sm ledger-muted mt-0.5">{{this.data.period}}</p>
                         {{/if}}
@@ -75,7 +75,7 @@
                 {{! Operating Activities }}
                 <div class="mb-6 border ledger-line rounded-lg overflow-hidden">
                     <div class="ledger-subtle px-4 py-2 border-b ledger-line">
-                        <h3 class="text-xs font-semibold ledger-muted uppercase tracking-wider">Operating Activities</h3>
+                        <h3 class="text-xs font-semibold ledger-muted uppercase tracking-wider">{{t "ledger-ui.operating-activities"}}</h3>
                     </div>
                     <table class="w-full text-sm overflow-hidden">
                         <tbody>
@@ -87,12 +87,12 @@
                                     </td>
                                 </tr>
                             {{else}}
-                                <tr><td colspan="2" class="px-4 py-3 text-center ledger-muted text-xs">No operating activity data</td></tr>
+                                <tr><td colspan="2" class="px-4 py-3 text-center ledger-muted text-xs">{{t "ledger-ui.no-operating-activity-data"}}</td></tr>
                             {{/each}}
                         </tbody>
                         <tfoot>
                             <tr class="ledger-subtle border-t-2 ledger-line">
-                                <td class="px-4 py-2.5 font-semibold ledger-ink">Net Operating Cash Flow</td>
+                                <td class="px-4 py-2.5 font-semibold ledger-ink">{{t "ledger-ui.net-operating-cash-flow"}}</td>
                                 <td class="px-4 py-2.5 text-right font-bold {{if (gt this.data.net_operating 0) 'ledger-ok' 'ledger-critical'}}">
                                     {{format-currency this.data.net_operating this.companyCurrency}}
                                 </td>
@@ -104,7 +104,7 @@
                 {{! Financing Activities }}
                 <div class="mb-6 border ledger-line rounded-lg overflow-hidden">
                     <div class="ledger-subtle px-4 py-2 border-b ledger-line">
-                        <h3 class="text-xs font-semibold ledger-muted uppercase tracking-wider">Financing Activities</h3>
+                        <h3 class="text-xs font-semibold ledger-muted uppercase tracking-wider">{{t "ledger-ui.financing-activities"}}</h3>
                     </div>
                     <table class="w-full text-sm overflow-hidden">
                         <tbody>
@@ -116,12 +116,12 @@
                                     </td>
                                 </tr>
                             {{else}}
-                                <tr><td colspan="2" class="px-4 py-3 text-center ledger-muted text-xs">No financing activity data</td></tr>
+                                <tr><td colspan="2" class="px-4 py-3 text-center ledger-muted text-xs">{{t "ledger-ui.no-financing-activity-data"}}</td></tr>
                             {{/each}}
                         </tbody>
                         <tfoot>
                             <tr class="ledger-subtle border-t-2 ledger-line">
-                                <td class="px-4 py-2.5 font-semibold ledger-ink">Net Financing Cash Flow</td>
+                                <td class="px-4 py-2.5 font-semibold ledger-ink">{{t "ledger-ui.net-financing-cash-flow"}}</td>
                                 <td class="px-4 py-2.5 text-right font-bold {{if (gt this.data.net_financing 0) 'ledger-ok' 'ledger-critical'}}">
                                     {{format-currency this.data.net_financing this.companyCurrency}}
                                 </td>
@@ -133,7 +133,7 @@
                 {{! Net Change in Cash }}
                 <div class="border-t-2 ledger-line pt-4">
                     <div class="flex justify-between items-center py-1">
-                        <span class="text-base font-bold ledger-ink">Net Change in Cash</span>
+                        <span class="text-base font-bold ledger-ink">{{t "ledger-ui.net-change-in-cash"}}</span>
                         <span class="text-base font-bold {{if (gt this.data.net_change 0) 'ledger-ok' 'ledger-critical'}}">
                             {{format-currency this.data.net_change this.companyCurrency}}
                         </span>
@@ -141,7 +141,7 @@
                 </div>
             {{else}}
                 <div class="flex flex-col items-center justify-center py-20 ledger-muted">
-                    <p class="text-sm">No report data available. Select a period and refresh.</p>
+                    <p class="text-sm">{{t "ledger-ui.no-report-data-available-select-a-period"}}</p>
                 </div>
             {{/if}}
         </div>

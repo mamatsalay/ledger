@@ -22,8 +22,8 @@
             {{#if (eq this.currentStep "gateway")}}
                 <section class="rounded-md border ledger-line ledger-surface p-4 shadow-sm">
                     <div class="mb-3">
-                        <h2 class="text-sm font-bold ledger-ink">Choose Payment Gateway</h2>
-                        <p class="text-xs leading-5 ledger-muted">Select the provider Ledger should use for invoice checkout, payment confirmation, refunds, and settlement tracking.</p>
+                        <h2 class="text-sm font-bold ledger-ink">{{t "ledger-ui.choose-payment-gateway"}}</h2>
+                        <p class="text-xs leading-5 ledger-muted">{{t "ledger-ui.select-the-provider-ledger-should-use-for"}}</p>
                     </div>
 
                     {{#if this.loadDrivers.isRunning}}
@@ -43,7 +43,7 @@
                                             </div>
                                         </div>
                                         {{#if driver.selected}}
-                                            <Badge @status="success" @hideStatusDot={{true}}>Selected</Badge>
+                                            <Badge @status="success" @hideStatusDot={{true}}>{{t "ledger-ui.selected"}}</Badge>
                                         {{/if}}
                                     </div>
                                     <p class="mt-3 line-clamp-2 flex-1 text-xs leading-5 ledger-muted">{{driver.description}}</p>
@@ -61,8 +61,8 @@
                 <section class="grid grid-cols-1 gap-4 lg:grid-cols-3">
                     <div class="rounded-md border ledger-line ledger-surface p-4 shadow-sm lg:col-span-2">
                         <div class="mb-3">
-                            <h2 class="text-sm font-bold ledger-ink">Gateway Credentials</h2>
-                            <p class="text-xs leading-5 ledger-muted">Enter the provider configuration Ledger stores on this gateway. Tokens are saved on the gateway record and are never shown in invoice checkout.</p>
+                            <h2 class="text-sm font-bold ledger-ink">{{t "ledger-ui.gateway-credentials"}}</h2>
+                            <p class="text-xs leading-5 ledger-muted">{{t "ledger-ui.enter-the-provider-configuration-ledger-stores-o"}}</p>
                         </div>
 
                         {{#if this.selectedDriver}}
@@ -76,7 +76,7 @@
                                                         @options={{field.options}}
                                                         @selected={{find-by "value" (get this.configValues field.key) field.options}}
                                                         @onChange={{fn this.updateConfigField field.key}}
-                                                        @placeholder="Select option"
+                                                        @placeholder={{t "ledger-ui.select-option"}}
                                                         @triggerClass="form-select form-input"
                                                         @disabled={{cannot-write @resource}}
                                                         as |option|
@@ -108,18 +108,18 @@
                                 </div>
                             {{else}}
                                 <div class="rounded-md border border-dashed ledger-line p-6 text-center text-xs ledger-muted">
-                                    This gateway does not require provider credentials.
+                                    {{t "ledger-ui.this-gateway-does-not-require-provider-credentia"}}
                                 </div>
                             {{/if}}
                         {{else}}
                             <div class="rounded-md border border-dashed ledger-line p-6 text-center text-xs ledger-muted">
-                                Choose a payment gateway before entering credentials.
+                                {{t "ledger-ui.choose-a-payment-gateway-before-entering-credent"}}
                             </div>
                         {{/if}}
                     </div>
 
                     {{#if this.selectedDriver}}
-                        <aside class="rounded-md border ledger-line ledger-surface p-4 shadow-sm" aria-label="Selected gateway driver">
+                        <aside class="rounded-md border ledger-line ledger-surface p-4 shadow-sm" aria-label={{t "ledger-ui.selected-gateway-driver"}}>
                             <div class="flex items-start gap-3">
                                 <div class="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-md ledger-accent-subtle ledger-accent">
                                     <FaIcon @icon={{this.selectedDriverIcon}} />
@@ -141,26 +141,26 @@
                 <section class="grid grid-cols-1 gap-4 lg:grid-cols-3">
                     <div class="rounded-md border ledger-line ledger-surface p-4 shadow-sm lg:col-span-2">
                         <div class="mb-3">
-                            <h2 class="text-sm font-bold ledger-ink">Routing And Status</h2>
-                            <p class="text-xs leading-5 ledger-muted">Name the gateway, choose the environment, and configure where customers and providers return payment events.</p>
+                            <h2 class="text-sm font-bold ledger-ink">{{t "ledger-ui.routing-and-status"}}</h2>
+                            <p class="text-xs leading-5 ledger-muted">{{t "ledger-ui.name-the-gateway-choose-the-environment-and"}}</p>
                         </div>
 
                         <div class="grid grid-cols-1 gap-2 lg:grid-cols-2 no-input-group-padding text-xs">
-                            <InputGroup @name="Gateway name">
-                                <Input @value={{@resource.name}} @type="text" class="w-full form-input" placeholder="e.g. GNU Taler Sandbox" disabled={{cannot-write @resource}} />
+                            <InputGroup @name={{t "ledger-ui.gateway-name"}}>
+                                <Input @value={{@resource.name}} @type="text" class="w-full form-input" placeholder={{t "ledger-ui.e-g-gnu-taler-sandbox"}} disabled={{cannot-write @resource}} />
                             </InputGroup>
 
-                            <InputGroup @name="Code">
-                                <Input @value={{@resource.code}} @type="text" class="w-full form-input" placeholder="e.g. taler_sandbox" disabled={{cannot-write @resource}} />
+                            <InputGroup @name={{t "ledger-ui.code"}}>
+                                <Input @value={{@resource.code}} @type="text" class="w-full form-input" placeholder={{t "ledger-ui.e-g-taler-sandbox"}} disabled={{cannot-write @resource}} />
                             </InputGroup>
 
-                            <InputGroup @name="Environment">
+                            <InputGroup @name={{t "ledger-ui.environment"}}>
                                 <div class="fleetbase-model-select fleetbase-power-select ember-model-select">
                                     <PowerSelect
                                         @options={{array "sandbox" "live"}}
                                         @selected={{@resource.environment}}
                                         @onChange={{fn this.setResourceField "environment"}}
-                                        @placeholder="Select environment"
+                                        @placeholder={{t "ledger-ui.select-environment"}}
                                         @triggerClass="form-select form-input"
                                         @disabled={{cannot-write @resource}}
                                         as |option|
@@ -170,13 +170,13 @@
                                 </div>
                             </InputGroup>
 
-                            <InputGroup @name="Status">
+                            <InputGroup @name={{t "ledger-ui.status"}}>
                                 <div class="fleetbase-model-select fleetbase-power-select ember-model-select">
                                     <PowerSelect
                                         @options={{array "active" "inactive"}}
                                         @selected={{@resource.status}}
                                         @onChange={{fn this.setResourceField "status"}}
-                                        @placeholder="Select status"
+                                        @placeholder={{t "ledger-ui.select-status"}}
                                         @triggerClass="form-select form-input"
                                         @disabled={{cannot-write @resource}}
                                         as |option|
@@ -186,22 +186,22 @@
                                 </div>
                             </InputGroup>
 
-                            <InputGroup @name="Return URL" @helpText="The URL the customer is redirected to after payment." @wrapperClass="lg:col-span-2">
+                            <InputGroup @name={{t "ledger-ui.return-url"}} @helpText={{t "ledger-ui.the-url-the-customer-is-redirected-to"}} @wrapperClass="lg:col-span-2">
                                 <Input @value={{@resource.return_url}} @type="url" class="w-full form-input" placeholder="https://yourapp.com/payment/success" disabled={{cannot-write @resource}} />
                             </InputGroup>
 
-                            <InputGroup @name="Webhook / Callback URL" @helpText="The registered provider webhook endpoint for this gateway." @wrapperClass="lg:col-span-2">
+                            <InputGroup @name={{t "ledger-ui.webhook-callback-url"}} @helpText={{t "ledger-ui.the-registered-provider-webhook-endpoint-for-thi"}} @wrapperClass="lg:col-span-2">
                                 <Input @value={{@resource.webhook_url}} @type="url" class="w-full form-input" placeholder="https://api.example.com/ledger/webhooks/taler" disabled={{cannot-write @resource}} />
                                 {{#if @resource.system_webhook_url}}
                                     <div class="mt-2 flex flex-col gap-2 rounded-md border ledger-line ledger-subtle p-2 text-[11px] sm:flex-row sm:items-center sm:justify-between">
                                         <span class="min-w-0 break-all font-mono ledger-muted">{{@resource.system_webhook_url}}</span>
-                                        <Button @icon="copy" @text="Copy" @size="xs" @onClick={{this.copyWebhookUrl}} />
+                                        <Button @icon="copy" @text={{t "ledger-ui.copy"}} @size="xs" @onClick={{this.copyWebhookUrl}} />
                                     </div>
                                 {{/if}}
                             </InputGroup>
 
-                            <InputGroup @name="Description" @wrapperClass="lg:col-span-2">
-                                <Textarea @value={{@resource.description}} class="w-full form-input" rows="2" placeholder="Optional operating notes for this gateway." disabled={{cannot-write @resource}} />
+                            <InputGroup @name={{t "ledger-ui.description"}} @wrapperClass="lg:col-span-2">
+                                <Textarea @value={{@resource.description}} class="w-full form-input" rows="2" placeholder={{t "ledger-ui.optional-operating-notes-for-this-gateway"}} disabled={{cannot-write @resource}} />
                             </InputGroup>
 
                             <RegistryYield @registry="ledger:component:gateway:form:details" as |RegistryComponent|>
@@ -210,19 +210,19 @@
                         </div>
                     </div>
 
-                    <aside class="rounded-md border ledger-line ledger-surface p-4 shadow-sm" aria-label="Gateway checkout readiness">
-                        <h3 class="text-sm font-bold ledger-ink">Checkout Readiness</h3>
+                    <aside class="rounded-md border ledger-line ledger-surface p-4 shadow-sm" aria-label={{t "ledger-ui.gateway-checkout-readiness"}}>
+                        <h3 class="text-sm font-bold ledger-ink">{{t "ledger-ui.checkout-readiness"}}</h3>
                         <div class="mt-3 space-y-2 text-xs">
                             <div class="flex items-center justify-between gap-3 rounded-md border ledger-line p-2">
-                                <span class="ledger-muted">Driver selected</span>
+                                <span class="ledger-muted">{{t "ledger-ui.driver-selected"}}</span>
                                 <Badge @status={{if @resource.driver "success" "warning"}} @hideStatusDot={{true}}>{{if @resource.driver "Ready" "Missing"}}</Badge>
                             </div>
                             <div class="flex items-center justify-between gap-3 rounded-md border ledger-line p-2">
-                                <span class="ledger-muted">Credentials</span>
+                                <span class="ledger-muted">{{t "ledger-ui.credentials"}}</span>
                                 <Badge @status={{if this.hasRequiredConfig "success" "warning"}} @hideStatusDot={{true}}>{{if this.hasRequiredConfig "Ready" "Review"}}</Badge>
                             </div>
                             <div class="flex items-center justify-between gap-3 rounded-md border ledger-line p-2">
-                                <span class="ledger-muted">Environment</span>
+                                <span class="ledger-muted">{{t "ledger-ui.environment"}}</span>
                                 <span class="font-semibold capitalize ledger-ink">{{or @resource.environment "sandbox"}}</span>
                             </div>
                         </div>
@@ -232,18 +232,18 @@
                 <section class="grid grid-cols-1 gap-4 lg:grid-cols-3">
                     <div class="rounded-md border ledger-line ledger-surface p-4 shadow-sm lg:col-span-2">
                         <div class="mb-3">
-                            <h2 class="text-sm font-bold ledger-ink">Review Gateway Setup</h2>
-                            <p class="text-xs leading-5 ledger-muted">Confirm the configuration before saving. Existing gateways can run a live credential check from here.</p>
+                            <h2 class="text-sm font-bold ledger-ink">{{t "ledger-ui.review-gateway-setup"}}</h2>
+                            <p class="text-xs leading-5 ledger-muted">{{t "ledger-ui.confirm-the-configuration-before-saving-existing"}}</p>
                         </div>
 
                         <div class="grid grid-cols-1 gap-3 md:grid-cols-2">
                             <div class="rounded-md border ledger-line p-3">
-                                <div class="text-[11px] font-semibold uppercase ledger-muted">Gateway</div>
+                                <div class="text-[11px] font-semibold uppercase ledger-muted">{{t "ledger-ui.gateway"}}</div>
                                 <div class="mt-2 text-sm font-bold ledger-ink">{{or @resource.name "Unnamed gateway"}}</div>
                                 <div class="mt-1 text-xs ledger-muted">{{or this.selectedDriver.name @resource.driver}}</div>
                             </div>
                             <div class="rounded-md border ledger-line p-3">
-                                <div class="text-[11px] font-semibold uppercase ledger-muted">Mode</div>
+                                <div class="text-[11px] font-semibold uppercase ledger-muted">{{t "ledger-ui.mode"}}</div>
                                 <div class="mt-2 text-sm font-bold capitalize ledger-ink">{{or @resource.environment "sandbox"}}</div>
                                 <div class="mt-1 text-xs capitalize ledger-muted">{{or @resource.status "active"}}</div>
                             </div>
@@ -297,11 +297,11 @@
                         </div>
                     </div>
 
-                    <aside class="rounded-md border ledger-line ledger-surface p-4 shadow-sm" aria-label="Gateway after saving steps">
-                        <h3 class="text-sm font-bold ledger-ink">After Saving</h3>
+                    <aside class="rounded-md border ledger-line ledger-surface p-4 shadow-sm" aria-label={{t "ledger-ui.gateway-after-saving-steps"}}>
+                        <h3 class="text-sm font-bold ledger-ink">{{t "ledger-ui.after-saving"}}</h3>
                         <div class="mt-3 space-y-3 text-xs leading-5 ledger-muted">
-                            <p>Use the gateway details screen to register webhooks, create test orders, and inspect diagnostics.</p>
-                            <p>For GNU Taler, sandbox gateways can use the hosted Fleetbase Merchant Backend URL when no backend URL is supplied, but API tokens must still be configured.</p>
+                            <p>{{t "ledger-ui.use-the-gateway-details-screen-to-register"}}</p>
+                            <p>{{t "ledger-ui.for-gnu-taler-sandbox-gateways-can-use"}}</p>
                         </div>
                     </aside>
                 </section>
@@ -316,13 +316,13 @@
     <div class="flex flex-shrink-0 items-center justify-between border-t ledger-line ledger-surface px-4 py-3 md:px-6">
         <div class="text-xs ledger-muted">{{@footerHelp}}</div>
         <div class="flex items-center gap-2">
-            <Button @icon="arrow-left" @text="Back" @size="sm" @disabled={{eq this.activeStep 0}} @onClick={{this.previousStep}} />
+            <Button @icon="arrow-left" @text={{t "ledger-ui.back"}} @size="sm" @disabled={{eq this.activeStep 0}} @onClick={{this.previousStep}} />
             {{#if (eq this.currentStep "review")}}
                 <Button @icon="save" @text={{@saveLabel}} @type="primary" @size="sm" @isLoading={{@isSaving}} @disabled={{@isSaving}} @onClick={{@onSave}} />
             {{else}}
-                <Button @icon="arrow-right" @text="Next" @type="primary" @size="sm" @onClick={{this.nextStep}} />
+                <Button @icon="arrow-right" @text={{t "ledger-ui.next"}} @type="primary" @size="sm" @onClick={{this.nextStep}} />
             {{/if}}
-            <Button @icon="times" @text="Cancel" @size="sm" @onClick={{@onCancel}} />
+            <Button @icon="times" @text={{t "ledger-ui.cancel"}} @size="sm" @onClick={{@onCancel}} />
         </div>
     </div>
 </div>

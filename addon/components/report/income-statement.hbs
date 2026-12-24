@@ -1,6 +1,6 @@
 <div class="space-y-6">
     <div class="flex items-center justify-between">
-        <h2 class="text-lg font-semibold ledger-ink">Income Statement</h2>
+        <h2 class="text-lg font-semibold ledger-ink">{{t "ledger-ui.income-statement"}}</h2>
         {{#if @data.period}}
             <span class="text-sm ledger-muted">{{@data.period}}</span>
         {{/if}}
@@ -9,7 +9,7 @@
 
     {{! Revenue }}
     <div>
-        <h3 class="text-sm font-semibold ledger-ink uppercase tracking-wide mb-2">Revenue</h3>
+        <h3 class="text-sm font-semibold ledger-ink uppercase tracking-wide mb-2">{{t "ledger-ui.revenue"}}</h3>
         <table class="w-full text-sm">
             <tbody>
                 {{#each @data.revenue as |item|}}
@@ -21,7 +21,7 @@
             </tbody>
             <tfoot>
                 <tr class="border-t-2 ledger-line">
-                    <td class="py-2 font-semibold ledger-ink">Total Revenue</td>
+                    <td class="py-2 font-semibold ledger-ink">{{t "ledger-ui.total-revenue"}}</td>
                     <td class="py-2 text-right font-bold ledger-ok">{{format-currency @data.total_revenue @data.currency}}</td>
                 </tr>
             </tfoot>
@@ -30,7 +30,7 @@
 
     {{! Expenses }}
     <div>
-        <h3 class="text-sm font-semibold ledger-ink uppercase tracking-wide mb-2">Expenses</h3>
+        <h3 class="text-sm font-semibold ledger-ink uppercase tracking-wide mb-2">{{t "ledger-ui.expenses"}}</h3>
         <table class="w-full text-sm">
             <tbody>
                 {{#each @data.expenses as |item|}}
@@ -42,7 +42,7 @@
             </tbody>
             <tfoot>
                 <tr class="border-t-2 ledger-line">
-                    <td class="py-2 font-semibold ledger-ink">Total Expenses</td>
+                    <td class="py-2 font-semibold ledger-ink">{{t "ledger-ui.total-expenses"}}</td>
                     <td class="py-2 text-right font-bold ledger-critical">{{format-currency @data.total_expenses @data.currency}}</td>
                 </tr>
             </tfoot>
@@ -52,7 +52,7 @@
     {{! Net Income }}
     <div class="border-t-2 ledger-line pt-4">
         <div class="flex justify-between items-center">
-            <span class="text-base font-bold ledger-ink">Net Income</span>
+            <span class="text-base font-bold ledger-ink">{{t "ledger-ui.net-income"}}</span>
             <span class="text-base font-bold {{if @data.profitable 'ledger-ok' 'ledger-critical'}}">
                 {{format-currency @data.net_income @data.currency}}
             </span>

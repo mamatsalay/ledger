@@ -1,20 +1,20 @@
 <div class="form-wrapper" ...attributes>
     {{! TRANSACTION DETAILS }}
-    <ContentPanel @title="Transaction Details" @open={{true}} @wrapperClass="bordered-top">
+    <ContentPanel @title={{t "ledger-ui.transaction-details"}} @open={{true}} @wrapperClass="bordered-top">
         <div class="grid grid-cols-1 gap-2 lg:grid-cols-2 lg:gap-2 no-input-group-padding text-xs">
 
             {{! Core Fields }}
             <div class="col-span-1 lg:col-span-2 text-[11px] uppercase tracking-wide ledger-muted font-semibold mt-1">
-                Core Information
+                {{t "ledger-ui.core-information"}}
             </div>
 
-            <InputGroup @name="Type">
+            <InputGroup @name={{t "ledger-ui.type"}}>
                 <div class="fleetbase-model-select fleetbase-power-select ember-model-select">
                     <PowerSelect
                         @options={{array "wallet_deposit" "wallet_withdrawal" "wallet_transfer" "gateway_charge" "gateway_refund" "gateway_payout" "adjustment" "earning" "fee"}}
                         @selected={{@resource.type}}
                         @onChange={{fn (mut @resource.type)}}
-                        @placeholder="Select type"
+                        @placeholder={{t "ledger-ui.select-type"}}
                         @triggerClass="form-select form-input"
                         @disabled={{cannot-write @resource}}
                         as |option|
@@ -24,13 +24,13 @@
                 </div>
             </InputGroup>
 
-            <InputGroup @name="Direction">
+            <InputGroup @name={{t "ledger-ui.direction"}}>
                 <div class="fleetbase-model-select fleetbase-power-select ember-model-select">
                     <PowerSelect
                         @options={{array "credit" "debit"}}
                         @selected={{@resource.direction}}
                         @onChange={{fn (mut @resource.direction)}}
-                        @placeholder="Select direction"
+                        @placeholder={{t "ledger-ui.select-direction"}}
                         @triggerClass="form-select form-input"
                         @disabled={{cannot-write @resource}}
                         as |option|
@@ -40,13 +40,13 @@
                 </div>
             </InputGroup>
 
-            <InputGroup @name="Status">
+            <InputGroup @name={{t "ledger-ui.status"}}>
                 <div class="fleetbase-model-select fleetbase-power-select ember-model-select">
                     <PowerSelect
                         @options={{array "pending" "succeeded" "failed" "refunded" "voided" "reversed" "expired"}}
                         @selected={{@resource.status}}
                         @onChange={{fn (mut @resource.status)}}
-                        @placeholder="Select status"
+                        @placeholder={{t "ledger-ui.select-status"}}
                         @triggerClass="form-select form-input"
                         @disabled={{cannot-write @resource}}
                         as |option|
@@ -56,7 +56,7 @@
                 </div>
             </InputGroup>
 
-            <InputGroup @name="Currency">
+            <InputGroup @name={{t "ledger-ui.currency"}}>
                 <div class="fleetbase-model-select fleetbase-power-select ember-model-select">
                     <PowerSelect
                         @options={{array
@@ -98,7 +98,7 @@
                         }}
                         @selected={{@resource.currency}}
                         @onChange={{fn (mut @resource.currency)}}
-                        @placeholder="Select currency"
+                        @placeholder={{t "ledger-ui.select-currency"}}
                         @triggerClass="form-select form-input"
                         @disabled={{cannot-write @resource}}
                         as |option|
@@ -110,45 +110,45 @@
 
             {{! Amounts }}
             <div class="col-span-1 lg:col-span-2 text-[11px] uppercase tracking-wide ledger-muted font-semibold mt-3">
-                Amounts
+                {{t "ledger-ui.amounts"}}
             </div>
 
-            <InputGroup @name="Amount">
+            <InputGroup @name={{t "ledger-ui.amount"}}>
                 <Input @value={{@resource.amount}} @type="number" class="w-full form-input" placeholder="0.00" disabled={{cannot-write @resource}} />
             </InputGroup>
 
-            <InputGroup @name="Fee Amount">
+            <InputGroup @name={{t "ledger-ui.fee-amount"}}>
                 <Input @value={{@resource.fee_amount}} @type="number" class="w-full form-input" placeholder="0.00" disabled={{cannot-write @resource}} />
             </InputGroup>
 
-            <InputGroup @name="Tax Amount">
+            <InputGroup @name={{t "ledger-ui.tax-amount"}}>
                 <Input @value={{@resource.tax_amount}} @type="number" class="w-full form-input" placeholder="0.00" disabled={{cannot-write @resource}} />
             </InputGroup>
 
-            <InputGroup @name="Net Amount">
+            <InputGroup @name={{t "ledger-ui.net-amount"}}>
                 <Input @value={{@resource.net_amount}} @type="number" class="w-full form-input" placeholder="0.00" disabled={{cannot-write @resource}} />
             </InputGroup>
 
             {{! Gateway & Payment }}
             <div class="col-span-1 lg:col-span-2 text-[11px] uppercase tracking-wide ledger-muted font-semibold mt-3">
-                Gateway & Payment
+                {{t "ledger-ui.gateway-payment"}}
             </div>
 
-            <InputGroup @name="Gateway">
-                <Input @value={{@resource.gateway}} @type="text" class="w-full form-input" placeholder="e.g. stripe" disabled={{cannot-write @resource}} />
+            <InputGroup @name={{t "ledger-ui.gateway"}}>
+                <Input @value={{@resource.gateway}} @type="text" class="w-full form-input" placeholder={{t "ledger-ui.e-g-stripe"}} disabled={{cannot-write @resource}} />
             </InputGroup>
 
-            <InputGroup @name="Gateway Transaction ID">
-                <Input @value={{@resource.gateway_transaction_id}} @type="text" class="w-full form-input" placeholder="Gateway transaction reference" disabled={{cannot-write @resource}} />
+            <InputGroup @name={{t "ledger-ui.gateway-transaction-id"}}>
+                <Input @value={{@resource.gateway_transaction_id}} @type="text" class="w-full form-input" placeholder={{t "ledger-ui.gateway-transaction-reference"}} disabled={{cannot-write @resource}} />
             </InputGroup>
 
-            <InputGroup @name="Payment Method">
+            <InputGroup @name={{t "ledger-ui.payment-method"}}>
                 <div class="fleetbase-model-select fleetbase-power-select ember-model-select">
                     <PowerSelect
                         @options={{array "card" "bank_transfer" "wallet" "cash"}}
                         @selected={{@resource.payment_method}}
                         @onChange={{fn (mut @resource.payment_method)}}
-                        @placeholder="Select payment method"
+                        @placeholder={{t "ledger-ui.select-payment-method"}}
                         @triggerClass="form-select form-input"
                         @disabled={{cannot-write @resource}}
                         as |option|
@@ -158,21 +158,21 @@
                 </div>
             </InputGroup>
 
-            <InputGroup @name="Reference">
-                <Input @value={{@resource.reference}} @type="text" class="w-full form-input" placeholder="External reference" disabled={{cannot-write @resource}} />
+            <InputGroup @name={{t "ledger-ui.reference-2"}}>
+                <Input @value={{@resource.reference}} @type="text" class="w-full form-input" placeholder={{t "ledger-ui.external-reference"}} disabled={{cannot-write @resource}} />
             </InputGroup>
 
             {{! Description & Notes }}
             <div class="col-span-1 lg:col-span-2 text-[11px] uppercase tracking-wide ledger-muted font-semibold mt-3">
-                Description & Notes
+                {{t "ledger-ui.description-notes"}}
             </div>
 
-            <InputGroup @name="Description" @wrapperClass="col-span-2">
-                <Input @value={{@resource.description}} @type="text" class="w-full form-input" placeholder="Short description of this transaction" disabled={{cannot-write @resource}} />
+            <InputGroup @name={{t "ledger-ui.description"}} @wrapperClass="col-span-2">
+                <Input @value={{@resource.description}} @type="text" class="w-full form-input" placeholder={{t "ledger-ui.short-description-of-this-transaction"}} disabled={{cannot-write @resource}} />
             </InputGroup>
 
-            <InputGroup @name="Notes" @wrapperClass="col-span-2">
-                <Textarea @value={{@resource.notes}} class="w-full form-input" rows="3" placeholder="Internal notes..." disabled={{cannot-write @resource}} />
+            <InputGroup @name={{t "ledger-ui.notes"}} @wrapperClass="col-span-2">
+                <Textarea @value={{@resource.notes}} class="w-full form-input" rows="3" placeholder={{t "ledger-ui.internal-notes"}} disabled={{cannot-write @resource}} />
             </InputGroup>
 
             <RegistryYield @registry="ledger:component:transaction:form:details" as |RegistryComponent|>

@@ -5,13 +5,13 @@
         <table class="w-full text-sm">
             <thead>
                 <tr class="border-b ledger-line">
-                    <th class="text-left py-2 text-xs font-medium ledger-muted uppercase">Date</th>
-                    <th class="text-left py-2 text-xs font-medium ledger-muted uppercase">Event Type</th>
-                    <th class="text-left py-2 text-xs font-medium ledger-muted uppercase">Gateway Ref</th>
-                    <th class="text-right py-2 text-xs font-medium ledger-muted uppercase">Amount</th>
-                    <th class="text-left py-2 text-xs font-medium ledger-muted uppercase">Status</th>
-                    <th class="text-left py-2 text-xs font-medium ledger-muted uppercase">Refund</th>
-                    <th class="text-left py-2 text-xs font-medium ledger-muted uppercase">Reconciliation</th>
+                    <th class="text-left py-2 text-xs font-medium ledger-muted uppercase">{{t "ledger-ui.date"}}</th>
+                    <th class="text-left py-2 text-xs font-medium ledger-muted uppercase">{{t "ledger-ui.event-type"}}</th>
+                    <th class="text-left py-2 text-xs font-medium ledger-muted uppercase">{{t "ledger-ui.gateway-ref"}}</th>
+                    <th class="text-right py-2 text-xs font-medium ledger-muted uppercase">{{t "ledger-ui.amount"}}</th>
+                    <th class="text-left py-2 text-xs font-medium ledger-muted uppercase">{{t "ledger-ui.status"}}</th>
+                    <th class="text-left py-2 text-xs font-medium ledger-muted uppercase">{{t "ledger-ui.refund"}}</th>
+                    <th class="text-left py-2 text-xs font-medium ledger-muted uppercase">{{t "ledger-ui.reconciliation"}}</th>
                 </tr>
             </thead>
             <tbody>
@@ -31,7 +31,7 @@
                     </tr>
                 {{else}}
                     <tr>
-                        <td colspan="7" class="py-4 text-center ledger-muted text-xs">No webhook events recorded</td>
+                        <td colspan="7" class="py-4 text-center ledger-muted text-xs">{{t "ledger-ui.no-webhook-events-recorded"}}</td>
                     </tr>
                 {{/each}}
             </tbody>

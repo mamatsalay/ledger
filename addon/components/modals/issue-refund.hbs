@@ -11,7 +11,7 @@
                         {{format-currency summary.total_amount summary.currency}}
                     </span>
                     <span class="text-xs ledger-muted">
-                        Remaining refundable:
+                        {{t "ledger-ui.remaining-refundable"}}
                         {{format-currency summary.remaining_refundable_amount summary.currency}}
                     </span>
                 </div>
@@ -19,20 +19,20 @@
 
             <div class="ledger-action-figures">
                 <div class="ledger-action-figure">
-                    <div class="text-xs ledger-muted">Paid</div>
+                    <div class="text-xs ledger-muted">{{t "ledger-ui.paid"}}</div>
                     <div class="text-sm font-semibold ledger-ink">{{format-currency summary.amount_paid summary.currency}}</div>
                 </div>
                 <div class="ledger-action-figure">
-                    <div class="text-xs ledger-muted">Refunded</div>
+                    <div class="text-xs ledger-muted">{{t "ledger-ui.refunded"}}</div>
                     <div class="text-sm font-semibold ledger-ink">{{format-currency summary.refunded_amount summary.currency}}</div>
                 </div>
                 <div class="ledger-action-figure">
-                    <div class="text-xs ledger-muted">Available</div>
+                    <div class="text-xs ledger-muted">{{t "ledger-ui.available"}}</div>
                     <div class="text-sm font-semibold ledger-ink">{{format-currency summary.remaining_refundable_amount summary.currency}}</div>
                 </div>
             </div>
 
-            <InputGroup @name="Payment" @helpText="Refunds are issued against the original successful gateway payment.">
+            <InputGroup @name={{t "ledger-ui.payment"}} @helpText={{t "ledger-ui.refunds-are-issued-against-the-original-successf"}}>
                 <Select
                     class="w-full"
                     @value={{this.selectedGatewayTransactionId}}
@@ -40,7 +40,7 @@
                     @optionLabel="label"
                     @optionValue="gateway_transaction_id"
                     @onChange={{this.selectGatewayTransaction}}
-                    @placeholder="Select payment..."
+                    @placeholder={{t "ledger-ui.select-payment"}}
                 />
             </InputGroup>
 
@@ -51,13 +51,13 @@
                         <span>{{format-currency this.selectedOption.refundable_amount this.selectedOption.currency}}</span>
                     </div>
                     <div class="mt-1 ledger-muted">
-                        Reference:
+                        {{t "ledger-ui.reference"}}
                         {{n-a this.selectedOption.gateway_transaction_id}}
                     </div>
                 </div>
             {{/if}}
 
-            <InputGroup @name="Refund Type" @helpText="Use full for the selected payment's remaining refundable amount, or custom for a partial refund.">
+            <InputGroup @name={{t "ledger-ui.refund-type"}} @helpText={{t "ledger-ui.use-full-for-the-selected-payment-s"}}>
                 <Select
                     class="w-full"
                     @value={{this.refundMode}}
@@ -68,17 +68,17 @@
                 />
             </InputGroup>
 
-            <InputGroup @name="Amount" @helpText="The amount cannot exceed the remaining refundable amount.">
+            <InputGroup @name={{t "ledger-ui.amount"}} @helpText={{t "ledger-ui.the-amount-cannot-exceed-the-remaining-refundabl"}}>
                 <MoneyInput class="w-full" @value={{this.amount}} @currency={{summary.currency}} @onChange={{this.setAmount}} disabled={{not this.isCustomRefund}} />
             </InputGroup>
 
-            <InputGroup @name="Reason" @helpText="Optional note recorded with the gateway refund and Ledger reversal.">
-                <Textarea @value={{this.reason}} class="w-full form-input" rows="3" placeholder="Reason for refund" {{on "input" this.setReason}} />
+            <InputGroup @name={{t "ledger-ui.reason"}} @helpText={{t "ledger-ui.optional-note-recorded-with-the-gateway-refund"}}>
+                <Textarea @value={{this.reason}} class="w-full form-input" rows="3" placeholder={{t "ledger-ui.reason-for-refund"}} {{on "input" this.setReason}} />
             </InputGroup>
 
             {{#if this.requiresCustomerAction}}
                 <div class="ledger-action-note is-info">
-                    GNU Taler may return a refund URI. Share it with the customer so they can open it with their Taler wallet and accept the refund.
+                    {{t "ledger-ui.gnu-taler-may-return-a-refund-uri"}}
                 </div>
             {{/if}}
         {{/let}}

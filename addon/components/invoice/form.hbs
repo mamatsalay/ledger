@@ -5,28 +5,28 @@
     </RegistryYield>
 
     {{! ── INVOICE DETAILS ─────────────────────────────────────────────────── }}
-    <ContentPanel @title="Invoice Details" @open={{true}} @wrapperClass="bordered-top">
+    <ContentPanel @title={{t "ledger-ui.invoice-details"}} @open={{true}} @wrapperClass="bordered-top">
         <div class="grid grid-cols-1 gap-2 lg:grid-cols-2 lg:gap-2 no-input-group-padding text-xs">
 
             {{! Invoice Number — auto-generated on create; read-only on edit }}
-            <InputGroup @name="Invoice Number">
+            <InputGroup @name={{t "ledger-ui.invoice-number"}}>
                 <Input
                     @value={{@resource.number}}
                     @type="text"
                     class="w-full form-input"
-                    placeholder="Auto-generated if left blank"
+                    placeholder={{t "ledger-ui.auto-generated-if-left-blank"}}
                     disabled={{or (cannot-write @resource) (not @resource.isNew)}}
                 />
             </InputGroup>
 
             {{! Status }}
-            <InputGroup @name="Status">
+            <InputGroup @name={{t "ledger-ui.status"}}>
                 <div class="fleetbase-model-select fleetbase-power-select ember-model-select">
                     <PowerSelect
                         @options={{array "draft" "sent" "viewed" "partial" "paid" "partial_refund_pending" "refund_pending" "refunded" "overdue" "cancelled"}}
                         @selected={{@resource.status}}
                         @onChange={{fn (mut @resource.status)}}
-                        @placeholder="Select status"
+                        @placeholder={{t "ledger-ui.select-status"}}
                         @triggerClass="form-select form-input"
                         @disabled={{cannot-write @resource}}
                         as |option|
@@ -37,16 +37,16 @@
             </InputGroup>
 
             {{! Currency }}
-            <InputGroup @name="Currency">
+            <InputGroup @name={{t "ledger-ui.currency"}}>
                 <CurrencySelect @currency={{this.currency}} @onCurrencyChange={{this.onCurrencyChange}} @triggerClass="w-full form-select form-input" @disabled={{cannot-write @resource}} />
             </InputGroup>
 
             {{! Template }}
-            <InputGroup @name="Invoice Template">
+            <InputGroup @name={{t "ledger-ui.invoice-template"}}>
                 <ModelSelect
                     @modelName="template"
                     @selectedModel={{@resource.template}}
-                    @placeholder="Select a template (optional)"
+                    @placeholder={{t "ledger-ui.select-a-template-optional"}}
                     @triggerClass="form-select form-input"
                     @infiniteScroll={{false}}
                     @renderInPlace={{true}}
@@ -70,14 +70,14 @@
     </ContentPanel>
 
     {{! ── CUSTOMER ────────────────────────────────────────────────────────── }}
-    <ContentPanel @title="Customer" @open={{true}} @wrapperClass="bordered-top">
+    <ContentPanel @title={{t "ledger-ui.customer"}} @open={{true}} @wrapperClass="bordered-top">
         <div class="grid grid-cols-1 gap-2 no-input-group-padding text-xs">
 
-            <InputGroup @name="Customer">
+            <InputGroup @name={{t "ledger-ui.customer"}}>
                 <ModelSelect
                     @modelName="customer"
                     @selectedModel={{@resource.customer}}
-                    @placeholder="Search contacts or vendors…"
+                    @placeholder={{t "ledger-ui.search-contacts-or-vendors"}}
                     @triggerClass="form-select form-input"
                     @infiniteScroll={{false}}
                     @renderInPlace={{true}}
@@ -97,10 +97,10 @@
     </ContentPanel>
 
     {{! ── DATES ───────────────────────────────────────────────────────────── }}
-    <ContentPanel @title="Dates" @open={{true}} @wrapperClass="bordered-top">
+    <ContentPanel @title={{t "ledger-ui.dates"}} @open={{true}} @wrapperClass="bordered-top">
         <div class="grid grid-cols-1 gap-2 lg:grid-cols-2 lg:gap-2 no-input-group-padding text-xs">
 
-            <InputGroup @name="Invoice Date">
+            <InputGroup @name={{t "ledger-ui.invoice-date"}}>
                 <DatePicker
                     @value={{or (format-date-fns @resource.date "yyyy-MM-dd") null}}
                     @onChange={{fn (mut @resource.date)}}
@@ -110,7 +110,7 @@
                 />
             </InputGroup>
 
-            <InputGroup @name="Due Date">
+            <InputGroup @name={{t "ledger-ui.due-date"}}>
                 <DatePicker
                     @value={{or (format-date-fns @resource.due_date "yyyy-MM-dd") null}}
                     @onChange={{fn (mut @resource.due_date)}}
@@ -128,26 +128,26 @@
     </RegistryYield>
 
     {{! ── LINE ITEMS ──────────────────────────────────────────────────────── }}
-    <ContentPanel @title="Line Items" @open={{true}} @wrapperClass="bordered-top">
+    <ContentPanel @title={{t "ledger-ui.line-items"}} @open={{true}} @wrapperClass="bordered-top">
         <Invoice::LineItems @items={{this.initialItems}} @invoice={{@resource}} @currency={{this.currency}} @disabled={{cannot-write @resource}} @registerRef={{this.registerLineItemsRef}} />
     </ContentPanel>
 
     {{! ── NOTES & TERMS ───────────────────────────────────────────────────── }}
-    <ContentPanel @title="Notes & Terms" @open={{true}} @wrapperClass="bordered-top">
+    <ContentPanel @title={{t "ledger-ui.notes-terms"}} @open={{true}} @wrapperClass="bordered-top">
         <div class="grid grid-cols-1 gap-2 no-input-group-padding text-xs">
 
-            <InputGroup @name="Notes">
+            <InputGroup @name={{t "ledger-ui.notes"}}>
                 <Textarea
                     @value={{@resource.notes}}
                     class="w-full form-input"
                     rows="3"
-                    placeholder="Add any notes or payment instructions for the customer…"
+                    placeholder={{t "ledger-ui.add-any-notes-or-payment-instructions-for"}}
                     disabled={{cannot-write @resource}}
                 />
             </InputGroup>
 
-            <InputGroup @name="Terms">
-                <Textarea @value={{@resource.terms}} class="w-full form-input" rows="3" placeholder="Payment terms, e.g. Net 30…" disabled={{cannot-write @resource}} />
+            <InputGroup @name={{t "ledger-ui.terms"}}>
+                <Textarea @value={{@resource.terms}} class="w-full form-input" rows="3" placeholder={{t "ledger-ui.payment-terms-e-g-net-30"}} disabled={{cannot-write @resource}} />
             </InputGroup>
 
         </div>

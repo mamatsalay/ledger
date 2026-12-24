@@ -10,8 +10,8 @@
             <div class="flex flex-col gap-4 md:col-span-2">
                 <section class="rounded-md border ledger-line ledger-surface shadow-sm">
                     <div class="border-b ledger-line px-4 py-3">
-                        <h2 class="text-sm font-bold ledger-ink">Recent Gateway Activity</h2>
-                        <p class="mt-1 text-xs ledger-muted">Latest webhook, payment, refund, and settlement records for this gateway.</p>
+                        <h2 class="text-sm font-bold ledger-ink">{{t "ledger-ui.recent-gateway-activity"}}</h2>
+                        <p class="mt-1 text-xs ledger-muted">{{t "ledger-ui.latest-webhook-payment-refund-and-settlement-rec"}}</p>
                     </div>
                     <div class="divide-y ledger-divide">
                         {{#each this.recentActivity as |activity|}}
@@ -30,20 +30,20 @@
                                     {{#if activity.date}}
                                         {{format-date-fns activity.date "MMM d, HH:mm"}}
                                     {{else}}
-                                        No timestamp
+                                        {{t "ledger-ui.no-timestamp"}}
                                     {{/if}}
                                 </div>
                             </div>
                         {{else}}
-                            <div class="px-4 py-5 text-sm ledger-muted">No gateway activity has been recorded yet.</div>
+                            <div class="px-4 py-5 text-sm ledger-muted">{{t "ledger-ui.no-gateway-activity-has-been-recorded-yet"}}</div>
                         {{/each}}
                     </div>
                 </section>
 
                 <section class="rounded-md border ledger-line ledger-surface shadow-sm">
                     <div class="border-b ledger-line px-4 py-3">
-                        <h2 class="text-sm font-bold ledger-ink">Actions</h2>
-                        <p class="mt-1 text-xs ledger-muted">Provider operations an operator is likely to need next.</p>
+                        <h2 class="text-sm font-bold ledger-ink">{{t "ledger-ui.actions"}}</h2>
+                        <p class="mt-1 text-xs ledger-muted">{{t "ledger-ui.provider-operations-an-operator-is-likely-to"}}</p>
                     </div>
                     <div class="divide-y ledger-divide">
                         {{#each this.overviewActions as |gatewayAction|}}
@@ -60,7 +60,7 @@
                                                 </span>
                                             </ClickToCopy>
                                         {{else}}
-                                            <div class="mt-2 text-xs ledger-warn">Webhook URL unavailable until this gateway has a driver.</div>
+                                            <div class="mt-2 text-xs ledger-warn">{{t "ledger-ui.webhook-url-unavailable-until-this-gateway-has"}}</div>
                                         {{/if}}
                                     {{/if}}
                                 </div>
@@ -80,11 +80,11 @@
                 </section>
             </div>
 
-            <aside class="self-start rounded-md border ledger-line ledger-surface shadow-sm md:col-span-1" aria-label="Provider status">
+            <aside class="self-start rounded-md border ledger-line ledger-surface shadow-sm md:col-span-1" aria-label={{t "ledger-ui.provider-status"}}>
                 <div class="flex items-start justify-between border-b ledger-line px-4 py-3">
                     <div>
-                        <h2 class="text-sm font-bold ledger-ink">Provider Status</h2>
-                        <p class="mt-1 text-xs ledger-muted">Usability signals at a glance.</p>
+                        <h2 class="text-sm font-bold ledger-ink">{{t "ledger-ui.provider-status-2"}}</h2>
+                        <p class="mt-1 text-xs ledger-muted">{{t "ledger-ui.usability-signals-at-a-glance"}}</p>
                     </div>
                     <Badge @status={{if (eq @resource.status "active") "success" "warning"}}>{{titleize @resource.status}}</Badge>
                 </div>
@@ -125,15 +125,15 @@
         <section class="rounded-md border ledger-line ledger-surface shadow-sm">
             <div class="flex items-center justify-between gap-3 border-b ledger-line px-4 py-3">
                 <div>
-                    <h2 class="text-sm font-bold ledger-ink">Gateway Setup</h2>
-                    <p class="mt-1 text-xs ledger-muted">Configuration Ledger uses for routing, provider setup, and checkout availability.</p>
+                    <h2 class="text-sm font-bold ledger-ink">{{t "ledger-ui.gateway-setup"}}</h2>
+                    <p class="mt-1 text-xs ledger-muted">{{t "ledger-ui.configuration-ledger-uses-for-routing-provider-s"}}</p>
                 </div>
-                <Button @size="sm" @icon="pen-to-square" @text="Edit Gateway" @onClick={{this.editGateway}} />
+                <Button @size="sm" @icon="pen-to-square" @text={{t "ledger-ui.edit-gateway"}} @onClick={{this.editGateway}} />
             </div>
 
             <div class="grid grid-cols-1 divide-y ledger-divide lg:grid-cols-3 lg:divide-x lg:divide-y-0">
                 <div class="p-4">
-                    <h3 class="text-xs font-bold uppercase tracking-wide ledger-muted">Identity</h3>
+                    <h3 class="text-xs font-bold uppercase tracking-wide ledger-muted">{{t "ledger-ui.identity"}}</h3>
                     <div class="mt-3 space-y-3">
                         {{#each this.setupIdentityRows as |row|}}
                             <div class="grid gap-1 text-xs">
@@ -162,7 +162,7 @@
                 </div>
 
                 <div class="p-4">
-                    <h3 class="text-xs font-bold uppercase tracking-wide ledger-muted">Routing</h3>
+                    <h3 class="text-xs font-bold uppercase tracking-wide ledger-muted">{{t "ledger-ui.routing"}}</h3>
                     <div class="mt-3 space-y-3">
                         {{#each this.setupRoutingRows as |row|}}
                             <div class="grid gap-1 text-xs">
@@ -192,7 +192,7 @@
                 </div>
 
                 <div class="p-4">
-                    <h3 class="text-xs font-bold uppercase tracking-wide ledger-muted">Provider Configuration</h3>
+                    <h3 class="text-xs font-bold uppercase tracking-wide ledger-muted">{{t "ledger-ui.provider-configuration"}}</h3>
                     <div class="mt-3 space-y-3">
                         {{#each this.setupConfigRows as |row|}}
                             <div class="grid gap-1 text-xs">
@@ -210,10 +210,10 @@
         <section class="rounded-md border ledger-line ledger-surface shadow-sm">
             <div class="flex items-center justify-between gap-3 border-b ledger-line px-4 py-3">
                 <div>
-                    <h2 class="text-sm font-bold ledger-ink">Provider Tools</h2>
-                    <p class="mt-1 text-xs ledger-muted">Run provider-facing checks and provisioning actions with a clear expected result.</p>
+                    <h2 class="text-sm font-bold ledger-ink">{{t "ledger-ui.provider-tools"}}</h2>
+                    <p class="mt-1 text-xs ledger-muted">{{t "ledger-ui.run-provider-facing-checks-and-provisioning-acti"}}</p>
                 </div>
-                <Button class="whitespace-nowrap" @size="sm" @icon={{if this.loadDiagnostics.isRunning "spinner" "rotate"}} @iconSpin={{this.loadDiagnostics.isRunning}} @text="Refresh" @helpText="Reload diagnostics without changing the provider." @onClick={{fn this.runDiagnosticAction (hash task=this.loadDiagnostics)}} />
+                <Button class="whitespace-nowrap" @size="sm" @icon={{if this.loadDiagnostics.isRunning "spinner" "rotate"}} @iconSpin={{this.loadDiagnostics.isRunning}} @text={{t "ledger-ui.refresh"}} @helpText={{t "ledger-ui.reload-diagnostics-without-changing-the-provider"}} @onClick={{fn this.runDiagnosticAction (hash task=this.loadDiagnostics)}} />
             </div>
 
             {{#if this.diagnosticActions.length}}
@@ -228,7 +228,7 @@
                                             <h3 class="text-sm font-semibold ledger-ink">{{diagnosticAction.title}}</h3>
                                         </div>
                                         <p class="mt-1 text-xs leading-5 ledger-muted">{{diagnosticAction.description}}</p>
-                                        <p class="mt-1 text-xs ledger-muted">Expected result: {{diagnosticAction.expectedResult}}</p>
+                                        <p class="mt-1 text-xs ledger-muted">{{t "ledger-ui.expected-result"}} {{diagnosticAction.expectedResult}}</p>
                                     </div>
                                     <Button
                                         class="whitespace-nowrap md:flex-shrink-0"
@@ -245,14 +245,14 @@
                         {{/each}}
                     </div>
 
-                    <aside class="p-4" aria-label="Provider tool results">
-                        <h3 class="text-xs font-bold uppercase tracking-wide ledger-muted">Last Results</h3>
+                    <aside class="p-4" aria-label={{t "ledger-ui.provider-tool-results"}}>
+                        <h3 class="text-xs font-bold uppercase tracking-wide ledger-muted">{{t "ledger-ui.last-results"}}</h3>
                         <div class="mt-3 space-y-3">
                             {{#each this.diagnosticsResults as |result|}}
                                 <div class="grid gap-1 text-xs">
                                     <div class="flex items-center justify-between gap-2">
                                         <span class="font-semibold ledger-ink">{{result.label}}</span>
-                                        <Badge @status={{result.status}}>{{#if result.date}}{{format-date-fns result.date "MMM d, HH:mm"}}{{else}}Pending{{/if}}</Badge>
+                                        <Badge @status={{result.status}}>{{#if result.date}}{{format-date-fns result.date "MMM d, HH:mm"}}{{else}}{{t "ledger-ui.pending"}}{{/if}}</Badge>
                                     </div>
                                     <p class="leading-5 ledger-muted">{{result.value}}</p>
                                 </div>
@@ -273,7 +273,7 @@
                     </aside>
                 </div>
             {{else}}
-                <div class="px-4 py-5 text-sm ledger-muted">This gateway driver does not expose provider diagnostics.</div>
+                <div class="px-4 py-5 text-sm ledger-muted">{{t "ledger-ui.this-gateway-driver-does-not-expose-provider"}}</div>
             {{/if}}
         </section>
     {{/if}}

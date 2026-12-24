@@ -12,11 +12,11 @@
     <:default>
         <div role="table" aria-label="Profit and loss, {{this.periodLabel}}" class="ledger-statement-table {{if this.comparison 'has-comparison'}}">
             <div role="row" class="ledger-statement-row is-head">
-                <span role="columnheader">Account</span>
+                <span role="columnheader">{{t "ledger-ui.account"}}</span>
                 <span role="columnheader" class="is-amount">{{this.periodLabel}}</span>
                 {{#if this.comparison}}
                     <span role="columnheader" class="is-amount">{{this.comparisonLabel}}</span>
-                    <span role="columnheader" class="is-amount">Change</span>
+                    <span role="columnheader" class="is-amount">{{t "ledger-ui.change"}}</span>
                 {{/if}}
             </div>
             {{#each this.rows as |row|}}

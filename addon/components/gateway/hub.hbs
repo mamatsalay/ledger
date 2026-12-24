@@ -4,16 +4,16 @@
             <div class="mx-auto flex w-full max-w-7xl flex-col gap-3 md:flex-row md:items-start md:justify-between">
                 <div class="min-w-0">
                     <div class="flex flex-wrap items-center gap-2">
-                        <h1 class="text-lg font-bold ledger-ink">Payment Gateways</h1>
+                        <h1 class="text-lg font-bold ledger-ink">{{t "ledger-ui.payment-gateways"}}</h1>
                         <Badge @status={{if this.warningCount "warning" "success"}} @hideStatusDot={{true}}>{{this.warningCount}} warnings</Badge>
                     </div>
                     <p class="mt-1 max-w-3xl text-sm leading-5 ledger-muted">
-                        Configure checkout providers, manual methods, webhooks, refunds, and settlement readiness from one workflow.
+                        {{t "ledger-ui.configure-checkout-providers-manual-methods-webh"}}
                     </p>
                 </div>
                 <div class="flex flex-shrink-0 items-center gap-2 whitespace-nowrap">
                     <Button @icon={{if @summaryLoading "spinner" "refresh"}} @iconSpin={{@summaryLoading}} @size="sm" @helpText={{t "common.reload"}} @onClick={{this.refresh}} />
-                    <Button @icon="plus" @text="Add Gateway" @type="primary" @size="sm" @onClick={{this.gatewayActions.transition.create}} />
+                    <Button @icon="plus" @text={{t "ledger-ui.add-gateway"}} @type="primary" @size="sm" @onClick={{this.gatewayActions.transition.create}} />
                 </div>
             </div>
         </section>
@@ -29,13 +29,13 @@
                 <section class="ledger-gateway-connections-panel min-w-0 overflow-hidden rounded-md border ledger-line ledger-surface shadow-sm">
                     <div class="ledger-gateway-connections-header border-b ledger-line px-4 py-3">
                         <div class="min-w-0 max-w-md">
-                            <h2 class="text-sm font-bold ledger-ink">Connected Gateways</h2>
-                            <p class="mt-1 text-xs leading-5 ledger-muted">Review configured providers, checkout availability, environments, and operational status.</p>
+                            <h2 class="text-sm font-bold ledger-ink">{{t "ledger-ui.connected-gateways"}}</h2>
+                            <p class="mt-1 text-xs leading-5 ledger-muted">{{t "ledger-ui.review-configured-providers-checkout-availabilit"}}</p>
                         </div>
                         <div class="ledger-gateway-connections-actions flex min-w-0 flex-wrap items-center gap-2 lg:ml-auto lg:flex-nowrap lg:justify-end">
                             <Layout::Resource::TabularActions
                                 @registry={{@registry}}
-                                @title="Connected Gateways"
+                                @title={{t "ledger-ui.connected-gateways"}}
                                 @searchQuery={{@searchQuery}}
                                 @onSearch={{@onSearch}}
                                 @columns={{@columns}}
@@ -68,11 +68,11 @@
             <section class="rounded-md border ledger-line ledger-surface p-4 shadow-sm">
                 <div class="mb-3 flex flex-col gap-1 md:flex-row md:items-end md:justify-between">
                     <div>
-                        <h2 class="text-sm font-bold ledger-ink">Supported Gateways</h2>
-                        <p class="text-xs leading-5 ledger-muted">Connect supported gateway drivers or manage existing configured accounts.</p>
+                        <h2 class="text-sm font-bold ledger-ink">{{t "ledger-ui.supported-gateways"}}</h2>
+                        <p class="text-xs leading-5 ledger-muted">{{t "ledger-ui.connect-supported-gateway-drivers-or-manage-exis"}}</p>
                     </div>
                     {{#if @summaryLoading}}
-                        <div class="flex items-center gap-2 text-xs ledger-muted"><Spinner /> Loading gateway status</div>
+                        <div class="flex items-center gap-2 text-xs ledger-muted"><Spinner /> {{t "ledger-ui.loading-gateway-status"}}</div>
                     {{/if}}
                 </div>
 

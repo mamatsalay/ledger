@@ -962,3 +962,423 @@ ledger-customer:
   unpaid-invoices: Неоплаченные счета
   unpaid-pill: '{count, plural, one {# неоплаченный счёт} few {# неоплаченных счёта} many {# неоплаченных счетов} other {# неоплаченного счёта}}'
   view-all: Все счета
+
+ledger-ui:
+  account-details: Сведения о счёте
+  account-information: Информация о счёте
+  account-name: Название счёта
+  account-code: Код счёта
+  type: Тип
+  status: Статус
+  currency: Валюта
+  description: Описание
+  balance: Остаток
+  current-balance: Текущий баланс
+  record-info: О записи
+  internal-id: Внутренний ID
+  created: Создан
+  last-updated: Последнее обновление
+  e-g-cash-and-cash-equivalents: 'например, денежные средства'
+  account-type: Тип счёта
+  select-account-type: Выберите тип счёта
+  select-currency: Выберите валюту
+  select-status: Выберите статус
+  optional-description-of-this-account: 'Описание счёта, необязательно...'
+  total-debits: Всего по дебету
+  total-credits: Всего по кредиту
+  net-balance: Чистый баланс
+  gnu-taler-payment-qr-code: QR-код для оплаты GNU Taler
+  gnu-taler-payment-ready: Платёж GNU Taler готов
+  open-your-taler-wallet-or-scan-the: Откройте кошелёк Taler или отсканируйте QR-код кошельком на другом устройстве.
+  open-your-taler-wallet-from-this-browser: Откройте кошелёк Taler из этого браузера или скопируйте в кошелёк ссылку на платёж.
+  qr-code-unavailable-for-this-payment-response: Для этого платежа QR-код недоступен.
+  open-gnu-taler-wallet: Открыть кошелёк GNU Taler
+  loading-refund: Загружаем возврат...
+  gnu-taler-refund: Возврат GNU Taler
+  open-this-refund-with-your-gnu-taler: Откройте этот возврат в кошельке GNU Taler.
+  this-refund-is-for-invoice: Это возврат по счёту
+  if-your-wallet-does-not-open-automatically: '. Если кошелёк не открылся сам, отсканируйте QR-код или скопируйте ссылку для кошелька.'
+  gnu-taler-refund-qr-code: QR-код возврата GNU Taler
+  copy: Копировать
+  copy-uri: Скопировать ссылку
+  manual: Вручную
+  recent-gateway-activity: Последние действия платёжного сервиса
+  latest-webhook-payment-refund-and-settlement-rec: 'Последние вебхуки, платежи, возвраты и зачисления этого сервиса.'
+  no-timestamp: Время не указано
+  no-gateway-activity-has-been-recorded-yet: Действий платёжного сервиса пока нет.
+  actions: Действия
+  provider-operations-an-operator-is-likely-to: 'Действия, которые могут понадобиться дальше.'
+  webhook-url-unavailable-until-this-gateway-has: 'URL вебхука появится, когда будет выбран платёжный сервис.'
+  provider-status: Статус сервиса
+  provider-status-2: Статус сервиса
+  usability-signals-at-a-glance: Готовность к работе с одного взгляда.
+  gateway-setup: Настройка платёжного сервиса
+  configuration-ledger-uses-for-routing-provider-s: 'Настройки, по которым модуль «Финансы» выбирает сервис и показывает его при оплате.'
+  edit-gateway: Изменить платёжный сервис
+  identity: Идентификация
+  routing: Маршрутизация
+  provider-configuration: Настройки сервиса
+  provider-tools: Инструменты сервиса
+  run-provider-facing-checks-and-provisioning-acti: Проверки и настройка на стороне сервиса с понятным результатом.
+  refresh: Обновить
+  reload-diagnostics-without-changing-the-provider: 'Обновить диагностику, не меняя ничего в сервисе.'
+  expected-result: 'Ожидаемый результат:'
+  provider-tool-results: Результаты инструментов
+  last-results: Последние результаты
+  pending: Ожидает
+  this-gateway-driver-does-not-expose-provider: У этого платёжного сервиса нет диагностики.
+  choose-payment-gateway: Выберите платёжный сервис
+  select-the-provider-ledger-should-use-for: 'Выберите сервис для оплаты счетов, подтверждения платежей, возвратов и зачислений.'
+  selected: Выбрано
+  gateway-credentials: Учётные данные платёжного сервиса
+  enter-the-provider-configuration-ledger-stores-o: 'Введите настройки, которые хранит этот платёжный сервис. Токены сохраняются в его записи и никогда не показываются при оплате счёта.'
+  select-option: Выберите вариант
+  this-gateway-does-not-require-provider-credentia: Этому платёжному сервису не нужны учётные данные.
+  choose-a-payment-gateway-before-entering-credent: Сначала выберите платёжный сервис.
+  selected-gateway-driver: Выбранный платёжный сервис
+  routing-and-status: Маршрутизация и статус
+  name-the-gateway-choose-the-environment-and: 'Назовите платёжный сервис, выберите среду и укажите, куда возвращаются клиенты и события платежей.'
+  gateway-name: Название платёжного сервиса
+  e-g-gnu-taler-sandbox: 'например, GNU Taler тестовый'
+  code: Код
+  e-g-taler-sandbox: 'например, taler_sandbox'
+  environment: Среда
+  select-environment: Выберите среду
+  return-url: URL возврата
+  the-url-the-customer-is-redirected-to: Куда клиент попадёт после оплаты.
+  webhook-callback-url: URL вебхука / обратного вызова
+  the-registered-provider-webhook-endpoint-for-thi: 'Адрес вебхука, зарегистрированный у этого сервиса.'
+  optional-operating-notes-for-this-gateway: 'Заметки о работе с этим сервисом, необязательно.'
+  gateway-checkout-readiness: Готовность к приёму оплаты
+  checkout-readiness: Готовность к приёму оплаты
+  driver-selected: Сервис выбран
+  credentials: Учётные данные
+  review-gateway-setup: Проверьте настройку платёжного сервиса
+  confirm-the-configuration-before-saving-existing: Проверьте настройки перед сохранением. У сохранённых сервисов отсюда можно проверить учётные данные.
+  gateway: Платёжный сервис
+  mode: Режим
+  gateway-after-saving-steps: Что сделать после сохранения
+  after-saving: После сохранения
+  use-the-gateway-details-screen-to-register: 'На странице сервиса можно зарегистрировать вебхуки, создать тестовые заказы и посмотреть диагностику.'
+  for-gnu-taler-sandbox-gateways-can-use: 'Тестовые сервисы GNU Taler могут работать через сервер Fleetbase, если свой адрес не указан, но API-токены всё равно нужно настроить.'
+  back: Назад
+  next: Далее
+  cancel: Отмена
+  payment-gateways: Платёжные сервисы
+  configure-checkout-providers-manual-methods-webh: 'Настройте сервисы оплаты, ручные способы, вебхуки, возвраты и зачисления в одном месте.'
+  add-gateway: Добавить платёжный сервис
+  connected-gateways: Подключённые платёжные сервисы
+  review-configured-providers-checkout-availabilit: 'Проверьте подключённые сервисы, их доступность при оплате, среду и статус.'
+  supported-gateways: Поддерживаемые платёжные сервисы
+  connect-supported-gateway-drivers-or-manage-exis: Подключите поддерживаемый сервис или управляйте уже настроенными.
+  loading-gateway-status: Загружаем статус платёжного сервиса
+  date: Дата
+  event-type: Тип события
+  gateway-ref: Номер в сервисе
+  amount: Сумма
+  refund: Возврат
+  reconciliation: Сверка
+  no-webhook-events-recorded: Событий вебхуков нет
+  invoice-information: Сведения о счёте
+  invoice-number: Номер счёта
+  invoice-date: Дата счёта
+  due-date: Оплатить до
+  overdue: Просрочено
+  order: Заказ
+  template: Шаблон
+  sent-at: Отправлен
+  viewed-at: Просмотрен
+  paid-at: Оплачен
+  invoice-url: Ссылка на счёт
+  customer: Клиент
+  name: Название
+  email: Почта
+  phone: Телефон
+  line-items: Позиции
+  qty: Кол-во
+  unit-price: Цена за единицу
+  tax: 'Налог, %'
+  subtotal: Подытог
+  tax-2: Налог
+  total: Итого
+  no-line-items-recorded: Позиций нет.
+  payment-summary: Сводка по оплате
+  total-amount: Общая сумма
+  amount-paid: Оплачено
+  balance-due: К оплате
+  notes: Примечания
+  terms: Условия
+  invoice-details: Сведения о счёте
+  auto-generated-if-left-blank: 'Заполнится автоматически, если оставить пустым'
+  invoice-template: Шаблон счёта
+  select-a-template-optional: Выберите шаблон (необязательно)
+  search-contacts-or-vendors: Поиск контактов или подрядчиков…
+  dates: Даты
+  notes-terms: Примечания и условия
+  add-any-notes-or-payment-instructions-for: Добавьте примечание или указания по оплате для клиента…
+  payment-terms-e-g-net-30: 'Условия оплаты, например 30 дней…'
+  item-description: Описание позиции
+  no-line-items-yet: Позиций пока нет.
+  add-one: Добавить
+  add-line-item: Добавить позицию
+  due: Срок
+  no-due-date: Без срока оплаты
+  journal-entry: Проводка
+  entry-information: Сведения о проводке
+  entry-number: Номер проводки
+  entry-date: Дата проводки
+  source: Источник
+  double-entry: Двойная запись
+  debit: Дебет
+  debit-account: Счёт дебета
+  debit-account-code: Код счёта дебета
+  credit: Кредит
+  credit-account: Счёт кредита
+  credit-account-code: Код счёта кредита
+  e-g-je-0001: 'например, JE-0001'
+  select-entry-type: Выберите тип проводки
+  select-debit-account: Выберите счёт дебета
+  select-credit-account: Выберите счёт кредита
+  describe-the-purpose-of-this-journal-entry: Опишите назначение проводки...
+  system: Система
+  dashboard-period: Период панели
+  remaining-refundable: 'Можно ещё вернуть:'
+  paid: Оплачено
+  refunded: Возвращено
+  available: Доступен
+  payment: Оплата
+  refunds-are-issued-against-the-original-successf: Возврат делается по исходному успешному платежу.
+  select-payment: Выберите платёж...
+  reference: 'Номер:'
+  refund-type: Тип возврата
+  use-full-for-the-selected-payment-s: '«Полный» возвращает весь остаток по платежу, «Другая сумма» — часть.'
+  the-amount-cannot-exceed-the-remaining-refundabl: 'Сумма не может быть больше остатка, доступного для возврата.'
+  reason: Причина
+  optional-note-recorded-with-the-gateway-refund: 'Комментарий к возврату в платёжном сервисе и к обратной проводке, необязательно.'
+  reason-for-refund: Причина возврата
+  gnu-taler-may-return-a-refund-uri: 'GNU Taler может выдать ссылку на возврат. Отправьте её клиенту, чтобы он открыл её в кошельке Taler и принял возврат.'
+  customer-email: Почта клиента
+  used-when-sending-a-refund-uri-from: 'Нужна, чтобы отправить ссылку на возврат из строк ниже.'
+  verify-status: Проверить статус
+  send-email: Отправить письмо
+  this-refund-does-not-expose-a-customer: У этого возврата нет ссылки для клиента.
+  no-refund-uri-has-been-issued-for: Для этого счёта ссылок на возврат ещё не было.
+  customer-refund-link: Ссылка на возврат для клиента
+  send-this-fleetbase-link-to-the-customer: Отправьте клиенту эту ссылку. Она откроет страницу перехода в кошелёк Taler.
+  wallet-uri: Ссылка для кошелька
+  advanced-fallback-for-copying-directly-into-a: 'Запасной вариант: скопировать прямо в кошелёк GNU Taler.'
+  defaults-to-the-invoice-customer-email-when: 'По умолчанию почта клиента из счёта, если она есть.'
+  refund-status: Статус возврата
+  wallet-status: Статус кошелька
+  gateway-refund-transaction: 'Транзакция возврата в сервисе:'
+  amount-to-add-to-this-wallet: Сумма пополнения этого кошелька.
+  optional-note-for-this-transaction: 'Комментарий к транзакции, необязательно.'
+  manual-top-up: Ручное пополнение
+  from: С
+  to-wallet: В кошелёк
+  select-the-destination-wallet-to-transfer-funds: 'Выберите кошелёк, в который перевести деньги.'
+  search-wallets: Поиск кошельков...
+  amount-to-transfer: Сумма перевода.
+  optional-note-for-this-transfer: 'Комментарий к переводу, необязательно.'
+  internal-transfer: Внутренний перевод
+  no-invoice-found-for-this-order: Для этого заказа счёта нет.
+  an-invoice-is-generated-automatically-when-a: 'Счёт создаётся автоматически, когда выбран тариф.'
+  view: Просмотр
+  open-in-ledger: Открыть в разделе «Финансы»
+  open-full-invoice-in-ledger: Открыть счёт в модуле «Финансы»
+  accounts-receivable-aging: Долги клиентов по срокам
+  as-of: По состоянию на
+  invoice: Счёт
+  days-overdue: Дней просрочки
+  bucket: Срок
+  no-outstanding-receivables: Неоплаченных долгов нет
+  total-outstanding: Всего не оплачено
+  balance-sheet: Баланс
+  assets: Активы
+  total-assets: Всего активов
+  liabilities: Обязательства
+  total-liabilities: Всего обязательств
+  equity: Капитал
+  total-equity: Всего капитала
+  cash-flow-statement: Отчёт о движении денег
+  operating-activities: Операционная деятельность
+  net-operating-cash-flow: Чистый поток от операционной деятельности
+  financing-activities: Финансовая деятельность
+  net-financing-cash-flow: Чистый поток от финансовой деятельности
+  net-change-in-cash: Чистое изменение денежных средств
+  reports: Отчёты
+  the-report-couldn-t-load: Не удалось загрузить отчёт.
+  try-again: Повторить
+  income-statement: Отчёт о прибыли
+  revenue: Выручка
+  total-revenue: Всего выручки
+  expenses: Расходы
+  total-expenses: Всего расходов
+  net-income: Чистая прибыль
+  to: По
+  apply: Применить
+  compare-to: Сравнить с
+  account: Счёт
+  change: Изменить
+  transaction-details: Подробности транзакции
+  transaction-information: Сведения о транзакции
+  reference-id: Номер
+  direction: Направление
+  gateway-transaction-id: ID транзакции в сервисе
+  payment-method: Способ оплаты
+  card: Карта
+  reference-2: Номер
+  amounts: Суммы
+  fee: Комиссия
+  net-amount: Сумма за вычетом комиссии
+  balance-after: Остаток после
+  settlement: Зачисление
+  exchange-rate: Курс обмена
+  settled-currency: Валюта зачисления
+  settled-amount: Сумма зачисления
+  settled-at: Зачислено
+  parties: Стороны
+  payer: Плательщик
+  payee: Получатель
+  initiated-by: Кем создана
+  ip-address: IP-адрес
+  failure-information: Сведения об ошибке
+  failure-code: Код ошибки
+  failure-reason: Причина ошибки
+  description-notes: Описание и комментарии
+  core-information: Основные сведения
+  select-type: Выберите тип
+  select-direction: Выберите направление
+  fee-amount: Комиссия
+  tax-amount: Сумма налога
+  gateway-payment: Сервис и оплата
+  e-g-stripe: 'например, stripe'
+  gateway-transaction-reference: Номер транзакции в сервисе
+  select-payment-method: Выберите способ оплаты
+  external-reference: Внешний номер
+  short-description-of-this-transaction: Краткое описание транзакции
+  internal-notes: Внутренние заметки...
+  wallet-details: Сведения о кошельке
+  wallet-information: Информация о кошельке
+  wallet-name: Название кошелька
+  frozen: Заморожен
+  owner-details: Сведения о владельце
+  owner: Владелец
+  owner-type: Тип владельца
+  email-phone: Почта / телефон
+  e-g-main-wallet: 'например, основной кошелёк'
+  select-wallet-type: Выберите тип кошелька
+  owner-uuid: UUID владельца
+  select-owner-type: Выберите тип владельца
+  settings: Настройки
+  freeze-this-wallet: Заморозить кошелёк
+  frozen-wallets-cannot-send-or-receive-funds: Замороженный кошелёк не может отправлять и получать деньги.
+  recent-financial-activity: Последние финансовые операции
+  latest-journal-entries-posted-to-the-ledger: Последние проводки
+  no-recent-journal-entries: Последних проводок нет.
+  ar-aging-risk: Риск по долгам клиентов
+  open-invoices: открытых счетов
+  no-outstanding-receivables-2: Неоплаченных долгов нет.
+  ar-aging-summary: Сводка по долгам клиентов
+  no-ar-aging-data: Данных о долгах нет.
+  cash-flow-summary: Сводка по движению денег
+  net-cash-change: чистое изменение
+  no-cash-flow-data-yet: Данных о движении денег пока нет.
+  invoice-pipeline: Счета по этапам
+  invoices-open-balance-tracked-by-status: счетов · остаток по статусам
+  no-invoices-yet: Счетов пока нет.
+  invoice-summary: Сводка по счетам
+  no-invoice-data: Данных о счетах нет.
+  active-wallets: Активные кошельки
+  open-invoices-2: Открытые счета
+  outstanding-ar: Не оплачено клиентами
+  overdue-ar: Просрочено клиентами
+  wallet-balance: Баланс кошельков
+  financial-reports: Финансовые отчёты
+  jump-into-the-source-reports-behind-the: 'Перейти к отчётам, на которых построена панель'
+  cash-flow: Движение денег
+  ar-aging: Долги клиентов по срокам
+  wallet-summary: Сводка по кошелькам
+  general-ledger: Главная книга
+  revenue-chart: График выручки
+  no-revenue-data-for-this-period: За этот период выручки нет.
+  revenue-trend: Динамика выручки
+  revenue-2: выручка ·
+  no-revenue-data-yet: Данных о выручке пока нет.
+  top-wallets: Крупнейшие кошельки
+  no-wallet-data: Данных о кошельках нет.
+  wallet-balances: Балансы кошельков
+  grouped-by-currency-with-top-active-wallets: 'По валютам, с крупнейшими активными кошельками'
+  account-type-2: Тип счёта
+  ref: №
+  no-journal-entries-for-this-account: По этому счёту проводок нет
+  in-this-period: за этот период
+  totals: Итого
+  no-accounts-yet-create-accounts-in-the: 'Счетов пока нет. Создайте их в плане счетов, чтобы видеть здесь проводки.'
+  select-date-range: Выберите период
+  ref-2: №
+  in-the-selected-period: за выбранный период
+  no-accounts-found: Счетов не найдено.
+  create-accounts-in-the-chart-of-accounts: 'Создайте счета в плане счетов, чтобы видеть здесь проводки.'
+  search-ledger: Поиск в финансах...
+  invoice-templates: Шаблоны счетов
+  webhook: 'Вебхук:'
+  created-2: 'Создан:'
+  updated: 'Обновлено:'
+  delete: Удалить
+  gateway-sections: Разделы платёжного сервиса
+  payment-gateway-setup: Настройка платёжного сервиса
+  edit: Изменить
+  review-provider-credentials-routing-status-webho: 'Проверьте учётные данные, маршрутизацию, статус, вебхук и готовность этого сервиса.'
+  connect-payment-gateway: Подключить платёжный сервис
+  choose-a-supported-provider-enter-credentials-co: 'Выберите сервис, введите учётные данные, настройте оплату и подготовьте его к оплате счетов.'
+  outstanding: Не оплачено
+  outstanding-invoices: Неоплаченные счета
+  age: Возраст
+  no-receivables-aging-for-this-day: На этот день долгов по срокам нет.
+  as-of-date: На дату
+  outstanding-invoices-2: Неоплаченные счета
+  no-report-data-available-select-a-date: Данных для отчёта нет. Выберите дату и обновите.
+  balance-sheet-2: Баланс
+  'no': Нет
+  total-liabilities-equity: Всего обязательств и капитала
+  no-balance-sheet-for-this-day: На этот день баланса нет.
+  total-liabilities-equity-2: Всего обязательств и капитала
+  cash-flow-2: Движение денег
+  activity: Активность
+  net-cash: Чистые деньги
+  net: Итого
+  net-change-in-cash-2: Чистое изменение денег
+  no-cash-flow-for-this-period: За этот период движения денег нет.
+  select-period: Выберите период
+  no-operating-activity-data: Операционной деятельности нет
+  no-financing-activity-data: Финансовой деятельности нет
+  no-report-data-available-select-a-period: Данных для отчёта нет. Выберите период и обновите.
+  no-revenue-recorded: Выручки нет
+  no-expenses-recorded: Расходов нет
+  run-report: Построить отчёт
+  select-a-report-and-click-run-report: Выберите отчёт и нажмите «Построить отчёт».
+  trial-balance: Оборотная ведомость
+  no-account-balances-on-this-day: На этот день остатков по счетам нет
+  no-trial-balance-for-this-day: На этот день оборотной ведомости нет.
+  trial-balance-2: Оборотная ведомость
+  no-account-data-available: Данных по счетам нет
+  wallets-by-owner: Кошельки по владельцам
+  wallets: Кошельки
+  no-wallets: Кошельков нет
+  activity-in-the-period: Операции за период
+  credits: Кредит
+  count: Количество
+  debits: Дебет
+  top-wallets-2: Крупнейшие кошельки
+  wallet: Кошелёк
+  no-wallet-activity-for-this-period: За этот период операций по кошелькам нет.
+  wallets-by-owner-type: Кошельки по типу владельца
+  total-balance: Общий баланс
+  no-wallet-data-2: Данных о кошельках нет
+  period-transaction-activity: Транзакции за период
+  credit-count: Поступлений
+  debit-count: Списаний
+  no-transactions-in-this-period: За этот период транзакций нет
+  top-wallets-by-balance: Крупнейшие кошельки по балансу
+  no-wallets-found: Кошельков не найдено

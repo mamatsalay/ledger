@@ -1,7 +1,7 @@
 {{#if this.isCanvas}}
     <Report::Frame @isLoading={{this.loadGeneralLedger.isRunning}}>
         <:controls>
-            <select class="ledger-statement-button ledger-statement-select" aria-label="Account type" {{on "change" this.chooseType}}>
+            <select class="ledger-statement-button ledger-statement-select" aria-label={{t "ledger-ui.account-type-2"}} {{on "change" this.chooseType}}>
                 {{#each this.accountTypes as |accountType|}}
                     <option value={{or accountType.value ""}} selected={{eq accountType.value this.type}}>{{accountType.label}}</option>
                 {{/each}}
@@ -37,12 +37,12 @@
                         {{#if (get this.expandedMap acct.id)}}
                             <div role="table" aria-label={{acct.name}} class="ledger-statement-table is-entries">
                                 <div role="row" class="ledger-statement-row is-head">
-                                    <span role="columnheader">Date</span>
-                                    <span role="columnheader">Ref</span>
-                                    <span role="columnheader">Description</span>
-                                    <span role="columnheader" class="is-amount">Debit</span>
-                                    <span role="columnheader" class="is-amount">Credit</span>
-                                    <span role="columnheader" class="is-amount">Balance</span>
+                                    <span role="columnheader">{{t "ledger-ui.date"}}</span>
+                                    <span role="columnheader">{{t "ledger-ui.ref"}}</span>
+                                    <span role="columnheader">{{t "ledger-ui.description"}}</span>
+                                    <span role="columnheader" class="is-amount">{{t "ledger-ui.debit"}}</span>
+                                    <span role="columnheader" class="is-amount">{{t "ledger-ui.credit"}}</span>
+                                    <span role="columnheader" class="is-amount">{{t "ledger-ui.balance"}}</span>
                                 </div>
                                 {{#each row.entries as |entry|}}
                                     <div role="row" class="ledger-statement-row is-line is-flat">
@@ -62,12 +62,12 @@
                                         <span role="cell" class="is-amount">{{format-currency entry.running_balance acct.currency}}</span>
                                     </div>
                                 {{else}}
-                                    <div role="row" class="ledger-statement-row is-line is-empty"><span role="cell">No journal entries for this account{{#if this.date_from}}
-                                                in this period{{/if}}</span></div>
+                                    <div role="row" class="ledger-statement-row is-line is-empty"><span role="cell">{{t "ledger-ui.no-journal-entries-for-this-account"}}{{#if this.date_from}}
+                                                {{t "ledger-ui.in-this-period"}}{{/if}}</span></div>
                                 {{/each}}
                                 {{#if row.entries.length}}
                                     <div role="row" class="ledger-statement-row is-subtotal">
-                                        <span role="rowheader">Totals</span>
+                                        <span role="rowheader">{{t "ledger-ui.totals"}}</span>
                                         <span role="cell"></span>
                                         <span role="cell"></span>
                                         <span role="cell" class="is-amount">{{format-currency row.summary.total_debits acct.currency}}</span>
@@ -80,12 +80,12 @@
                     </div>
                 {{/let}}
             {{else}}
-                <div class="ledger-statement-state">No accounts yet. Create accounts in the chart of accounts to see their entries here.</div>
+                <div class="ledger-statement-state">{{t "ledger-ui.no-accounts-yet-create-accounts-in-the"}}</div>
             {{/each}}
         </:default>
     </Report::Frame>
 {{else}}
-    <Layout::Section::Header @title="General Ledger" @actionsWrapperClass="flex flex-row items-center space-x-2">
+    <Layout::Section::Header @title={{t "ledger-ui.general-ledger"}} @actionsWrapperClass="flex flex-row items-center space-x-2">
         <div class="general-ledger-filters flex flex-row items-center space-x-2">
             <DatePicker
                 @value={{this.dateRange}}
@@ -93,7 +93,7 @@
                 @onSelect={{this.onDateRangeChanged}}
                 @autoClose={{true}}
                 @buttons={{array "clear"}}
-                @placeholder="Select date range"
+                @placeholder={{t "ledger-ui.select-date-range"}}
                 class="w-52"
             />
             <div class="fleetbase-model-select fleetbase-power-select ember-model-select w-40">
@@ -160,12 +160,12 @@
                                         <table class="w-full text-sm">
                                             <thead>
                                                 <tr class="border-t ledger-line ledger-surface">
-                                                    <th class="text-left px-4 py-2 text-xs font-medium ledger-muted uppercase">Date</th>
-                                                    <th class="text-left px-4 py-2 text-xs font-medium ledger-muted uppercase">Ref #</th>
-                                                    <th class="text-left px-4 py-2 text-xs font-medium ledger-muted uppercase">Description</th>
-                                                    <th class="text-right px-4 py-2 text-xs font-medium ledger-muted uppercase">Debit</th>
-                                                    <th class="text-right px-4 py-2 text-xs font-medium ledger-muted uppercase">Credit</th>
-                                                    <th class="text-right px-4 py-2 text-xs font-medium ledger-muted uppercase">Balance</th>
+                                                    <th class="text-left px-4 py-2 text-xs font-medium ledger-muted uppercase">{{t "ledger-ui.date"}}</th>
+                                                    <th class="text-left px-4 py-2 text-xs font-medium ledger-muted uppercase">{{t "ledger-ui.ref-2"}}</th>
+                                                    <th class="text-left px-4 py-2 text-xs font-medium ledger-muted uppercase">{{t "ledger-ui.description"}}</th>
+                                                    <th class="text-right px-4 py-2 text-xs font-medium ledger-muted uppercase">{{t "ledger-ui.debit"}}</th>
+                                                    <th class="text-right px-4 py-2 text-xs font-medium ledger-muted uppercase">{{t "ledger-ui.credit"}}</th>
+                                                    <th class="text-right px-4 py-2 text-xs font-medium ledger-muted uppercase">{{t "ledger-ui.balance"}}</th>
                                                 </tr>
                                             </thead>
                                             <tbody>
@@ -194,7 +194,7 @@
                                             </tbody>
                                             <tfoot>
                                                 <tr class="border-t-2 ledger-line ledger-subtle">
-                                                    <td colspan="3" class="px-4 py-2 text-xs font-semibold ledger-ink uppercase">Totals</td>
+                                                    <td colspan="3" class="px-4 py-2 text-xs font-semibold ledger-ink uppercase">{{t "ledger-ui.totals"}}</td>
                                                     <td class="px-4 py-2 text-right text-xs font-semibold ledger-ink">
                                                         {{format-currency row.summary.total_debits acct.currency}}
                                                     </td>
@@ -210,7 +210,7 @@
                                     </div>
                                 {{else}}
                                     <div class="px-4 py-6 text-center text-xs ledger-muted ledger-surface border-t ledger-line">
-                                        No journal entries for this account{{#if this.date_from}} in the selected period{{/if}}.
+                                        {{t "ledger-ui.no-journal-entries-for-this-account"}}{{#if this.date_from}} {{t "ledger-ui.in-the-selected-period"}}{{/if}}.
                                     </div>
                                 {{/if}}
                             {{/if}}
@@ -221,8 +221,8 @@
             {{else}}
                 <div class="flex flex-col items-center justify-center py-20 ledger-muted">
                     <FaIcon @icon="book-open" class="w-12 h-12 mb-3 opacity-30" />
-                    <p class="text-sm font-medium">No accounts found.</p>
-                    <p class="text-xs mt-1">Create accounts in the Chart of Accounts to see entries here.</p>
+                    <p class="text-sm font-medium">{{t "ledger-ui.no-accounts-found"}}</p>
+                    <p class="text-xs mt-1">{{t "ledger-ui.create-accounts-in-the-chart-of-accounts"}}</p>
                 </div>
             {{/if}}
         </div>

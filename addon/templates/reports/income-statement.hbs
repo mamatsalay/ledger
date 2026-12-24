@@ -2,7 +2,7 @@
     {{! H6: on the canvas the statement is one card with its tabs, period and comparison. }}
     <Report::Statement />
 {{else}}
-    <Layout::Section::Header @title="Income Statement" @actionsWrapperClass="flex flex-row items-center space-x-2">
+    <Layout::Section::Header @title={{t "ledger-ui.income-statement"}} @actionsWrapperClass="flex flex-row items-center space-x-2">
         <div class="flex flex-row items-center space-x-2">
             <DatePicker
                 @value={{this.dateRange}}
@@ -10,10 +10,10 @@
                 @onSelect={{this.onDateRangeChanged}}
                 @autoClose={{true}}
                 @buttons={{array "clear"}}
-                @placeholder="Select period"
+                @placeholder={{t "ledger-ui.select-period"}}
                 class="w-52 form-input form-input-sm"
             />
-            <Button @size="sm" @type="default" @icon="refresh" @helpText="Refresh" {{on "click" this.reload}} />
+            <Button @size="sm" @type="default" @icon="refresh" @helpText={{t "ledger-ui.refresh"}} {{on "click" this.reload}} />
         </div>
     </Layout::Section::Header>
     <Layout::Section::Body class="overflow-y-auto h-full">
@@ -23,7 +23,7 @@
             {{else if this.data}}
                 <div class="flex items-center justify-between mb-6">
                     <div>
-                        <h2 class="text-lg font-semibold ledger-ink">Income Statement</h2>
+                        <h2 class="text-lg font-semibold ledger-ink">{{t "ledger-ui.income-statement"}}</h2>
                         {{#if this.data.period}}
                             <p class="text-sm ledger-muted mt-0.5">{{this.data.period}}</p>
                         {{/if}}
@@ -34,7 +34,7 @@
                 {{! Revenue }}
                 <div class="mb-6 border ledger-line rounded-lg overflow-hidden">
                     <div class="ledger-subtle px-4 py-2 border-b ledger-line">
-                        <h3 class="text-xs font-semibold ledger-muted uppercase tracking-wider">Revenue</h3>
+                        <h3 class="text-xs font-semibold ledger-muted uppercase tracking-wider">{{t "ledger-ui.revenue"}}</h3>
                     </div>
                     <table class="w-full text-sm overflow-hidden">
                         <tbody>
@@ -45,12 +45,12 @@
                                     <td class="px-4 py-2 text-right font-medium ledger-ok">{{format-currency item.amount (or item.currency this.companyCurrency)}}</td>
                                 </tr>
                             {{else}}
-                                <tr><td colspan="3" class="px-4 py-3 text-center ledger-muted text-xs">No revenue recorded</td></tr>
+                                <tr><td colspan="3" class="px-4 py-3 text-center ledger-muted text-xs">{{t "ledger-ui.no-revenue-recorded"}}</td></tr>
                             {{/each}}
                         </tbody>
                         <tfoot>
                             <tr class="ledger-subtle border-t-2 ledger-line">
-                                <td colspan="2" class="px-4 py-2.5 font-semibold ledger-ink">Total Revenue</td>
+                                <td colspan="2" class="px-4 py-2.5 font-semibold ledger-ink">{{t "ledger-ui.total-revenue"}}</td>
                                 <td class="px-4 py-2.5 text-right font-bold ledger-ok">{{format-currency this.data.total_revenue this.companyCurrency}}</td>
                             </tr>
                         </tfoot>
@@ -60,7 +60,7 @@
                 {{! Expenses }}
                 <div class="mb-6 border ledger-line rounded-lg overflow-hidden">
                     <div class="ledger-subtle px-4 py-2 border-b ledger-line">
-                        <h3 class="text-xs font-semibold ledger-muted uppercase tracking-wider">Expenses</h3>
+                        <h3 class="text-xs font-semibold ledger-muted uppercase tracking-wider">{{t "ledger-ui.expenses"}}</h3>
                     </div>
                     <table class="w-full text-sm overflow-hidden">
                         <tbody>
@@ -71,12 +71,12 @@
                                     <td class="px-4 py-2 text-right font-medium ledger-critical">{{format-currency item.amount (or item.currency this.companyCurrency)}}</td>
                                 </tr>
                             {{else}}
-                                <tr><td colspan="3" class="px-4 py-3 text-center ledger-muted text-xs">No expenses recorded</td></tr>
+                                <tr><td colspan="3" class="px-4 py-3 text-center ledger-muted text-xs">{{t "ledger-ui.no-expenses-recorded"}}</td></tr>
                             {{/each}}
                         </tbody>
                         <tfoot>
                             <tr class="ledger-subtle border-t-2 ledger-line">
-                                <td colspan="2" class="px-4 py-2.5 font-semibold ledger-ink">Total Expenses</td>
+                                <td colspan="2" class="px-4 py-2.5 font-semibold ledger-ink">{{t "ledger-ui.total-expenses"}}</td>
                                 <td class="px-4 py-2.5 text-right font-bold ledger-critical">{{format-currency this.data.total_expenses this.companyCurrency}}</td>
                             </tr>
                         </tfoot>
@@ -86,7 +86,7 @@
                 {{! Net Income }}
                 <div class="border-t-2 ledger-line pt-4">
                     <div class="flex justify-between items-center py-1">
-                        <span class="text-base font-bold ledger-ink">Net Income</span>
+                        <span class="text-base font-bold ledger-ink">{{t "ledger-ui.net-income"}}</span>
                         <span class="text-base font-bold {{if this.data.profitable 'ledger-ok' 'ledger-critical'}}">
                             {{format-currency this.data.net_income this.companyCurrency}}
                         </span>
@@ -94,7 +94,7 @@
                 </div>
             {{else}}
                 <div class="flex flex-col items-center justify-center py-20 ledger-muted">
-                    <p class="text-sm">No report data available. Select a period and refresh.</p>
+                    <p class="text-sm">{{t "ledger-ui.no-report-data-available-select-a-period"}}</p>
                 </div>
             {{/if}}
         </div>

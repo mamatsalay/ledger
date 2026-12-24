@@ -1,6 +1,6 @@
 <div class="flex flex-col" ...attributes>
     <div class="flex flex-row items-center justify-between px-4 py-2 border border-b-0 ledger-line ledger-subtle rounded-t-lg shadow-sm">
-        <span class="text-base font-bold text-black">AR Aging Summary</span>
+        <span class="text-base font-bold text-black">{{t "ledger-ui.ar-aging-summary"}}</span>
     </div>
     <div class="border ledger-line rounded-b-lg shadow-sm p-4 space-y-2 ledger-surface">
         {{#if this.loadData.isRunning}}
@@ -13,7 +13,7 @@
                 </div>
             {{/each-in}}
         {{else}}
-            <div class="text-center ledger-muted py-4 text-sm">No AR aging data.</div>
+            <div class="text-center ledger-muted py-4 text-sm">{{t "ledger-ui.no-ar-aging-data"}}</div>
         {{/if}}
     </div>
 </div>

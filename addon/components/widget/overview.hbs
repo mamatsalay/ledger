@@ -1,6 +1,6 @@
 <div class="grid grid-cols-2 lg:grid-cols-4 gap-4" ...attributes>
     <div class="flex flex-col gap-1 p-3 rounded-lg ledger-subtle">
-        <span class="text-xs ledger-muted uppercase tracking-wide">Revenue</span>
+        <span class="text-xs ledger-muted uppercase tracking-wide">{{t "ledger-ui.revenue"}}</span>
         <span class="text-xl font-bold ledger-ok">
             {{#if this.loadData.isRunning}}
                 <span class="ledger-muted">—</span>
@@ -10,7 +10,7 @@
         </span>
     </div>
     <div class="flex flex-col gap-1 p-3 rounded-lg ledger-subtle">
-        <span class="text-xs ledger-muted uppercase tracking-wide">Expenses</span>
+        <span class="text-xs ledger-muted uppercase tracking-wide">{{t "ledger-ui.expenses"}}</span>
         <span class="text-xl font-bold ledger-critical">
             {{#if this.loadData.isRunning}}
                 <span class="ledger-muted">—</span>
@@ -20,7 +20,7 @@
         </span>
     </div>
     <div class="flex flex-col gap-1 p-3 rounded-lg ledger-subtle">
-        <span class="text-xs ledger-muted uppercase tracking-wide">Net Income</span>
+        <span class="text-xs ledger-muted uppercase tracking-wide">{{t "ledger-ui.net-income"}}</span>
         <span class="text-xl font-bold ledger-accent">
             {{#if this.loadData.isRunning}}
                 <span class="ledger-muted">—</span>
@@ -30,7 +30,7 @@
         </span>
     </div>
     <div class="flex flex-col gap-1 p-3 rounded-lg ledger-subtle">
-        <span class="text-xs ledger-muted uppercase tracking-wide">Outstanding AR</span>
+        <span class="text-xs ledger-muted uppercase tracking-wide">{{t "ledger-ui.outstanding-ar"}}</span>
         <span class="text-xl font-bold ledger-warn">
             {{#if this.loadData.isRunning}}
                 <span class="ledger-muted">—</span>

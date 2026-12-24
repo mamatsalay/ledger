@@ -1,8 +1,8 @@
 <div class="ledger-dashboard-widget ledger-chart-widget flex h-full flex-col rounded-md border ledger-surface shadow-sm" ...attributes>
     <div class="ledger-widget-header">
         <div class="min-w-0">
-            <div class="ledger-widget-title">Cash Flow Summary</div>
-            <div class="ledger-widget-subtitle">{{this.formattedNetChange}} net cash change</div>
+            <div class="ledger-widget-title">{{t "ledger-ui.cash-flow-summary"}}</div>
+            <div class="ledger-widget-subtitle">{{this.formattedNetChange}} {{t "ledger-ui.net-cash-change"}}</div>
         </div>
         <button type="button" class="ledger-icon-button" {{on "click" (perform this.load)}}><FaIcon @icon="rotate" /></button>
     </div>
@@ -17,7 +17,7 @@
                 <Chart @type="bar" @labels={{this.labels}} @datasets={{this.datasets}} @options={{this.chartOptions}} />
             </div>
         {{else}}
-            <div class="ledger-widget-empty">No cash flow data yet.</div>
+            <div class="ledger-widget-empty">{{t "ledger-ui.no-cash-flow-data-yet"}}</div>
         {{/if}}
     </div>
 </div>
