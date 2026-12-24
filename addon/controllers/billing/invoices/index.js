@@ -5,6 +5,7 @@ import { tracked } from '@glimmer/tracking';
 import { addDays, format } from 'date-fns';
 import { shellState } from '@fleetbase/ember-ui/services/shell';
 import { OPEN_STATUSES, STATUS_OPTIONS, canCorrect, canEdit, canRecordPayment, canRemind, canSend, canVoid } from '../../../utils/invoice-state';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 const OPEN = OPEN_STATUSES.join(',');
 const pad = (n) => String(n).padStart(2, '0');
@@ -388,7 +389,7 @@ export default class BillingInvoicesIndexController extends Controller {
             },
             {
                 id: 'order-tracking-label',
-                label: 'Order',
+                label: translate('ledger-js.order', 'Order'),
                 valuePath: 'orderTrackingLabel',
                 cellComponent: 'table/cell/anchor',
                 action: this.viewOrder,
@@ -412,17 +413,17 @@ export default class BillingInvoicesIndexController extends Controller {
                 filterParam: 'status',
                 filterComponent: 'filter/select',
                 filterOptions: [
-                    { label: 'Draft', value: 'draft' },
-                    { label: 'Sent', value: 'sent' },
-                    { label: 'Viewed', value: 'viewed' },
-                    { label: 'Partial', value: 'partial' },
-                    { label: 'Paid', value: 'paid' },
-                    { label: 'Partial Refund Pending', value: 'partial_refund_pending' },
-                    { label: 'Refund Pending', value: 'refund_pending' },
-                    { label: 'Refunded', value: 'refunded' },
-                    { label: 'Overdue', value: 'overdue' },
-                    { label: 'Void', value: 'void' },
-                    { label: 'Cancelled', value: 'cancelled' },
+                    { label: translate('ledger-js.draft', 'Draft'), value: 'draft' },
+                    { label: translate('ledger-js.sent', 'Sent'), value: 'sent' },
+                    { label: translate('ledger-js.viewed', 'Viewed'), value: 'viewed' },
+                    { label: translate('ledger-js.partial', 'Partial'), value: 'partial' },
+                    { label: translate('ledger-js.paid', 'Paid'), value: 'paid' },
+                    { label: translate('ledger-js.partial-refund-pending', 'Partial Refund Pending'), value: 'partial_refund_pending' },
+                    { label: translate('ledger-js.refund-pending', 'Refund Pending'), value: 'refund_pending' },
+                    { label: translate('ledger-js.refunded', 'Refunded'), value: 'refunded' },
+                    { label: translate('ledger-js.overdue', 'Overdue'), value: 'overdue' },
+                    { label: translate('ledger-js.void', 'Void'), value: 'void' },
+                    { label: translate('ledger-js.cancelled', 'Cancelled'), value: 'cancelled' },
                 ],
             },
             {
@@ -521,14 +522,14 @@ export default class BillingInvoicesIndexController extends Controller {
                     },
                     {
                         id: 'record-payment',
-                        label: 'Record Payment',
+                        label: translate('ledger-js.record-payment', 'Record Payment'),
                         icon: 'check-circle',
                         fn: this.invoiceActions.recordPayment,
                         permission: 'ledger update invoice',
                     },
                     {
                         id: 'preview-invoice',
-                        label: 'Preview Invoice',
+                        label: translate('ledger-js.preview-invoice', 'Preview Invoice'),
                         icon: 'file-invoice',
                         fn: this.invoiceActions.previewInvoice,
                         permission: 'ledger view invoice',

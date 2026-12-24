@@ -2,31 +2,43 @@ import Component from '@glimmer/component';
 import { tracked } from '@glimmer/tracking';
 import { inject as service } from '@ember/service';
 import { action } from '@ember/object';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 const DRIVER_COPY = {
     taler: {
         name: 'GNU Taler',
         icon: 'wallet',
         type: 'Wallet payment',
-        description: 'Privacy-preserving wallet payments, QR checkout, webhook confirmation, refunds, and settlement verification.',
+        get description() {
+            return translate(
+                'ledger-js.privacy-preserving-wallet-payments-qr-checkout-w',
+                'Privacy-preserving wallet payments, QR checkout, webhook confirmation, refunds, and settlement verification.'
+            );
+        },
     },
     stripe: {
         name: 'Stripe',
         icon: 'credit-card',
         type: 'Cards and wallets',
-        description: 'Card and digital wallet processing with webhook confirmation and refund support.',
+        get description() {
+            return translate('ledger-js.card-and-digital-wallet-processing-with-webhook', 'Card and digital wallet processing with webhook confirmation and refund support.');
+        },
     },
     cash: {
         name: 'Cash',
         icon: 'money-bill-wave',
         type: 'Manual payment',
-        description: 'Record offline or in-person payments without external webhook provisioning.',
+        get description() {
+            return translate('ledger-js.record-offline-or-in-person-payments-without', 'Record offline or in-person payments without external webhook provisioning.');
+        },
     },
     qpay: {
         name: 'QPay',
         icon: 'qrcode',
         type: 'Regional payment',
-        description: 'Regional gateway support for QR and local payment collection flows.',
+        get description() {
+            return translate('ledger-js.regional-gateway-support-for-qr-and-local', 'Regional gateway support for QR and local payment collection flows.');
+        },
     },
 };
 
@@ -87,30 +99,30 @@ export default class GatewayHubComponent extends Component {
     get statusTiles() {
         return [
             {
-                label: 'Active gateways',
+                label: translate('ledger-js.active-gateways', 'Active gateways'),
                 value: this.summary.active_gateways ?? 0,
-                caption: 'Ready to collect payments',
+                caption: translate('ledger-js.ready-to-collect-payments', 'Ready to collect payments'),
                 icon: 'plug',
                 accentClass: Number(this.summary.active_gateways ?? 0) > 0 ? 'ledger-gateway-kpi-accent-green' : 'ledger-gateway-kpi-accent-blue',
             },
             {
-                label: 'Live ready',
+                label: translate('ledger-js.live-ready', 'Live ready'),
                 value: this.summary.live_gateways ?? 0,
-                caption: 'Production connections',
+                caption: translate('ledger-js.production-connections', 'Production connections'),
                 icon: 'bolt',
                 accentClass: Number(this.summary.live_gateways ?? 0) > 0 ? 'ledger-gateway-kpi-accent-blue' : 'ledger-gateway-kpi-accent-slate',
             },
             {
-                label: 'Webhook issues',
+                label: translate('ledger-js.webhook-issues', 'Webhook issues'),
                 value: this.warningCount,
-                caption: this.warningCount > 0 ? 'Need provisioning review' : 'No open warnings',
+                caption: this.warningCount > 0 ? translate('ledger-js.need-provisioning-review', 'Need provisioning review') : translate('ledger-js.no-open-warnings', 'No open warnings'),
                 icon: 'link',
                 accentClass: this.warningCount > 0 ? 'ledger-gateway-kpi-accent-amber' : 'ledger-gateway-kpi-accent-green',
             },
             {
-                label: 'Sandbox',
+                label: translate('ledger-js.sandbox', 'Sandbox'),
                 value: this.summary.sandbox_gateways ?? 0,
-                caption: 'Testing connections',
+                caption: translate('ledger-js.testing-connections', 'Testing connections'),
                 icon: 'flask',
                 accentClass: Number(this.summary.sandbox_gateways ?? 0) > 0 ? 'ledger-gateway-kpi-accent-amber' : 'ledger-gateway-kpi-accent-slate',
             },

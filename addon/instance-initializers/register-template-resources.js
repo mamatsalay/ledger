@@ -1,3 +1,4 @@
+import translate from '@fleetbase/ember-ui/utils/translate';
 /**
  * register-template-resources
  *
@@ -13,22 +14,22 @@ export function initialize(appInstance) {
     }
     templateBuilder.registerResourceTypes([
         {
-            label: 'Invoice',
+            label: translate('ledger-js.invoice', 'Invoice'),
             value: 'Fleetbase\\Ledger\\Models\\Invoice',
             icon: 'file-invoice-dollar',
         },
         {
-            label: 'Transaction',
+            label: translate('ledger-js.transaction', 'Transaction'),
             value: 'Fleetbase\\Ledger\\Models\\Transaction',
             icon: 'money-bill-transfer',
         },
         {
-            label: 'Account',
+            label: translate('ledger-js.account', 'Account'),
             value: 'Fleetbase\\Ledger\\Models\\Account',
             icon: 'building-columns',
         },
         {
-            label: 'Wallet',
+            label: translate('ledger-js.wallet', 'Wallet'),
             value: 'Fleetbase\\Ledger\\Models\\Wallet',
             icon: 'wallet',
         },

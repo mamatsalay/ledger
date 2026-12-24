@@ -1,4 +1,5 @@
 import { differenceInCalendarDays, format, isValid } from 'date-fns';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 /** Out and not yet settled. */
 export const OPEN_STATUSES = ['sent', 'viewed', 'partial', 'overdue'];
@@ -156,20 +157,29 @@ export function invoiceSteps(invoice, { money = (cents) => String(cents), now = 
     const isViewed = Boolean(invoice?.viewed_at) || status === 'viewed';
     const due = shortDate(invoice?.due_date, now);
 
-    let last = { state: 'next', note: isSent && due && !stopped ? `Due ${due}` : null };
+    let last = { state: 'next', note: isSent && due && !stopped ? translate('ledger-js.due-due', 'Due {due}', { due }) : null };
     if (isSettled) {
         last = { state: 'done', note: shortDate(invoice?.paid_at, now) };
     } else if (late) {
         last = { state: 'late', note: lateWords(late) };
     } else if (paid > 0) {
-        last = { state: 'now', note: `${money(paid)} so far` };
+        last = { state: 'now', note: translate('ledger-js.money-so-far', '{money} so far', { money: money(paid) }) };
     }
 
     const steps = [
-        { id: 'created', label: 'Created', state: 'done', note: shortTime(invoice?.created_at, now) },
-        { id: 'sent', label: 'Sent', state: isSent ? 'done' : 'next', note: shortTime(invoice?.sent_at, now) },
-        { id: 'viewed', label: 'Viewed', state: isViewed ? 'done' : 'next', note: shortTime(invoice?.viewed_at, now) ?? (isSent && !stopped && !isSettled ? 'Not yet' : null) },
-        { id: 'paid', label: isRefunded ? 'Refunded' : status === 'credited' ? 'Credited' : 'Paid', ...last },
+        { id: 'created', label: translate('ledger-js.created', 'Created'), state: 'done', note: shortTime(invoice?.created_at, now) },
+        { id: 'sent', label: translate('ledger-js.sent', 'Sent'), state: isSent ? 'done' : 'next', note: shortTime(invoice?.sent_at, now) },
+        {
+            id: 'viewed',
+            label: translate('ledger-js.viewed', 'Viewed'),
+            state: isViewed ? 'done' : 'next',
+            note: shortTime(invoice?.viewed_at, now) ?? (isSent && !stopped && !isSettled ? translate('ledger-js.not-yet', 'Not yet') : null),
+        },
+        {
+            id: 'paid',
+            label: isRefunded ? translate('ledger-js.refunded', 'Refunded') : status === 'credited' ? translate('ledger-js.credited', 'Credited') : translate('ledger-js.paid', 'Paid'),
+            ...last,
+        },
     ];
 
     // The furthest step reached is where it is now, unless the money says something louder.
@@ -189,7 +199,7 @@ export function itemsOf(invoice) {
 /** The tax row's name: "Tax 9%" when every taxed line has the same rate, else "Tax". */
 export function taxLabel(items) {
     const rates = [...new Set(items.map((item) => Number(item.tax_rate) || 0).filter(Boolean))];
-    return rates.length === 1 ? `Tax ${rates[0]}%` : 'Tax';
+    return rates.length === 1 ? translate('ledger-js.tax-value', 'Tax {value}%', { value: rates[0] }) : 'Tax';
 }
 
 /** "Bank transfer" for `bank_transfer`. */

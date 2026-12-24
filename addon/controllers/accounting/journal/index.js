@@ -1,6 +1,7 @@
 import Controller from '@ember/controller';
 import { inject as service } from '@ember/service';
 import { tracked } from '@glimmer/tracking';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 export default class AccountingJournalIndexController extends Controller {
     @service journalActions;
@@ -80,13 +81,13 @@ export default class AccountingJournalIndexController extends Controller {
                 filterOptionLabel: 'label',
                 filterOptionValue: 'value',
                 filterOptions: [
-                    { label: 'General', value: 'general' },
-                    { label: 'Payment', value: 'payment' },
-                    { label: 'Refund', value: 'refund' },
-                    { label: 'Adjustment', value: 'adjustment' },
-                    { label: 'Deposit', value: 'deposit' },
-                    { label: 'Withdrawal', value: 'withdrawal' },
-                    { label: 'Transfer', value: 'transfer' },
+                    { label: translate('ledger-js.general', 'General'), value: 'general' },
+                    { label: translate('ledger-js.payment', 'Payment'), value: 'payment' },
+                    { label: translate('ledger-js.refund', 'Refund'), value: 'refund' },
+                    { label: translate('ledger-js.adjustment', 'Adjustment'), value: 'adjustment' },
+                    { label: translate('ledger-js.deposit', 'Deposit'), value: 'deposit' },
+                    { label: translate('ledger-js.withdrawal', 'Withdrawal'), value: 'withdrawal' },
+                    { label: translate('ledger-js.transfer', 'Transfer'), value: 'transfer' },
                 ],
             },
             {
@@ -102,9 +103,9 @@ export default class AccountingJournalIndexController extends Controller {
                 filterOptionLabel: 'label',
                 filterOptionValue: 'value',
                 filterOptions: [
-                    { label: 'Posted', value: 'posted' },
-                    { label: 'Draft', value: 'draft' },
-                    { label: 'Voided', value: 'voided' },
+                    { label: translate('ledger-js.posted', 'Posted'), value: 'posted' },
+                    { label: translate('ledger-js.draft', 'Draft'), value: 'draft' },
+                    { label: translate('ledger-js.voided', 'Voided'), value: 'voided' },
                 ],
             },
             {

@@ -3,6 +3,7 @@ import { tracked } from '@glimmer/tracking';
 import { action } from '@ember/object';
 import { inject as service } from '@ember/service';
 import { task } from 'ember-concurrency';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 export default class ReportsIndexController extends Controller {
     @service fetch;
@@ -15,10 +16,10 @@ export default class ReportsIndexController extends Controller {
     @tracked asOf = null;
 
     reportTabs = [
-        { id: 'balance-sheet', label: 'Balance Sheet' },
-        { id: 'income-statement', label: 'Income Statement' },
-        { id: 'cash-flow', label: 'Cash Flow' },
-        { id: 'ar-aging', label: 'AR Aging' },
+        { id: 'balance-sheet', label: translate('ledger-js.balance-sheet-2', 'Balance Sheet') },
+        { id: 'income-statement', label: translate('ledger-js.income-statement', 'Income Statement') },
+        { id: 'cash-flow', label: translate('ledger-js.cash-flow-2', 'Cash Flow') },
+        { id: 'ar-aging', label: translate('ledger-js.ar-aging-2', 'AR Aging') },
     ];
 
     @task *loadReport() {

@@ -2,6 +2,7 @@ import Controller from '@ember/controller';
 import { inject as service } from '@ember/service';
 import { tracked } from '@glimmer/tracking';
 import { task } from 'ember-concurrency';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 export default class PaymentsGatewaysIndexController extends Controller {
     @service gatewayActions;
@@ -110,8 +111,8 @@ export default class PaymentsGatewaysIndexController extends Controller {
                     filterOptionLabel: 'label',
                     filterOptionValue: 'value',
                     filterOptions: [
-                        { label: 'Live', value: 'live' },
-                        { label: 'Sandbox', value: 'sandbox' },
+                        { label: translate('ledger-js.live', 'Live'), value: 'live' },
+                        { label: translate('ledger-js.sandbox', 'Sandbox'), value: 'sandbox' },
                     ],
                 },
                 {
@@ -128,8 +129,8 @@ export default class PaymentsGatewaysIndexController extends Controller {
                     filterOptionLabel: 'label',
                     filterOptionValue: 'value',
                     filterOptions: [
-                        { label: 'Active', value: 'active' },
-                        { label: 'Inactive', value: 'inactive' },
+                        { label: translate('ledger-js.active', 'Active'), value: 'active' },
+                        { label: translate('ledger-js.inactive', 'Inactive'), value: 'inactive' },
                     ],
                 },
                 {

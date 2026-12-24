@@ -11,6 +11,7 @@ import { canCorrect, canRemind, canSend, canVoid } from '../utils/invoice-state'
 import InvoiceEmail from '../utils/invoice-email';
 import InvoiceNotice from '../utils/invoice-notice';
 import InvoicePayment from '../utils/invoice-payment';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 const errorText = (error, fallback) => (Array.isArray(error?.errors) ? error.errors[0] : error?.message) || fallback;
 
@@ -20,14 +21,44 @@ const errorText = (error, fallback) => (Array.isArray(error?.errors) ? error.err
  * registered a payment method of its own.
  */
 export const DEFAULT_PAYMENT_METHODS = [
-    { label: 'Bank Transfer', value: 'bank_transfer' },
-    { label: 'Cash', value: 'cash' },
-    { label: 'Cheque', value: 'cheque' },
-    { label: 'Credit Card', value: 'credit_card' },
-    { label: 'Debit Card', value: 'debit_card' },
+    {
+        get label() {
+            return translate('ledger-js.bank-transfer', 'Bank Transfer');
+        },
+        value: 'bank_transfer',
+    },
+    {
+        get label() {
+            return translate('ledger-js.cash', 'Cash');
+        },
+        value: 'cash',
+    },
+    {
+        get label() {
+            return translate('ledger-js.cheque', 'Cheque');
+        },
+        value: 'cheque',
+    },
+    {
+        get label() {
+            return translate('ledger-js.credit-card', 'Credit Card');
+        },
+        value: 'credit_card',
+    },
+    {
+        get label() {
+            return translate('ledger-js.debit-card', 'Debit Card');
+        },
+        value: 'debit_card',
+    },
     { label: 'PayPal', value: 'paypal' },
     { label: 'Stripe', value: 'stripe' },
-    { label: 'Other', value: 'other' },
+    {
+        get label() {
+            return translate('ledger-js.other', 'Other');
+        },
+        value: 'other',
+    },
 ];
 
 export default class InvoiceActionsService extends ResourceActionService {
@@ -217,7 +248,7 @@ export default class InvoiceActionsService extends ResourceActionService {
             },
             confirm: async (modal) => {
                 if (!modalOptions.amount || modalOptions.amount <= 0) {
-                    this.notifications.warning('Please enter a valid payment amount greater than zero.');
+                    this.notifications.warning(translate('ledger-js.please-enter-a-valid-payment-amount-greater', 'Please enter a valid payment amount greater than zero.'));
                     return;
                 }
                 if (Number(modalOptions.amount) > Number(invoice.balance ?? 0)) {

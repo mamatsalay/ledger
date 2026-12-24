@@ -1,6 +1,7 @@
 import Component from '@glimmer/component';
 import { action } from '@ember/object';
 import { tracked } from '@glimmer/tracking';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 export default class ModalsIssueRefundComponent extends Component {
     @tracked selectedGatewayTransactionId = this.args.options.selectedGatewayTransactionId;
@@ -10,8 +11,8 @@ export default class ModalsIssueRefundComponent extends Component {
 
     get refundModes() {
         return [
-            { label: 'Full remaining amount', value: 'full' },
-            { label: 'Custom partial amount', value: 'partial' },
+            { label: translate('ledger-js.full-remaining-amount', 'Full remaining amount'), value: 'full' },
+            { label: translate('ledger-js.custom-partial-amount', 'Custom partial amount'), value: 'partial' },
         ];
     }
 

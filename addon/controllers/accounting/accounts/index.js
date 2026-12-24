@@ -1,6 +1,7 @@
 import Controller from '@ember/controller';
 import { inject as service } from '@ember/service';
 import { tracked } from '@glimmer/tracking';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 export default class AccountingAccountsIndexController extends Controller {
     @service accountActions;
@@ -87,11 +88,11 @@ export default class AccountingAccountsIndexController extends Controller {
                 filterOptionLabel: 'label',
                 filterOptionValue: 'value',
                 filterOptions: [
-                    { label: 'Asset', value: 'asset' },
-                    { label: 'Liability', value: 'liability' },
-                    { label: 'Equity', value: 'equity' },
-                    { label: 'Revenue', value: 'revenue' },
-                    { label: 'Expense', value: 'expense' },
+                    { label: translate('ledger-js.asset', 'Asset'), value: 'asset' },
+                    { label: translate('ledger-js.liability', 'Liability'), value: 'liability' },
+                    { label: translate('ledger-js.equity', 'Equity'), value: 'equity' },
+                    { label: translate('ledger-js.revenue', 'Revenue'), value: 'revenue' },
+                    { label: translate('ledger-js.expense', 'Expense'), value: 'expense' },
                 ],
             },
             {
@@ -123,8 +124,8 @@ export default class AccountingAccountsIndexController extends Controller {
                 filterParam: 'status',
                 filterComponent: 'filter/select',
                 filterOptions: [
-                    { label: 'Active', value: 'active' },
-                    { label: 'Inactive', value: 'inactive' },
+                    { label: translate('ledger-js.active', 'Active'), value: 'active' },
+                    { label: translate('ledger-js.inactive', 'Inactive'), value: 'inactive' },
                 ],
             },
         ];

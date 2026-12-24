@@ -1,5 +1,6 @@
 import Service, { inject as service } from '@ember/service';
 import { tracked } from '@glimmer/tracking';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 function formatDate(date) {
     const year = date.getFullYear();
@@ -82,7 +83,7 @@ export default class LedgerDashboardService extends Service {
     }
 
     get periodLabel() {
-        return this.startDate && this.endDate ? `${this.startDate} - ${this.endDate}` : 'Month to date';
+        return this.startDate && this.endDate ? `${this.startDate} - ${this.endDate}` : translate('ledger-js.month-to-date', 'Month to date');
     }
 
     get dateRangeValue() {

@@ -2,6 +2,7 @@ import Controller from '@ember/controller';
 import { tracked } from '@glimmer/tracking';
 import { inject as service } from '@ember/service';
 import { registeredTabs } from '../../../../utils/extension-registry';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 export default class PaymentsTransactionsIndexDetailsController extends Controller {
     @service('universe/menu-service') menuService;
@@ -10,7 +11,7 @@ export default class PaymentsTransactionsIndexDetailsController extends Controll
 
     get tabs() {
         return [
-            { label: 'Overview', route: 'payments.transactions.index.details.index' },
+            { label: translate('ledger-js.overview', 'Overview'), route: 'payments.transactions.index.details.index' },
             ...registeredTabs(this.menuService, 'ledger:component:transaction:details', 'payments.transactions.index.details.virtual'),
         ];
     }

@@ -1416,3 +1416,375 @@ ledger-ui:
   operating-activities-2: Operating activities
   investing-activities: Investing activities
   financing-activities-2: Financing activities
+
+ledger-js:
+  widget-expenses: 'Expenses'
+  widget-net-income: 'Net Income'
+  widget-outstanding-ar: 'Outstanding AR'
+  widget-overdue-ar: 'Overdue AR'
+  widget-open-invoices: 'Open Invoices'
+  widget-wallet-balance: 'Wallet Balance'
+  widget-active-wallets: 'Active Wallets'
+  widget-revenue-trend: 'Revenue Trend'
+  widget-cash-flow-summary: 'Cash Flow Summary'
+  widget-invoice-pipeline: 'Invoice Pipeline'
+  widget-ar-aging-risk: 'AR Aging Risk'
+  widget-wallet-balances: 'Wallet Balances'
+  widget-recent-financial-activity: 'Recent Financial Activity'
+  widget-financial-reports: 'Financial Reports'
+  widget-financial-overview-legacy: 'Financial Overview (Legacy)'
+  widget-revenue-chart-legacy: 'Revenue Chart (Legacy)'
+  widget-invoice-summary-legacy: 'Invoice Summary (Legacy)'
+  debit: Debit
+  credit: Credit
+  balance: Balance
+  your-payment-was-completed-successfully-thank-yo: Your payment was completed successfully. Thank you!
+  payment-was-cancelled-you-can-try-again: Payment was cancelled. You can try again below.
+  no-invoice-identifier-provided-please-check-the: No invoice identifier provided. Please check the link and try again.
+  invoice-not-found-please-check-the-link: Invoice not found. Please check the link and try again.
+  this-invoice-is-not-yet-available-please: This invoice is not yet available. Please contact the sender.
+  failed-to-load-invoice-please-try-again: Failed to load invoice. Please try again later.
+  online-payment-is-not-available-for-this: Online payment is not available for this invoice.
+  payment-started-open-your-gnu-taler-wallet: Payment started. Open your GNU Taler wallet to complete it.
+  redirecting-to-payment-provider: Redirecting to payment provider...
+  payment-started-complete-it-in-your-payment: 'Payment started. Complete it in your payment app, then refresh this invoice.'
+  your-payment-has-been-recorded-successfully-than: Your payment has been recorded successfully. Thank you!
+  payment-failed-please-try-again: Payment failed. Please try again.
+  no-refund-identifier-provided-please-check-the: No refund identifier provided. Please check the link and try again.
+  refund-not-found-please-check-the-link: Refund not found. Please check the link and try again.
+  failed-to-load-refund-please-try-again: Failed to load refund. Please try again later.
+  refund-uri-copied: Refund URI copied.
+  not-checked: Not Checked
+  provider-webhook-registration-completed: Provider webhook registration completed.
+  webhook-url-is-configured-but-no-registration: 'Webhook URL is configured, but no registration action has been recorded.'
+  no-provider-webhook-registration-stored: No provider webhook registration stored.
+  connection: Connection
+  available-on-invoices: Available on invoices
+  not-used-at-checkout: Not used at checkout
+  environment: Environment
+  production-payments: Production payments
+  testing-and-sandbox-use: Testing and sandbox use
+  webhook: Webhook
+  provider-callback-ready: Provider callback ready
+  registration-needed: Registration needed
+  credentials: Credentials
+  last-provider-auth-test: Last provider auth test
+  run-a-provider-check: Run a provider check
+  driver: Driver
+  mode: Mode
+  payment: Payment
+  refund: Refund
+  settlement: Settlement
+  name: Name
+  public-id: Public ID
+  status: Status
+  created: Created
+  return-url: Return URL
+  ledger-webhook-url: Ledger webhook URL
+  provider-registered-callback: Provider registered callback
+  the-provider-posts-events-to-the-ledger: The provider posts events to the Ledger webhook URL above.
+  provider-credentials: Provider credentials
+  credential-test: Credential test
+  webhook-registration: Webhook registration
+  test-order: Test order
+  test-credentials: Test Credentials
+  checks-whether-ledger-can-authenticate-against-p: 'Checks whether Ledger can authenticate against {provider} with the stored credentials.'
+  register-webhook: Register Webhook
+  creates-or-updates-the-provider-webhook-so: 'Creates or updates the {provider} webhook so payment events route back to this exact gateway.'
+  create-test-order: Create Test Order
+  creates-a-small-sandbox-order-to-verify: Creates a small sandbox order to verify order creation and the payment redirect.
+  refresh-diagnostics: Refresh Diagnostics
+  reloads-the-latest-credential-webhook-payment-re: 'Reloads the latest credential, webhook, payment, refund, and settlement diagnostic data from Ledger.'
+  copy-webhook-url: Copy Webhook URL
+  copies-the-ledger-callback-url-for-manual: Copies the Ledger callback URL for manual provider setup.
+  edit-settings: Edit Settings
+  change-the-gateway-name-credentials-routing-stat: 'Change the gateway name, credentials, routing, status, or environment.'
+  no-system-webhook-url-is-available-yet: No system webhook URL is available yet.
+  system-webhook-url-copied: System webhook URL copied.
+  unable-to-copy-webhook-url: Unable to copy webhook URL.
+  routing: Routing
+  review: Review
+  gateway: Gateway
+  testing-gateway-credentials: Testing gateway credentials...
+  gateway-verified: Gateway verified
+  gateway-test-failed: Gateway test failed
+  ready-to-verify: Ready to verify
+  complete-credentials-to-verify: Complete credentials to verify
+  run-a-credential-test-before-using-this: Run a credential test before using this gateway for invoice payments.
+  test-the-entered-provider-credentials-before-cre: Test the entered provider credentials before creating this gateway.
+  ledger-is-checking-the-configured-credentials-wi: Ledger is checking the configured credentials with the payment provider.
+  the-gateway-credential-check-completed: The gateway credential check completed.
+  could-not-load-available-payment-drivers: Could not load available payment drivers.
+  choose-a-gateway-and-complete-the-required: Choose a gateway and complete the required credentials before testing.
+  gateway-credential-test-failed: Gateway credential test failed.
+  no-webhook-url-is-available-yet: No webhook URL is available yet.
+  webhook-url-copied: Webhook URL copied.
+  payment-gateway: Payment gateway
+  privacy-preserving-wallet-payments-qr-checkout-w: 'Privacy-preserving wallet payments, QR checkout, webhook confirmation, refunds, and settlement verification.'
+  card-and-digital-wallet-processing-with-webhook: Card and digital wallet processing with webhook confirmation and refund support.
+  record-offline-or-in-person-payments-without: Record offline or in-person payments without external webhook provisioning.
+  regional-gateway-support-for-qr-and-local: Regional gateway support for QR and local payment collection flows.
+  active-gateways: Active gateways
+  ready-to-collect-payments: Ready to collect payments
+  live-ready: Live ready
+  production-connections: Production connections
+  webhook-issues: Webhook issues
+  need-provisioning-review: Need provisioning review
+  no-open-warnings: No open warnings
+  sandbox: Sandbox
+  testing-connections: Testing connections
+  full-remaining-amount: Full remaining amount
+  custom-partial-amount: Custom partial amount
+  refund-completed: Refund completed
+  refund-uri-issued: Refund URI issued
+  the-refund-was-accepted-by-the-customer: The refund was accepted by the customer wallet and marked complete.
+  share-this-refund-uri-with-the-customer: Share this refund URI with the customer so they can open it with their GNU Taler wallet and accept the refund.
+  profit-loss: Profit & loss
+  balance-sheet: Balance sheet
+  cash-flow: Cash flow
+  trial-balance: Trial balance
+  ar-aging: AR aging
+  wallets: Wallets
+  general-ledger: General ledger
+  as-of-daylabel: 'As of {dayLabel}'
+  as-of-today: As of today
+  all-time: All time
+  unable-to-load-activity: Unable to load activity
+  unable-to-load-ar-aging: Unable to load AR aging
+  net-cash-flow: Net cash flow
+  unable-to-load-cash-flow: Unable to load cash flow
+  unable-to-load-invoice-status: Unable to load invoice status
+  grouped-by-currency: Grouped by currency
+  unable-to-load-metric: Unable to load metric
+  unable-to-load-revenue-trend: Unable to load revenue trend
+  unable-to-load-wallet-balances: Unable to load wallet balances
+  overview: Overview
+  general-ledger-2: General Ledger
+  asset: Asset
+  liability: Liability
+  equity: Equity
+  revenue: Revenue
+  expense: Expense
+  active: Active
+  inactive: Inactive
+  all-types: All Types
+  delete: Delete
+  permanently-delete-this-journal-entry-system-ent: Permanently delete this journal entry. System entries cannot be deleted.
+  delete-journal-entry: Delete Journal Entry?
+  this-action-cannot-be-undone: This action cannot be undone.
+  journal-entry-deleted: Journal entry deleted.
+  general: General
+  adjustment: Adjustment
+  deposit: Deposit
+  withdrawal: Withdrawal
+  transfer: Transfer
+  posted: Posted
+  draft: Draft
+  voided: Voided
+  dashboard: Dashboard
+  ledger-dashboard-and-financial-overview: Ledger dashboard and financial overview.
+  billing: Billing
+  invoices-and-reusable-invoice-templates: Invoices and reusable invoice templates.
+  invoices: Invoices
+  create-send-and-manage-customer-invoices: 'Create, send, and manage customer invoices.'
+  invoice-templates: Invoice Templates
+  design-reusable-invoice-templates: Design reusable invoice templates.
+  payments: Payments
+  transactions-wallets-and-payment-gateways: 'Transactions, wallets, and payment gateways.'
+  transactions: Transactions
+  review-payment-and-wallet-transaction-history: Review payment and wallet transaction history.
+  manage-company-customer-and-driver-wallets: 'Manage company, customer, and driver wallets.'
+  driver-cash: Driver cash
+  cash-on-delivery-drivers-hold-and-their: 'Cash on delivery drivers hold, and their hand-ins as journal entries.'
+  cash-desk: Cash desk
+  take-cash-from-drivers-at-the-depot: 'Take cash from drivers at the depot: your hand-over code, counts and confirmations.'
+  gateways: Gateways
+  configure-payment-gateway-integrations: Configure payment gateway integrations.
+  accounting: Accounting
+  chart-of-accounts-journals-and-general-ledger: 'Chart of accounts, journals, and general ledger.'
+  chart-of-accounts: Chart of Accounts
+  manage-the-ledger-account-structure: Manage the ledger account structure.
+  journal-entries: Journal Entries
+  browse-and-create-double-entry-journal-entries: Browse and create double-entry journal entries.
+  review-posted-activity-across-accounts: Review posted activity across accounts.
+  reports: Reports
+  financial-statements-and-operational-reports: Financial statements and operational reports.
+  income-statement: Income Statement
+  revenue-expenses-and-net-income: 'Revenue, expenses, and net income.'
+  balance-sheet-2: Balance Sheet
+  assets-liabilities-and-equity: 'Assets, liabilities, and equity.'
+  trial-balance-2: Trial Balance
+  debit-and-credit-balances-by-account: Debit and credit balances by account.
+  cash-flow-2: Cash Flow
+  cash-movement-over-the-selected-period: Cash movement over the selected period.
+  ar-aging-2: AR Aging
+  outstanding-receivables-by-age-bucket: Outstanding receivables by age bucket.
+  wallet-summary: Wallet Summary
+  wallet-balances-and-activity-summary: Wallet balances and activity summary.
+  settings: Settings
+  ledger-billing-payment-and-accounting-settings: 'Ledger billing, payment, and accounting settings.'
+  invoice-settings: Invoice Settings
+  configure-invoice-numbering-defaults-and-templat: 'Configure invoice numbering, defaults, and templates.'
+  payment-settings: Payment Settings
+  configure-payment-defaults-and-gateway-behavior: Configure payment defaults and gateway behavior.
+  accounting-settings: Accounting Settings
+  configure-accounting-automation-and-posting-beha: Configure accounting automation and posting behavior.
+  invoice-template-template-saved: 'Invoice template "{template}" saved.'
+  invoice-template-saved-created-successfully: 'Invoice template "{saved}" created successfully.'
+  details: Details
+  preview: Preview
+  edit: Edit
+  send-invoice: Send Invoice
+  view-refunds: View Refunds
+  issue-refund: Issue Refund
+  this-invoice-has-no-refundable-gateway-payments: This invoice has no refundable gateway payments.
+  issue-refund-number: 'Issue Refund {number}'
+  select-a-refundable-payment: Select a refundable payment.
+  enter-a-refund-amount-greater-than-zero: Enter a refund amount greater than zero.
+  refund-amount-exceeds-the-selected-payment-remai: Refund amount exceeds the selected payment remaining amount.
+  confirm-refund-number: 'Confirm Refund {number}'
+  issue-a-amountlabel-refund-through-gatewaylabel: 'Issue a {amountLabel} refund through {gatewayLabel}? This will create a gateway refund and Ledger reversal.{talerNote}'
+  refund-issued-successfully: Refund issued successfully.
+  refunds-number: 'Refunds {number}'
+  done: Done
+  refund-issued: Refund Issued
+  unable-to-resolve-the-refund-transaction: Unable to resolve the refund transaction.
+  refund-uri-sent-to-customer: Refund URI sent to customer.
+  refund-status-verified: Refund status verified.
+  order: Order
+  sent: Sent
+  viewed: Viewed
+  partial: Partial
+  paid: Paid
+  partial-refund-pending: Partial Refund Pending
+  refund-pending: Refund Pending
+  refunded: Refunded
+  overdue: Overdue
+  void: Void
+  cancelled: Cancelled
+  record-payment: Record Payment
+  preview-invoice: Preview Invoice
+  date: Date
+  reference: Reference
+  customer: Customer
+  amount: Amount
+  setup: Setup
+  diagnostics: Diagnostics
+  edit-this-payment-gateway-configuration: Edit this payment gateway configuration.
+  permanently-remove-this-payment-gateway-this-can: Permanently remove this payment gateway. This cannot be undone.
+  delete-gateway-gateway: 'Delete Gateway {gateway}?'
+  gateway-deleted: Gateway deleted.
+  live: Live
+  card: Card
+  bank-transfer: Bank Transfer
+  wallet: Wallet
+  cash: Cash
+  add-funds: Add Funds
+  add-funds-to-this-wallet-balance: Add funds to this wallet balance.
+  transfer-funds-from-this-wallet-to-another: Transfer funds from this wallet to another wallet.
+  unfreeze: Unfreeze
+  freeze: Freeze
+  unfreeze-this-wallet-to-allow-debits: Unfreeze this wallet to allow debits.
+  freeze-this-wallet-to-block-all-debits: Freeze this wallet to block all debits.
+  freeze-wallet: 'Freeze {wallet}?'
+  freezing-this-wallet-will-block-all-debit: Freezing this wallet will block all debit transactions. Credits will still be accepted. You can unfreeze it at any time.
+  freeze-wallet-2: Freeze Wallet
+  wallet-has-been-frozen: '{wallet} has been frozen.'
+  unfreeze-wallet: 'Unfreeze {wallet}?'
+  unfreezing-this-wallet-will-restore-normal-opera: Unfreezing this wallet will restore normal operation and allow debit transactions.
+  unfreeze-wallet-2: Unfreeze Wallet
+  wallet-has-been-unfrozen: '{wallet} has been unfrozen.'
+  add-funds-wallet: 'Add Funds — {wallet}'
+  please-enter-a-valid-amount-greater-than: Please enter a valid amount greater than zero.
+  manual-top-up: Manual top-up
+  funds-added-to-wallet: 'Funds added to {wallet}.'
+  transfer-funds-wallet: 'Transfer Funds — {wallet}'
+  please-select-a-destination-wallet: Please select a destination wallet.
+  cannot-transfer-funds-to-the-same-wallet: Cannot transfer funds to the same wallet.
+  internal-transfer: Internal transfer
+  funds-transferred-to-towallet: 'Funds transferred to {toWallet}.'
+  company: Company
+  user: User
+  frozen: Frozen
+  suspended: Suspended
+  'yes': 'Yes'
+  'no': 'No'
+  january: January
+  february: February
+  march: March
+  april: April
+  may: May
+  june: June
+  july: July
+  august: August
+  september: September
+  october: October
+  november: November
+  december: December
+  accounting-settings-saved: Accounting settings saved.
+  configuration: Configuration
+  webhook-events: Webhook Events
+  remove: Remove
+  remove-payment-gateway: Remove Payment Gateway?
+  this-will-remove-model-any-active-integrations: 'This will remove "{model}". Any active integrations using this gateway will stop working.'
+  gateway-removed: Gateway removed.
+  add-gateway: Add Gateway
+  this-will-remove-gateway-any-active-integrations: 'This will remove "{gateway}". Any active integrations using this gateway will stop working.'
+  due-on-receipt: Due on Receipt
+  net-7: Net 7
+  net-14: Net 14
+  net-15: Net 15
+  net-30: Net 30
+  net-45: Net 45
+  net-60: Net 60
+  net-90: Net 90
+  invoice-settings-saved: Invoice settings saved.
+  payment-settings-saved: Payment settings saved.
+  withdraw: Withdraw
+  wallet-frozen: Wallet frozen.
+  wallet-unfrozen: Wallet unfrozen.
+  type: Type
+  currency: Currency
+  invoicing-payments-accounting-and-real-time-fina: 'Invoicing, payments, accounting, and real-time financial reporting.'
+  manage-driver-customer-and-company-wallets-and: 'Manage driver, customer, and company wallets and balances.'
+  a-chronological-record-of-every-transaction: A chronological record of every transaction.
+  payment-gateways: Payment Gateways
+  configure-and-manage-payment-gateway-integration: Configure and manage payment gateway integrations.
+  view-and-manage-the-full-chart-of: View and manage the full chart of accounts.
+  review-all-posted-transactions-across-every-acco: Review all posted transactions across every account.
+  invoice: Invoice
+  taler-refund: Taler Refund
+  total-revenue-for-the-current-period-with: Total revenue for the current period with comparison.
+  total-expenses-for-the-current-period-with: Total expenses for the current period with comparison.
+  revenue-less-expenses-for-the-current-period: Revenue less expenses for the current period.
+  unpaid-receivables-balance-across-open-invoices: Unpaid receivables balance across open invoices.
+  overdue-receivables-requiring-collection-attenti: Overdue receivables requiring collection attention.
+  draft-sent-and-overdue-invoices-still-requiring: 'Draft, sent, and overdue invoices still requiring action.'
+  active-wallet-balances-grouped-by-currency-when: 'Active wallet balances, grouped by currency when needed.'
+  count-of-active-wallets-with-current-balances: Count of active wallets with current balances.
+  revenue-and-expense-trend-over-selectable-period: Revenue and expense trend over selectable periods.
+  operating-financing-and-investing-cash-movement: 'Operating, financing, and investing cash movement.'
+  counts-and-balances-by-invoice-status: Counts and balances by invoice status.
+  condensed-accounts-receivable-aging-buckets: Condensed accounts receivable aging buckets.
+  total-wallet-balances-grouped-by-currency-across: Total wallet balances grouped by currency across all driver and customer wallets.
+  live-feed-of-the-most-recent-double: Live feed of the most recent double-entry journal entries in the ledger.
+  shortcuts-into-ledger-financial-reports: Shortcuts into Ledger financial reports.
+  legacy-grouped-kpi-widget-replaced-by-individual: Legacy grouped KPI widget. Replaced by individual Ledger KPI tiles.
+  financial-overview: Financial Overview
+  legacy-daily-revenue-bar-widget-replaced-by: Legacy daily revenue bar widget. Replaced by Revenue Trend.
+  revenue-chart: Revenue Chart
+  legacy-invoice-counts-widget-replaced-by-invoice: Legacy invoice counts widget. Replaced by Invoice Pipeline.
+  invoice-summary: Invoice Summary
+  transaction: Transaction
+  account: Account
+  cheque: Cheque
+  credit-card: Credit Card
+  debit-card: Debit Card
+  other: Other
+  please-enter-a-valid-payment-amount-greater: Please enter a valid payment amount greater than zero.
+  month-to-date: Month to date
+  due-due: 'Due {due}'
+  money-so-far: '{money} so far'
+  not-yet: Not yet
+  credited: Credited
+  tax-value: 'Tax {value}%'

@@ -3,6 +3,7 @@ import { tracked } from '@glimmer/tracking';
 import { inject as service } from '@ember/service';
 import { task } from 'ember-concurrency';
 import formatCurrency from '@fleetbase/ember-ui/utils/format-currency';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 export default class WidgetCashFlowSummaryComponent extends Component {
     @service fetch;
@@ -28,7 +29,7 @@ export default class WidgetCashFlowSummaryComponent extends Component {
     get datasets() {
         return [
             {
-                label: 'Net cash flow',
+                label: translate('ledger-js.net-cash-flow', 'Net cash flow'),
                 data: [this.data?.operating ?? 0, this.data?.financing ?? 0, this.data?.investing ?? 0],
                 backgroundColor: ['rgba(5, 150, 105, 0.72)', 'rgba(59, 130, 246, 0.72)', 'rgba(245, 158, 11, 0.72)'],
                 borderColor: ['#059669', '#2563eb', '#d97706'],
@@ -55,7 +56,7 @@ export default class WidgetCashFlowSummaryComponent extends Component {
             this.data = response?.data ?? response;
             this.error = null;
         } catch (error) {
-            this.error = error?.message ?? 'Unable to load cash flow';
+            this.error = error?.message ?? translate('ledger-js.unable-to-load-cash-flow', 'Unable to load cash flow');
         }
     }
 

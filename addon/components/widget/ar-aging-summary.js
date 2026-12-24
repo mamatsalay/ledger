@@ -2,6 +2,7 @@ import Component from '@glimmer/component';
 import { tracked } from '@glimmer/tracking';
 import { inject as service } from '@ember/service';
 import { task } from 'ember-concurrency';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 export default class WidgetArAgingSummaryComponent extends Component {
     @service fetch;
@@ -38,7 +39,7 @@ export default class WidgetArAgingSummaryComponent extends Component {
             this.data = response?.data ?? response;
             this.error = null;
         } catch (error) {
-            this.error = error?.message ?? 'Unable to load AR aging';
+            this.error = error?.message ?? translate('ledger-js.unable-to-load-ar-aging', 'Unable to load AR aging');
         }
     }
 

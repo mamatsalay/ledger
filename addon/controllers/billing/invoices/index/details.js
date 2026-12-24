@@ -5,6 +5,7 @@ import { tracked } from '@glimmer/tracking';
 import { registeredPanelTabs, registeredTabs } from '../../../../utils/extension-registry';
 import { shellState } from '@fleetbase/ember-ui/services/shell';
 import { canCorrect, canEdit, canRecordPayment, canVoid } from '../../../../utils/invoice-state';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 export default class BillingInvoicesIndexDetailsController extends Controller {
     @service('universe/menu-service') menuService;
@@ -30,8 +31,8 @@ export default class BillingInvoicesIndexDetailsController extends Controller {
      */
     get tabs() {
         return [
-            { label: 'Details', route: 'billing.invoices.index.details.index' },
-            { label: 'Transactions', route: 'billing.invoices.index.details.transactions' },
+            { label: translate('ledger-js.details', 'Details'), route: 'billing.invoices.index.details.index' },
+            { label: translate('ledger-js.transactions', 'Transactions'), route: 'billing.invoices.index.details.transactions' },
             ...registeredTabs(this.menuService, 'ledger:component:invoice:details', 'billing.invoices.index.details.virtual'),
         ];
     }
@@ -63,7 +64,7 @@ export default class BillingInvoicesIndexDetailsController extends Controller {
         if (invoice?.template_uuid) {
             buttons.push({
                 id: 'preview-invoice',
-                label: 'Preview',
+                label: translate('ledger-js.preview', 'Preview'),
                 icon: 'eye',
                 type: 'default',
                 helpText: this.intl.t('invoice.actions.preview-invoice', { number: invoice.number }),
@@ -75,7 +76,7 @@ export default class BillingInvoicesIndexDetailsController extends Controller {
         if (canEdit(invoice)) {
             buttons.push({
                 id: 'edit',
-                label: 'Edit',
+                label: translate('ledger-js.edit', 'Edit'),
                 icon: 'pencil',
                 type: 'default',
                 helpText: this.intl.t('invoice.actions.edit'),
@@ -90,7 +91,7 @@ export default class BillingInvoicesIndexDetailsController extends Controller {
         if (invoice?.status === 'draft') {
             dropdownItems.push({
                 id: 'send-invoice',
-                text: 'Send Invoice',
+                text: translate('ledger-js.send-invoice', 'Send Invoice'),
                 icon: 'paper-plane',
                 fn: () => this.sendInvoice(),
             });
@@ -109,7 +110,7 @@ export default class BillingInvoicesIndexDetailsController extends Controller {
         if (this.hasRefunds) {
             dropdownItems.push({
                 id: 'view-refunds',
-                text: 'View Refunds',
+                text: translate('ledger-js.view-refunds', 'View Refunds'),
                 icon: 'receipt',
                 fn: () => this.viewRefunds(),
             });
@@ -119,7 +120,7 @@ export default class BillingInvoicesIndexDetailsController extends Controller {
         if (this.canIssueRefund) {
             dropdownItems.push({
                 id: 'issue-refund',
-                text: 'Issue Refund',
+                text: translate('ledger-js.issue-refund', 'Issue Refund'),
                 icon: 'undo',
                 class: 'text-red-500 hover:text-red-700',
                 fn: () => this.issueRefund(),
@@ -225,14 +226,14 @@ export default class BillingInvoicesIndexDetailsController extends Controller {
             });
 
             if (refundOptions.length === 0) {
-                this.notifications.warning('This invoice has no refundable gateway payments.');
+                this.notifications.warning(translate('ledger-js.this-invoice-has-no-refundable-gateway-payments', 'This invoice has no refundable gateway payments.'));
                 return;
             }
 
             const selectedOption = refundOptions[0];
             const options = {
-                title: `Issue Refund ${invoice.number}`,
-                acceptButtonText: 'Issue Refund',
+                title: translate('ledger-js.issue-refund-number', 'Issue Refund {number}', { number: invoice.number }),
+                acceptButtonText: translate('ledger-js.issue-refund', 'Issue Refund'),
                 acceptButtonIcon: 'undo',
                 acceptButtonScheme: 'danger',
                 invoice,
@@ -246,17 +247,17 @@ export default class BillingInvoicesIndexDetailsController extends Controller {
                     const selected = refundOptions.find((option) => option.gateway_transaction_id === options.selectedGatewayTransactionId);
 
                     if (!selected) {
-                        this.notifications.warning('Select a refundable payment.');
+                        this.notifications.warning(translate('ledger-js.select-a-refundable-payment', 'Select a refundable payment.'));
                         return;
                     }
 
                     if (!options.amount || options.amount <= 0) {
-                        this.notifications.warning('Enter a refund amount greater than zero.');
+                        this.notifications.warning(translate('ledger-js.enter-a-refund-amount-greater-than-zero', 'Enter a refund amount greater than zero.'));
                         return;
                     }
 
                     if (options.amount > selected.refundable_amount) {
-                        this.notifications.warning('Refund amount exceeds the selected payment remaining amount.');
+                        this.notifications.warning(translate('ledger-js.refund-amount-exceeds-the-selected-payment-remai', 'Refund amount exceeds the selected payment remaining amount.'));
                         return;
                     }
 
@@ -276,8 +277,12 @@ export default class BillingInvoicesIndexDetailsController extends Controller {
         const talerNote = selected.requires_customer_action ? ' GNU Taler may return a refund URI that must be shared with the customer wallet.' : '';
 
         this.modalsManager.confirm({
-            title: `Confirm Refund ${invoice.number}`,
-            body: `Issue a ${amountLabel} refund through ${gatewayLabel}? This will create a gateway refund and Ledger reversal.${talerNote}`,
+            title: translate('ledger-js.confirm-refund-number', 'Confirm Refund {number}', { number: invoice.number }),
+            body: translate(
+                'ledger-js.issue-a-amountlabel-refund-through-gatewaylabel',
+                'Issue a {amountLabel} refund through {gatewayLabel}? This will create a gateway refund and Ledger reversal.{talerNote}',
+                { amountLabel, gatewayLabel, talerNote }
+            ),
             confirm: async (confirmationModal) => {
                 confirmationModal.startLoading();
 
@@ -286,7 +291,7 @@ export default class BillingInvoicesIndexDetailsController extends Controller {
                     const responseData = response.data ?? {};
                     const refundUrl = response.refund?.refund_url ?? responseData.refund_url ?? responseData.taler_refund_uri;
 
-                    this.notifications.success('Refund issued successfully.');
+                    this.notifications.success(translate('ledger-js.refund-issued-successfully', 'Refund issued successfully.'));
                     await invoice.reload();
                     this.hostRouter.refresh();
                     confirmationModal.done();
@@ -331,8 +336,8 @@ export default class BillingInvoicesIndexDetailsController extends Controller {
             this.refundRows = result.refunds ?? [];
 
             this.modalsManager.show('modals/refund-history', {
-                title: `Refunds ${invoice.number}`,
-                acceptButtonText: 'Done',
+                title: translate('ledger-js.refunds-number', 'Refunds {number}', { number: invoice.number }),
+                acceptButtonText: translate('ledger-js.done', 'Done'),
                 acceptButtonIcon: 'check',
                 refunds: this.refundRows,
                 customerEmail: invoice.customerEmail,
@@ -347,8 +352,8 @@ export default class BillingInvoicesIndexDetailsController extends Controller {
 
     showRefundResult(response, refundUrl) {
         this.modalsManager.show('modals/refund-result', {
-            title: 'Refund Issued',
-            acceptButtonText: 'Done',
+            title: translate('ledger-js.refund-issued', 'Refund Issued'),
+            acceptButtonText: translate('ledger-js.done', 'Done'),
             acceptButtonIcon: 'check',
             refundUrl,
             talerRefundUri: response.refund?.taler_refund_uri ?? response.data?.taler_refund_uri,
@@ -366,7 +371,7 @@ export default class BillingInvoicesIndexDetailsController extends Controller {
         const refundId = refund?.id ?? refund?.uuid ?? refund?.gateway_transaction_id;
 
         if (!refundId) {
-            this.notifications.warning('Unable to resolve the refund transaction.');
+            this.notifications.warning(translate('ledger-js.unable-to-resolve-the-refund-transaction', 'Unable to resolve the refund transaction.'));
             return;
         }
 
@@ -379,7 +384,7 @@ export default class BillingInvoicesIndexDetailsController extends Controller {
                 { namespace: 'ledger/int/v1' }
             );
 
-            this.notifications.success(response?.message ?? 'Refund URI sent to customer.');
+            this.notifications.success(response?.message ?? translate('ledger-js.refund-uri-sent-to-customer', 'Refund URI sent to customer.'));
         } catch (error) {
             this.notifications.serverError(error);
         }
@@ -389,7 +394,7 @@ export default class BillingInvoicesIndexDetailsController extends Controller {
         const refundId = refund?.id ?? refund?.uuid ?? refund?.gateway_transaction_id;
 
         if (!refundId) {
-            this.notifications.warning('Unable to resolve the refund transaction.');
+            this.notifications.warning(translate('ledger-js.unable-to-resolve-the-refund-transaction', 'Unable to resolve the refund transaction.'));
             return;
         }
 
@@ -405,7 +410,7 @@ export default class BillingInvoicesIndexDetailsController extends Controller {
                 this.hostRouter.refresh();
             }
 
-            this.notifications.success(response?.result?.message ?? 'Refund status verified.');
+            this.notifications.success(response?.result?.message ?? translate('ledger-js.refund-status-verified', 'Refund status verified.'));
         } catch (error) {
             this.notifications.serverError(error);
         }

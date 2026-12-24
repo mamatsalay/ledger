@@ -3,6 +3,7 @@ import { inject as service } from '@ember/service';
 import { action } from '@ember/object';
 import { tracked } from '@glimmer/tracking';
 import { registeredTabs } from '../../../utils/extension-registry';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 export default class PaymentsGatewaysDetailsController extends Controller {
     @service('universe/menu-service') menuService;
@@ -18,10 +19,10 @@ export default class PaymentsGatewaysDetailsController extends Controller {
         const isCurrentRoute = (route) => currentRouteName === route || currentRouteName?.endsWith(`.${route}`);
 
         return [
-            { label: 'Overview', route: 'payments.gateways.details.index' },
-            { label: 'Setup', route: 'payments.gateways.details.setup' },
-            { label: 'Diagnostics', route: 'payments.gateways.details.diagnostics' },
-            { label: 'Transactions', route: 'payments.gateways.details.webhooks' },
+            { label: translate('ledger-js.overview', 'Overview'), route: 'payments.gateways.details.index' },
+            { label: translate('ledger-js.setup', 'Setup'), route: 'payments.gateways.details.setup' },
+            { label: translate('ledger-js.diagnostics', 'Diagnostics'), route: 'payments.gateways.details.diagnostics' },
+            { label: translate('ledger-js.transactions', 'Transactions'), route: 'payments.gateways.details.webhooks' },
             ...this.registeredTabs,
         ].map((tab) => ({
             models: [],
@@ -52,13 +53,19 @@ export default class PaymentsGatewaysDetailsController extends Controller {
 
     get actionButtons() {
         return [
-            { id: 'edit-gateway', label: 'Edit', icon: 'pencil', helpText: 'Edit this payment gateway configuration.', onClick: this.editGateway },
+            {
+                id: 'edit-gateway',
+                label: translate('ledger-js.edit', 'Edit'),
+                icon: 'pencil',
+                helpText: translate('ledger-js.edit-this-payment-gateway-configuration', 'Edit this payment gateway configuration.'),
+                onClick: this.editGateway,
+            },
             {
                 id: 'delete-gateway',
-                label: 'Delete',
+                label: translate('ledger-js.delete', 'Delete'),
                 icon: 'trash',
                 type: 'danger',
-                helpText: 'Permanently remove this payment gateway. This cannot be undone.',
+                helpText: translate('ledger-js.permanently-remove-this-payment-gateway-this-can', 'Permanently remove this payment gateway. This cannot be undone.'),
                 onClick: this.deleteGateway,
             },
         ];
@@ -87,14 +94,14 @@ export default class PaymentsGatewaysDetailsController extends Controller {
     @action async deleteGateway() {
         const gateway = this.model;
         this.modalsManager.confirm({
-            title: `Delete Gateway ${gateway.name}?`,
-            body: 'This action cannot be undone.',
+            title: translate('ledger-js.delete-gateway-gateway', 'Delete Gateway {gateway}?', { gateway: gateway.name }),
+            body: translate('ledger-js.this-action-cannot-be-undone', 'This action cannot be undone.'),
             confirm: async (modal) => {
                 modal.startLoading();
                 try {
                     await gateway.destroyRecord();
                     this.events.trackResourceDeleted(gateway);
-                    this.notifications.success('Gateway deleted.');
+                    this.notifications.success(translate('ledger-js.gateway-deleted', 'Gateway deleted.'));
                     this.hostRouter.transitionTo('console.ledger.payments.gateways.index');
                     modal.done();
                 } catch (error) {

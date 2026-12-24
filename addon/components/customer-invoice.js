@@ -4,6 +4,7 @@ import { inject as service } from '@ember/service';
 import { action } from '@ember/object';
 import { task } from 'ember-concurrency';
 import { longDate } from '../utils/invoice-state';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 /**
  * CustomerInvoiceComponent
@@ -106,7 +107,7 @@ export default class CustomerInvoiceComponent extends Component {
             ...invoice,
             customerName: invoice.customer?.name,
             customerEmail: invoice.customer?.email,
-            orderTrackingLabel: invoice.orders?.length > 1 ? invoice.orders.map((order) => order.label).join(', ') : invoice.order_tracking_number ?? invoice.order_public_id ?? null,
+            orderTrackingLabel: invoice.orders?.length > 1 ? invoice.orders.map((order) => order.label).join(', ') : (invoice.order_tracking_number ?? invoice.order_public_id ?? null),
         };
     }
 
@@ -155,14 +156,14 @@ export default class CustomerInvoiceComponent extends Component {
         // Detect Stripe redirect-back
         const paymentParam = this.urlSearchParams.get('payment');
         if (paymentParam === 'success') {
-            this.successMessage = 'Your payment was completed successfully. Thank you!';
+            this.successMessage = translate('ledger-js.your-payment-was-completed-successfully-thank-yo', 'Your payment was completed successfully. Thank you!');
             this.showPaymentForm = false;
         } else if (paymentParam === 'cancelled') {
-            this.error = 'Payment was cancelled. You can try again below.';
+            this.error = translate('ledger-js.payment-was-cancelled-you-can-try-again', 'Payment was cancelled. You can try again below.');
         }
 
         if (!id) {
-            this.error = 'No invoice identifier provided. Please check the link and try again.';
+            this.error = translate('ledger-js.no-invoice-identifier-provided-please-check-the', 'No invoice identifier provided. Please check the link and try again.');
             return;
         }
 
@@ -187,13 +188,14 @@ export default class CustomerInvoiceComponent extends Component {
         } catch (err) {
             const status = err?.status ?? err?.response?.status;
             if (status === 404) {
-                this.error = 'Invoice not found. Please check the link and try again.';
+                this.error = translate('ledger-js.invoice-not-found-please-check-the-link', 'Invoice not found. Please check the link and try again.');
             } else if (status === 403) {
                 // The invoice exists but is in draft status and not yet available
                 // to the customer. Show the server-provided message if present.
-                this.error = err?.payload?.error ?? err?.message ?? 'This invoice is not yet available. Please contact the sender.';
+                this.error =
+                    err?.payload?.error ?? err?.message ?? translate('ledger-js.this-invoice-is-not-yet-available-please', 'This invoice is not yet available. Please contact the sender.');
             } else {
-                this.error = err?.message ?? 'Failed to load invoice. Please try again later.';
+                this.error = err?.message ?? translate('ledger-js.failed-to-load-invoice-please-try-again', 'Failed to load invoice. Please try again later.');
             }
         }
     }
@@ -212,7 +214,7 @@ export default class CustomerInvoiceComponent extends Component {
         this.error = null;
 
         if (!this.selectedGatewayId) {
-            this.error = 'Online payment is not available for this invoice.';
+            this.error = translate('ledger-js.online-payment-is-not-available-for-this', 'Online payment is not available for this invoice.');
             return;
         }
 
@@ -233,30 +235,31 @@ export default class CustomerInvoiceComponent extends Component {
             if (this.isTalerUri(paymentUrl)) {
                 this.talerPaymentUri = paymentUrl;
                 this.isRedirectingToCheckout = false;
-                this.pendingMessage = data?.message ?? 'Payment started. Open your GNU Taler wallet to complete it.';
+                this.pendingMessage = data?.message ?? translate('ledger-js.payment-started-open-your-gnu-taler-wallet', 'Payment started. Open your GNU Taler wallet to complete it.');
                 return;
             }
 
             // Redirect payment sessions — Stripe Checkout, QPay app link, etc.
             if (paymentUrl) {
                 this.isRedirectingToCheckout = true;
-                this.pendingMessage = data?.message ?? 'Redirecting to payment provider...';
+                this.pendingMessage = data?.message ?? translate('ledger-js.redirecting-to-payment-provider', 'Redirecting to payment provider...');
                 window.location.href = paymentUrl;
                 return;
             }
 
             if (data?.payment_status === 'pending') {
-                this.pendingMessage = data?.message ?? 'Payment started. Complete it in your payment app, then refresh this invoice.';
+                this.pendingMessage =
+                    data?.message ?? translate('ledger-js.payment-started-complete-it-in-your-payment', 'Payment started. Complete it in your payment app, then refresh this invoice.');
                 this.showPaymentForm = false;
                 return;
             }
 
             // Immediate payment recorded (cash, bank transfer, etc.)
             this.invoice = data?.invoice ?? data;
-            this.successMessage = 'Your payment has been recorded successfully. Thank you!';
+            this.successMessage = translate('ledger-js.your-payment-has-been-recorded-successfully-than', 'Your payment has been recorded successfully. Thank you!');
             this.showPaymentForm = false;
         } catch (err) {
-            this.error = err?.message ?? 'Payment failed. Please try again.';
+            this.error = err?.message ?? translate('ledger-js.payment-failed-please-try-again', 'Payment failed. Please try again.');
         }
     }
 

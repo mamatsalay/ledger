@@ -2,6 +2,7 @@ import Component from '@glimmer/component';
 import { tracked } from '@glimmer/tracking';
 import { inject as service } from '@ember/service';
 import { task } from 'ember-concurrency';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 export default class WidgetActivityFeedComponent extends Component {
     @service fetch;
@@ -25,7 +26,7 @@ export default class WidgetActivityFeedComponent extends Component {
             this.error = null;
         } catch (error) {
             this.entries = [];
-            this.error = error?.message ?? 'Unable to load activity';
+            this.error = error?.message ?? translate('ledger-js.unable-to-load-activity', 'Unable to load activity');
         }
     }
 }

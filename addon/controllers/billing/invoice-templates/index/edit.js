@@ -2,6 +2,7 @@ import Controller from '@ember/controller';
 import { inject as service } from '@ember/service';
 import { action } from '@ember/object';
 import { task } from 'ember-concurrency';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 export default class BillingInvoiceTemplatesIndexEditController extends Controller {
     @service store;
@@ -56,7 +57,7 @@ export default class BillingInvoiceTemplatesIndexEditController extends Controll
             // the backend treats them as new records to create.
             const normalisedQueries = queries.map((q) => ({
                 ...q,
-                uuid: q.uuid?.startsWith('_new_') ? null : q.uuid ?? null,
+                uuid: q.uuid?.startsWith('_new_') ? null : (q.uuid ?? null),
             }));
 
             const response = yield this.fetch.put(`templates/${template.id}`, {
@@ -68,7 +69,7 @@ export default class BillingInvoiceTemplatesIndexEditController extends Controll
             const saved = this.store.push(this.store.normalize('template', response.template ?? response));
             this.events.trackResourceUpdated(saved);
 
-            this.notifications.success(`Invoice template "${template.name}" saved.`);
+            this.notifications.success(translate('ledger-js.invoice-template-template-saved', 'Invoice template "{template}" saved.', { template: template.name }));
         } catch (err) {
             this.notifications.serverError(err);
         }

@@ -1,6 +1,7 @@
 import Component from '@glimmer/component';
 import { action } from '@ember/object';
 import { tracked } from '@glimmer/tracking';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 export default class ModalsRefundResultComponent extends Component {
     @tracked email = this.args.options.customerEmail ?? '';
@@ -10,15 +11,18 @@ export default class ModalsRefundResultComponent extends Component {
     }
 
     get statusTitle() {
-        return this.isCompleted ? 'Refund completed' : 'Refund URI issued';
+        return this.isCompleted ? translate('ledger-js.refund-completed', 'Refund completed') : translate('ledger-js.refund-uri-issued', 'Refund URI issued');
     }
 
     get statusMessage() {
         if (this.isCompleted) {
-            return 'The refund was accepted by the customer wallet and marked complete.';
+            return translate('ledger-js.the-refund-was-accepted-by-the-customer', 'The refund was accepted by the customer wallet and marked complete.');
         }
 
-        return 'Share this refund URI with the customer so they can open it with their GNU Taler wallet and accept the refund.';
+        return translate(
+            'ledger-js.share-this-refund-uri-with-the-customer',
+            'Share this refund URI with the customer so they can open it with their GNU Taler wallet and accept the refund.'
+        );
     }
 
     @action setEmail(event) {

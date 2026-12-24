@@ -1,6 +1,7 @@
 import Controller from '@ember/controller';
 import { inject as service } from '@ember/service';
 import { tracked } from '@glimmer/tracking';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 export default class PaymentsWalletsIndexController extends Controller {
     @service walletActions;
@@ -108,10 +109,10 @@ export default class PaymentsWalletsIndexController extends Controller {
                 filterOptionLabel: 'label',
                 filterOptionValue: 'value',
                 filterOptions: [
-                    { label: 'Company', value: 'company' },
-                    { label: 'Driver', value: 'driver' },
-                    { label: 'Customer', value: 'customer' },
-                    { label: 'User', value: 'user' },
+                    { label: translate('ledger-js.company', 'Company'), value: 'company' },
+                    { label: translate('ledger-js.driver', 'Driver'), value: 'driver' },
+                    { label: translate('ledger-js.customer', 'Customer'), value: 'customer' },
+                    { label: translate('ledger-js.user', 'User'), value: 'user' },
                 ],
             },
             {
@@ -150,10 +151,10 @@ export default class PaymentsWalletsIndexController extends Controller {
                 filterOptionLabel: 'label',
                 filterOptionValue: 'value',
                 filterOptions: [
-                    { label: 'Active', value: 'active' },
-                    { label: 'Inactive', value: 'inactive' },
-                    { label: 'Frozen', value: 'frozen' },
-                    { label: 'Suspended', value: 'suspended' },
+                    { label: translate('ledger-js.active', 'Active'), value: 'active' },
+                    { label: translate('ledger-js.inactive', 'Inactive'), value: 'inactive' },
+                    { label: translate('ledger-js.frozen', 'Frozen'), value: 'frozen' },
+                    { label: translate('ledger-js.suspended', 'Suspended'), value: 'suspended' },
                 ],
             },
             {
@@ -206,8 +207,8 @@ export default class PaymentsWalletsIndexController extends Controller {
                 filterOptionLabel: 'label',
                 filterOptionValue: 'value',
                 filterOptions: [
-                    { label: 'Yes', value: 'true' },
-                    { label: 'No', value: 'false' },
+                    { label: translate('ledger-js.yes', 'Yes'), value: 'true' },
+                    { label: translate('ledger-js.no', 'No'), value: 'false' },
                 ],
             },
             {

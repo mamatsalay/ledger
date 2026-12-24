@@ -1,6 +1,7 @@
 import Controller from '@ember/controller';
 import { inject as service } from '@ember/service';
 import { tracked } from '@glimmer/tracking';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 export default class PaymentsTransactionsIndexController extends Controller {
     @service transactionActions;
@@ -127,8 +128,8 @@ export default class PaymentsTransactionsIndexController extends Controller {
                 filterOptionLabel: 'label',
                 filterOptionValue: 'value',
                 filterOptions: [
-                    { label: 'Credit', value: 'credit' },
-                    { label: 'Debit', value: 'debit' },
+                    { label: translate('ledger-js.credit', 'Credit'), value: 'credit' },
+                    { label: translate('ledger-js.debit', 'Debit'), value: 'debit' },
                 ],
             },
             {
@@ -155,7 +156,7 @@ export default class PaymentsTransactionsIndexController extends Controller {
             },
             {
                 id: 'settlement-status',
-                label: 'Settlement',
+                label: translate('ledger-js.settlement', 'Settlement'),
                 valuePath: 'settlement_status',
                 cellComponent: 'table/cell/status',
                 hidden: true,
@@ -233,10 +234,10 @@ export default class PaymentsTransactionsIndexController extends Controller {
                 filterOptionLabel: 'label',
                 filterOptionValue: 'value',
                 filterOptions: [
-                    { label: 'Card', value: 'card' },
-                    { label: 'Bank Transfer', value: 'bank_transfer' },
-                    { label: 'Wallet', value: 'wallet' },
-                    { label: 'Cash', value: 'cash' },
+                    { label: translate('ledger-js.card', 'Card'), value: 'card' },
+                    { label: translate('ledger-js.bank-transfer', 'Bank Transfer'), value: 'bank_transfer' },
+                    { label: translate('ledger-js.wallet', 'Wallet'), value: 'wallet' },
+                    { label: translate('ledger-js.cash', 'Cash'), value: 'cash' },
                 ],
             },
             {

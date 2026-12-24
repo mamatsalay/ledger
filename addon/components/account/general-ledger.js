@@ -2,6 +2,7 @@ import Component from '@glimmer/component';
 import { tracked } from '@glimmer/tracking';
 import { inject as service } from '@ember/service';
 import { task } from 'ember-concurrency';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 export default class AccountGeneralLedgerComponent extends Component {
     @service fetch;
@@ -30,21 +31,21 @@ export default class AccountGeneralLedgerComponent extends Component {
                 sortable: false,
             },
             {
-                label: 'Debit',
+                label: translate('ledger-js.debit', 'Debit'),
                 valuePath: 'debit_amount',
                 cellComponent: 'table/cell/currency',
                 resizable: true,
                 sortable: false,
             },
             {
-                label: 'Credit',
+                label: translate('ledger-js.credit', 'Credit'),
                 valuePath: 'credit_amount',
                 cellComponent: 'table/cell/currency',
                 resizable: true,
                 sortable: false,
             },
             {
-                label: 'Balance',
+                label: translate('ledger-js.balance', 'Balance'),
                 valuePath: 'running_balance',
                 cellComponent: 'table/cell/currency',
                 resizable: true,

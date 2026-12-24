@@ -3,6 +3,7 @@ import { tracked } from '@glimmer/tracking';
 import { inject as service } from '@ember/service';
 import { task } from 'ember-concurrency';
 import formatCurrency from '@fleetbase/ember-ui/utils/format-currency';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 export default class WidgetLedgerKpiTileComponent extends Component {
     @service ledgerDashboard;
@@ -76,7 +77,7 @@ export default class WidgetLedgerKpiTileComponent extends Component {
 
     get footnote() {
         if (this.metric.multi_currency) {
-            return 'Grouped by currency';
+            return translate('ledger-js.grouped-by-currency', 'Grouped by currency');
         }
 
         return this.args.period ?? 'vs previous period';
@@ -88,7 +89,7 @@ export default class WidgetLedgerKpiTileComponent extends Component {
             this.data = response?.data ?? response;
             this.error = null;
         } catch (error) {
-            this.error = error?.message ?? 'Unable to load metric';
+            this.error = error?.message ?? translate('ledger-js.unable-to-load-metric', 'Unable to load metric');
         }
     }
 

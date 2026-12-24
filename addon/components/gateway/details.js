@@ -4,6 +4,7 @@ import { inject as service } from '@ember/service';
 import { action } from '@ember/object';
 import { task } from 'ember-concurrency';
 import copyToClipboard from '@fleetbase/ember-core/utils/copy-to-clipboard';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 export default class GatewayDetailsComponent extends Component {
     @service fetch;
@@ -126,7 +127,7 @@ export default class GatewayDetailsComponent extends Component {
             return 'Failed';
         }
 
-        return 'Not Checked';
+        return translate('ledger-js.not-checked', 'Not Checked');
     }
 
     get credentialAccentClass() {
@@ -143,48 +144,59 @@ export default class GatewayDetailsComponent extends Component {
 
     get webhookRegistrationResultMessage() {
         if (this.lastWebhookRegistrationAt) {
-            return 'Provider webhook registration completed.';
+            return translate('ledger-js.provider-webhook-registration-completed', 'Provider webhook registration completed.');
         }
 
         if (this.webhookStatus === 'configured') {
-            return 'Webhook URL is configured, but no registration action has been recorded.';
+            return translate('ledger-js.webhook-url-is-configured-but-no-registration', 'Webhook URL is configured, but no registration action has been recorded.');
         }
 
-        return 'No provider webhook registration stored.';
+        return translate('ledger-js.no-provider-webhook-registration-stored', 'No provider webhook registration stored.');
     }
 
     get readinessItems() {
         return [
             {
-                label: 'Connection',
+                label: translate('ledger-js.connection', 'Connection'),
                 value: this.args.resource?.status === 'active' ? 'Ready' : 'Inactive',
                 status: this.args.resource?.status === 'active' ? 'ready' : 'inactive',
                 icon: 'plug',
-                caption: this.args.resource?.status === 'active' ? 'Available on invoices' : 'Not used at checkout',
+                caption:
+                    this.args.resource?.status === 'active'
+                        ? translate('ledger-js.available-on-invoices', 'Available on invoices')
+                        : translate('ledger-js.not-used-at-checkout', 'Not used at checkout'),
                 accentClass: this.args.resource?.status === 'active' ? 'ledger-gateway-kpi-accent-green' : 'ledger-gateway-kpi-accent-slate',
             },
             {
-                label: 'Environment',
+                label: translate('ledger-js.environment', 'Environment'),
                 value: this.args.resource?.environment === 'live' ? 'Live' : 'Sandbox',
                 status: this.args.resource?.environment ?? 'unknown',
                 icon: 'server',
-                caption: this.args.resource?.environment === 'live' ? 'Production payments' : 'Testing and sandbox use',
+                caption:
+                    this.args.resource?.environment === 'live'
+                        ? translate('ledger-js.production-payments', 'Production payments')
+                        : translate('ledger-js.testing-and-sandbox-use', 'Testing and sandbox use'),
                 accentClass: this.args.resource?.environment === 'live' ? 'ledger-gateway-kpi-accent-blue' : 'ledger-gateway-kpi-accent-amber',
             },
             {
-                label: 'Webhook',
+                label: translate('ledger-js.webhook', 'Webhook'),
                 value: this.webhookStatus === 'configured' ? 'Configured' : 'Needs Setup',
                 status: this.webhookStatus === 'configured' ? 'configured' : 'needs setup',
                 icon: 'link',
-                caption: this.webhookStatus === 'configured' ? 'Provider callback ready' : 'Registration needed',
+                caption:
+                    this.webhookStatus === 'configured'
+                        ? translate('ledger-js.provider-callback-ready', 'Provider callback ready')
+                        : translate('ledger-js.registration-needed', 'Registration needed'),
                 accentClass: this.webhookStatus === 'configured' ? 'ledger-gateway-kpi-accent-green' : 'ledger-gateway-kpi-accent-amber',
             },
             {
-                label: 'Credentials',
+                label: translate('ledger-js.credentials', 'Credentials'),
                 value: this.credentialTileValue,
                 status: this.credentialStatus,
                 icon: 'key',
-                caption: this.lastCredentialTestedAt ? 'Last provider auth test' : 'Run a provider check',
+                caption: this.lastCredentialTestedAt
+                    ? translate('ledger-js.last-provider-auth-test', 'Last provider auth test')
+                    : translate('ledger-js.run-a-provider-check', 'Run a provider check'),
                 accentClass: this.credentialAccentClass,
             },
         ];
@@ -193,17 +205,17 @@ export default class GatewayDetailsComponent extends Component {
     get providerStatusRows() {
         return [
             {
-                label: 'Driver',
+                label: translate('ledger-js.driver', 'Driver'),
                 value: this.driverLabel,
                 icon: this.isTaler ? 'wallet' : 'plug',
             },
             {
-                label: 'Mode',
+                label: translate('ledger-js.mode', 'Mode'),
                 value: this.args.resource?.environment === 'live' ? 'Live' : 'Sandbox',
                 icon: this.args.resource?.environment === 'live' ? 'bolt' : 'flask',
             },
             {
-                label: 'Credentials',
+                label: translate('ledger-js.credentials', 'Credentials'),
                 value: this.credentialStatus === 'not_checked' ? 'Not checked' : this.credentialStatus,
                 caption: this.lastCredentialTestMessage,
                 date: this.lastCredentialTestedAt,
@@ -211,28 +223,28 @@ export default class GatewayDetailsComponent extends Component {
                 status: this.credentialStatus === 'success' || this.credentialStatus === 'ok' ? 'success' : this.credentialStatus === 'failed' ? 'danger' : 'warning',
             },
             {
-                label: 'Webhook',
+                label: translate('ledger-js.webhook', 'Webhook'),
                 value: this.webhookStatus === 'configured' ? 'Configured' : 'Needs setup',
                 date: this.lastWebhookRegistrationAt ?? this.lastWebhookAt,
                 icon: 'link',
                 status: this.webhookStatus === 'configured' ? 'success' : 'warning',
             },
             {
-                label: 'Payment',
+                label: translate('ledger-js.payment', 'Payment'),
                 value: this.lastPaymentAt ? 'Seen' : 'No payment yet',
                 date: this.lastPaymentAt,
                 icon: 'money-bill-transfer',
                 status: this.lastPaymentAt ? 'success' : 'default',
             },
             {
-                label: 'Refund',
+                label: translate('ledger-js.refund', 'Refund'),
                 value: this.lastRefundAt ? 'Seen' : 'No refund yet',
                 date: this.lastRefundAt,
                 icon: 'rotate-left',
                 status: this.lastRefundAt ? 'success' : 'default',
             },
             {
-                label: 'Settlement',
+                label: translate('ledger-js.settlement', 'Settlement'),
                 value: this.reconciliationStatus ?? 'Not checked',
                 date: this.lastSettlementAt,
                 icon: 'scale-balanced',
@@ -244,29 +256,29 @@ export default class GatewayDetailsComponent extends Component {
     get setupIdentityRows() {
         return [
             {
-                label: 'Name',
+                label: translate('ledger-js.name', 'Name'),
                 value: this.args.resource?.name,
             },
             {
-                label: 'Driver',
+                label: translate('ledger-js.driver', 'Driver'),
                 value: this.driverLabel,
             },
             {
-                label: 'Public ID',
+                label: translate('ledger-js.public-id', 'Public ID'),
                 value: this.args.resource?.public_id,
                 mono: true,
                 copyable: true,
             },
             {
-                label: 'Status',
+                label: translate('ledger-js.status', 'Status'),
                 value: this.args.resource?.status,
             },
             {
-                label: 'Environment',
+                label: translate('ledger-js.environment', 'Environment'),
                 value: this.args.resource?.environment ?? (this.args.resource?.is_sandbox ? 'sandbox' : 'live'),
             },
             {
-                label: 'Created',
+                label: translate('ledger-js.created', 'Created'),
                 value: this.args.resource?.createdAt ?? this.args.resource?.created_at,
                 date: true,
             },
@@ -276,19 +288,19 @@ export default class GatewayDetailsComponent extends Component {
     get setupRoutingRows() {
         return [
             {
-                label: 'Return URL',
+                label: translate('ledger-js.return-url', 'Return URL'),
                 value: this.args.resource?.return_url,
                 mono: true,
                 copyable: true,
             },
             {
-                label: 'Ledger webhook URL',
+                label: translate('ledger-js.ledger-webhook-url', 'Ledger webhook URL'),
                 value: this.args.resource?.system_webhook_url,
                 mono: true,
                 copyable: true,
             },
             {
-                label: 'Provider registered callback',
+                label: translate('ledger-js.provider-registered-callback', 'Provider registered callback'),
                 value: this.args.resource?.webhook_url,
                 displayValue:
                     this.args.resource?.webhook_url && this.args.resource?.webhook_url === this.args.resource?.system_webhook_url
@@ -296,7 +308,7 @@ export default class GatewayDetailsComponent extends Component {
                         : this.args.resource?.webhook_url,
                 caption:
                     this.args.resource?.webhook_url && this.args.resource?.webhook_url === this.args.resource?.system_webhook_url
-                        ? 'The provider posts events to the Ledger webhook URL above.'
+                        ? translate('ledger-js.the-provider-posts-events-to-the-ledger', 'The provider posts events to the Ledger webhook URL above.')
                         : null,
                 mono: true,
                 copyable: true,
@@ -313,7 +325,7 @@ export default class GatewayDetailsComponent extends Component {
 
         return [
             {
-                label: 'Provider credentials',
+                label: translate('ledger-js.provider-credentials', 'Provider credentials'),
                 value: 'Stored encrypted and hidden',
             },
         ];
@@ -334,21 +346,21 @@ export default class GatewayDetailsComponent extends Component {
         return [
             {
                 key: 'test-credentials',
-                label: 'Credential test',
+                label: translate('ledger-js.credential-test', 'Credential test'),
                 value: this.lastCredentialTestMessage ?? 'No credential test has been run.',
                 date: this.lastCredentialTestedAt,
                 status: this.credentialStatus === 'success' || this.credentialStatus === 'ok' ? 'success' : this.credentialStatus === 'failed' ? 'danger' : 'warning',
             },
             {
                 key: 'register-webhook',
-                label: 'Webhook registration',
+                label: translate('ledger-js.webhook-registration', 'Webhook registration'),
                 value: this.webhookRegistrationResultMessage,
                 date: this.lastWebhookRegistrationAt,
                 status: this.lastWebhookRegistrationAt ? 'success' : 'warning',
             },
             {
                 key: 'create-test-order',
-                label: 'Test order',
+                label: translate('ledger-js.test-order', 'Test order'),
                 value: this.lastTestOrderId ? `Last order ${this.lastTestOrderId}` : 'No test order has been created.',
                 date: this.lastTestOrderAt,
                 status: this.lastTestOrderId ? 'success' : 'warning',
@@ -377,8 +389,12 @@ export default class GatewayDetailsComponent extends Component {
         return [
             {
                 key: 'test-credentials',
-                title: 'Test Credentials',
-                description: `Checks whether Ledger can authenticate against ${provider} with the stored credentials.`,
+                title: translate('ledger-js.test-credentials', 'Test Credentials'),
+                description: translate(
+                    'ledger-js.checks-whether-ledger-can-authenticate-against-p',
+                    'Checks whether Ledger can authenticate against {provider} with the stored credentials.',
+                    { provider }
+                ),
                 expectedResult: 'Updates credential status and last checked time.',
                 icon: this.testCredentials.isRunning ? 'spinner' : 'check-circle',
                 isLoading: this.testCredentials.isRunning,
@@ -387,8 +403,12 @@ export default class GatewayDetailsComponent extends Component {
             },
             {
                 key: 'register-webhook',
-                title: 'Register Webhook',
-                description: `Creates or updates the ${provider} webhook so payment events route back to this exact gateway.`,
+                title: translate('ledger-js.register-webhook', 'Register Webhook'),
+                description: translate(
+                    'ledger-js.creates-or-updates-the-provider-webhook-so',
+                    'Creates or updates the {provider} webhook so payment events route back to this exact gateway.',
+                    { provider }
+                ),
                 expectedResult: 'Stores the registered webhook URL and routing payload.',
                 icon: this.registerWebhook.isRunning ? 'spinner' : 'link',
                 isLoading: this.registerWebhook.isRunning,
@@ -399,8 +419,8 @@ export default class GatewayDetailsComponent extends Component {
             },
             {
                 key: 'create-test-order',
-                title: 'Create Test Order',
-                description: 'Creates a small sandbox order to verify order creation and the payment redirect.',
+                title: translate('ledger-js.create-test-order', 'Create Test Order'),
+                description: translate('ledger-js.creates-a-small-sandbox-order-to-verify', 'Creates a small sandbox order to verify order creation and the payment redirect.'),
                 expectedResult: 'Creates a provider test order and records its order id.',
                 icon: this.createTestOrder.isRunning ? 'spinner' : 'flask',
                 isLoading: this.createTestOrder.isRunning,
@@ -413,8 +433,11 @@ export default class GatewayDetailsComponent extends Component {
             .filter((diagnosticAction) => supported.includes(diagnosticAction.key))
             .concat({
                 key: 'refresh',
-                title: 'Refresh Diagnostics',
-                description: 'Reloads the latest credential, webhook, payment, refund, and settlement diagnostic data from Ledger.',
+                title: translate('ledger-js.refresh-diagnostics', 'Refresh Diagnostics'),
+                description: translate(
+                    'ledger-js.reloads-the-latest-credential-webhook-payment-re',
+                    'Reloads the latest credential, webhook, payment, refund, and settlement diagnostic data from Ledger.'
+                ),
                 expectedResult: 'No provider mutation; refreshes this screen only.',
                 icon: this.loadDiagnostics.isRunning ? 'spinner' : 'rotate',
                 isLoading: this.loadDiagnostics.isRunning,
@@ -428,8 +451,8 @@ export default class GatewayDetailsComponent extends Component {
             ...this.diagnosticActions.filter((diagnosticAction) => diagnosticAction.key !== 'refresh'),
             {
                 key: 'copy-webhook-url',
-                title: 'Copy Webhook URL',
-                description: 'Copies the Ledger callback URL for manual provider setup.',
+                title: translate('ledger-js.copy-webhook-url', 'Copy Webhook URL'),
+                description: translate('ledger-js.copies-the-ledger-callback-url-for-manual', 'Copies the Ledger callback URL for manual provider setup.'),
                 expectedResult: 'Use this when provider webhook registration is handled outside Ledger.',
                 icon: 'copy',
                 action: this.copySystemWebhookUrl,
@@ -437,8 +460,8 @@ export default class GatewayDetailsComponent extends Component {
             },
             {
                 key: 'edit-settings',
-                title: 'Edit Settings',
-                description: 'Change the gateway name, credentials, routing, status, or environment.',
+                title: translate('ledger-js.edit-settings', 'Edit Settings'),
+                description: translate('ledger-js.change-the-gateway-name-credentials-routing-stat', 'Change the gateway name, credentials, routing, status, or environment.'),
                 expectedResult: 'Opens the gateway setup wizard for this existing gateway.',
                 icon: 'pen-to-square',
                 action: this.editGateway,
@@ -513,12 +536,12 @@ export default class GatewayDetailsComponent extends Component {
         const url = this.args.resource?.system_webhook_url;
 
         if (!url) {
-            return this.notifications.warning('No system webhook URL is available yet.');
+            return this.notifications.warning(translate('ledger-js.no-system-webhook-url-is-available-yet', 'No system webhook URL is available yet.'));
         }
 
         copyToClipboard(url)
-            .then(() => this.notifications.success('System webhook URL copied.'))
-            .catch(() => this.notifications.error('Unable to copy webhook URL.'));
+            .then(() => this.notifications.success(translate('ledger-js.system-webhook-url-copied', 'System webhook URL copied.')))
+            .catch(() => this.notifications.error(translate('ledger-js.unable-to-copy-webhook-url', 'Unable to copy webhook URL.')));
     }
 
     *runGatewayAction(action, successMessage) {

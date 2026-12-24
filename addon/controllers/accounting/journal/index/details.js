@@ -3,6 +3,7 @@ import { inject as service } from '@ember/service';
 import { action } from '@ember/object';
 import { tracked } from '@glimmer/tracking';
 import { registeredTabs } from '../../../../utils/extension-registry';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 export default class AccountingJournalIndexDetailsController extends Controller {
     @service('universe/menu-service') menuService;
@@ -15,7 +16,7 @@ export default class AccountingJournalIndexDetailsController extends Controller 
 
     get tabs() {
         return [
-            { label: 'Overview', route: 'accounting.journal.index.details.index' },
+            { label: translate('ledger-js.overview', 'Overview'), route: 'accounting.journal.index.details.index' },
             ...registeredTabs(this.menuService, 'ledger:component:journal:details', 'accounting.journal.index.details.virtual'),
         ];
     }
@@ -26,10 +27,10 @@ export default class AccountingJournalIndexDetailsController extends Controller 
         return [
             {
                 id: 'delete-entry',
-                label: 'Delete',
+                label: translate('ledger-js.delete', 'Delete'),
                 icon: 'trash',
                 type: 'danger',
-                helpText: 'Permanently delete this journal entry. System entries cannot be deleted.',
+                helpText: translate('ledger-js.permanently-delete-this-journal-entry-system-ent', 'Permanently delete this journal entry. System entries cannot be deleted.'),
                 onClick: this.deleteEntry,
             },
         ];
@@ -38,14 +39,14 @@ export default class AccountingJournalIndexDetailsController extends Controller 
     @action async deleteEntry() {
         const entry = this.model;
         this.modalsManager.confirm({
-            title: 'Delete Journal Entry?',
-            body: 'This action cannot be undone.',
+            title: translate('ledger-js.delete-journal-entry', 'Delete Journal Entry?'),
+            body: translate('ledger-js.this-action-cannot-be-undone', 'This action cannot be undone.'),
             confirm: async (modal) => {
                 modal.startLoading();
                 try {
                     await entry.destroyRecord();
                     this.events.trackResourceDeleted(entry);
-                    this.notifications.success('Journal entry deleted.');
+                    this.notifications.success(translate('ledger-js.journal-entry-deleted', 'Journal entry deleted.'));
                     this.hostRouter.transitionTo('accounting.journal.index');
                     modal.done();
                 } catch (error) {

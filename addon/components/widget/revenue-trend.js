@@ -3,6 +3,7 @@ import { tracked } from '@glimmer/tracking';
 import { inject as service } from '@ember/service';
 import { task } from 'ember-concurrency';
 import getCurrency from '@fleetbase/ember-ui/utils/get-currency';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 export default class WidgetRevenueTrendComponent extends Component {
     @service fetch;
@@ -133,7 +134,7 @@ export default class WidgetRevenueTrendComponent extends Component {
             this.data = response?.data ?? response;
             this.error = null;
         } catch (error) {
-            this.error = error?.message ?? 'Unable to load revenue trend';
+            this.error = error?.message ?? translate('ledger-js.unable-to-load-revenue-trend', 'Unable to load revenue trend');
         }
     }
 

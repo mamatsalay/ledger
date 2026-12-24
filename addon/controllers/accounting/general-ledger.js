@@ -5,14 +5,45 @@ import { inject as service } from '@ember/service';
 import { isArray } from '@ember/array';
 import { task } from 'ember-concurrency';
 import { shellState } from '@fleetbase/ember-ui/services/shell';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 const ACCOUNT_TYPES = [
-    { label: 'All Types', value: null },
-    { label: 'Asset', value: 'asset' },
-    { label: 'Liability', value: 'liability' },
-    { label: 'Equity', value: 'equity' },
-    { label: 'Revenue', value: 'revenue' },
-    { label: 'Expense', value: 'expense' },
+    {
+        get label() {
+            return translate('ledger-js.all-types', 'All Types');
+        },
+        value: null,
+    },
+    {
+        get label() {
+            return translate('ledger-js.asset', 'Asset');
+        },
+        value: 'asset',
+    },
+    {
+        get label() {
+            return translate('ledger-js.liability', 'Liability');
+        },
+        value: 'liability',
+    },
+    {
+        get label() {
+            return translate('ledger-js.equity', 'Equity');
+        },
+        value: 'equity',
+    },
+    {
+        get label() {
+            return translate('ledger-js.revenue', 'Revenue');
+        },
+        value: 'revenue',
+    },
+    {
+        get label() {
+            return translate('ledger-js.expense', 'Expense');
+        },
+        value: 'expense',
+    },
 ];
 
 export default class AccountingGeneralLedgerController extends Controller {

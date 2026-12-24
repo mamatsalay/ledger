@@ -3,6 +3,7 @@ import { action } from '@ember/object';
 import { inject as service } from '@ember/service';
 import { tracked } from '@glimmer/tracking';
 import { task } from 'ember-concurrency';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 export default class CustomerTalerRefundComponent extends Component {
     @service fetch;
@@ -50,7 +51,7 @@ export default class CustomerTalerRefundComponent extends Component {
         this.error = null;
 
         if (!this.refundId) {
-            this.error = 'No refund identifier provided. Please check the link and try again.';
+            this.error = translate('ledger-js.no-refund-identifier-provided-please-check-the', 'No refund identifier provided. Please check the link and try again.');
             return;
         }
 
@@ -60,7 +61,10 @@ export default class CustomerTalerRefundComponent extends Component {
             this.updateTalerUriMeta();
         } catch (error) {
             const status = error?.status ?? error?.response?.status;
-            this.error = status === 404 ? 'Refund not found. Please check the link and try again.' : error?.message ?? 'Failed to load refund. Please try again later.';
+            this.error =
+                status === 404
+                    ? translate('ledger-js.refund-not-found-please-check-the-link', 'Refund not found. Please check the link and try again.')
+                    : (error?.message ?? translate('ledger-js.failed-to-load-refund-please-try-again', 'Failed to load refund. Please try again later.'));
         }
     }
 
@@ -70,7 +74,7 @@ export default class CustomerTalerRefundComponent extends Component {
         }
 
         navigator.clipboard?.writeText(this.talerRefundUri);
-        this.notifications.success('Refund URI copied.');
+        this.notifications.success(translate('ledger-js.refund-uri-copied', 'Refund URI copied.'));
     }
 
     installTalerSupportMeta() {

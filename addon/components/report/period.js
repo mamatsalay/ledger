@@ -2,6 +2,7 @@ import Component from '@glimmer/component';
 import { tracked } from '@glimmer/tracking';
 import { action } from '@ember/object';
 import { PRESETS, AS_OF_PRESETS, presetRange, asOfDay, rangeLabel, dayLabel } from '../../utils/statement-period';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 export const PRESET_LABELS = {
     'this-month': 'This month',
@@ -35,9 +36,9 @@ export default class ReportPeriodComponent extends Component {
 
     get label() {
         if (this.isAsOf) {
-            return this.args.day ? `As of ${dayLabel(this.args.day)}` : 'As of today';
+            return this.args.day ? translate('ledger-js.as-of-daylabel', 'As of {dayLabel}', { dayLabel: dayLabel(this.args.day) }) : translate('ledger-js.as-of-today', 'As of today');
         }
-        return this.args.range ? rangeLabel(this.args.range) : 'All time';
+        return this.args.range ? rangeLabel(this.args.range) : translate('ledger-js.all-time', 'All time');
     }
 
     get presets() {

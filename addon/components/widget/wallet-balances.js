@@ -2,6 +2,7 @@ import Component from '@glimmer/component';
 import { tracked } from '@glimmer/tracking';
 import { inject as service } from '@ember/service';
 import { task } from 'ember-concurrency';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 export default class WidgetWalletBalancesComponent extends Component {
     @service fetch;
@@ -31,7 +32,7 @@ export default class WidgetWalletBalancesComponent extends Component {
         } catch (error) {
             this.totals = null;
             this.topWallets = [];
-            this.error = error?.message ?? 'Unable to load wallet balances';
+            this.error = error?.message ?? translate('ledger-js.unable-to-load-wallet-balances', 'Unable to load wallet balances');
         }
     }
 

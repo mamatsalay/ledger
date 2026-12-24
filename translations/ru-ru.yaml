@@ -1407,3 +1407,375 @@ ledger-ui:
   operating-activities-2: Операционная деятельность
   investing-activities: Инвестиционная деятельность
   financing-activities-2: Финансовая деятельность
+
+ledger-js:
+  widget-expenses: 'Расходы'
+  widget-net-income: 'Чистая прибыль'
+  widget-outstanding-ar: 'Долг клиентов'
+  widget-overdue-ar: 'Просроченный долг клиентов'
+  widget-open-invoices: 'Открытые счета'
+  widget-wallet-balance: 'Остаток кошельков'
+  widget-active-wallets: 'Активные кошельки'
+  widget-revenue-trend: 'График выручки'
+  widget-cash-flow-summary: 'Денежный поток'
+  widget-invoice-pipeline: 'Счета по статусам'
+  widget-ar-aging-risk: 'Задолженность по срокам'
+  widget-wallet-balances: 'Остатки кошельков'
+  widget-recent-financial-activity: 'Последние финансовые операции'
+  widget-financial-reports: 'Финансовые отчёты'
+  widget-financial-overview-legacy: 'Обзор финансов (старый)'
+  widget-revenue-chart-legacy: 'График выручки (старый)'
+  widget-invoice-summary-legacy: 'Сводка счетов (старый)'
+  debit: Дебет
+  credit: Кредит
+  balance: Остаток
+  your-payment-was-completed-successfully-thank-yo: Оплата прошла успешно. Спасибо!
+  payment-was-cancelled-you-can-try-again: Оплата отменена. Можно попробовать снова ниже.
+  no-invoice-identifier-provided-please-check-the: Номер счёта не указан. Проверьте ссылку и попробуйте снова.
+  invoice-not-found-please-check-the-link: Счёт не найден. Проверьте ссылку и попробуйте снова.
+  this-invoice-is-not-yet-available-please: Этот счёт пока недоступен. Свяжитесь с отправителем.
+  failed-to-load-invoice-please-try-again: Не удалось загрузить счёт. Попробуйте позже.
+  online-payment-is-not-available-for-this: Для этого счёта онлайн-оплата недоступна.
+  payment-started-open-your-gnu-taler-wallet: Оплата начата. Завершите её в кошельке GNU Taler.
+  redirecting-to-payment-provider: Переходим к платёжной системе...
+  payment-started-complete-it-in-your-payment: Оплата начата. Завершите её в платёжном приложении и обновите счёт.
+  your-payment-has-been-recorded-successfully-than: Оплата записана. Спасибо!
+  payment-failed-please-try-again: Оплата не прошла. Попробуйте снова.
+  no-refund-identifier-provided-please-check-the: Номер возврата не указан. Проверьте ссылку и попробуйте снова.
+  refund-not-found-please-check-the-link: Возврат не найден. Проверьте ссылку и попробуйте снова.
+  failed-to-load-refund-please-try-again: Не удалось загрузить возврат. Попробуйте позже.
+  refund-uri-copied: Ссылка на возврат скопирована.
+  not-checked: Не проверено
+  provider-webhook-registration-completed: Вебхук у провайдера зарегистрирован.
+  webhook-url-is-configured-but-no-registration: 'Адрес вебхука задан, но регистрация не записана.'
+  no-provider-webhook-registration-stored: Регистрации вебхука у провайдера нет.
+  connection: Подключение
+  available-on-invoices: Доступна в счетах
+  not-used-at-checkout: Не используется при оплате
+  environment: Среда
+  production-payments: Рабочие платежи
+  testing-and-sandbox-use: Для проверки и тестов
+  webhook: Вебхук
+  provider-callback-ready: Вебхук провайдера готов
+  registration-needed: Нужна регистрация
+  credentials: Учётные данные
+  last-provider-auth-test: Последняя проверка входа
+  run-a-provider-check: Проверьте провайдера
+  driver: Водитель
+  mode: Режим
+  payment: Оплата
+  refund: Возврат
+  settlement: Зачисление
+  name: Название
+  public-id: Публичный ID
+  status: Статус
+  created: Создан
+  return-url: URL возврата
+  ledger-webhook-url: Адрес вебхука Ledger
+  provider-registered-callback: 'Вебхук, зарегистрированный у провайдера'
+  the-provider-posts-events-to-the-ledger: Провайдер отправляет события на адрес вебхука Ledger выше.
+  provider-credentials: Данные для входа
+  credential-test: Проверка данных для входа
+  webhook-registration: Регистрация вебхука
+  test-order: Тестовый заказ
+  test-credentials: Проверить данные для входа
+  checks-whether-ledger-can-authenticate-against-p: 'Проверяет, может ли Ledger войти в {provider} с сохранёнными данными.'
+  register-webhook: Зарегистрировать вебхук
+  creates-or-updates-the-provider-webhook-so: 'Создаёт или обновляет вебхук {provider}, чтобы события оплаты приходили сюда.'
+  create-test-order: Создать тестовый заказ
+  creates-a-small-sandbox-order-to-verify: 'Создаёт небольшой тестовый заказ, чтобы проверить его создание и переход к оплате.'
+  refresh-diagnostics: Обновить диагностику
+  reloads-the-latest-credential-webhook-payment-re: 'Загружает из Ledger последние данные о входе, вебхуке, платежах, возвратах и расчётах.'
+  copy-webhook-url: Скопировать адрес вебхука
+  copies-the-ledger-callback-url-for-manual: Копирует адрес Ledger для ручной настройки у провайдера.
+  edit-settings: Изменить настройки
+  change-the-gateway-name-credentials-routing-stat: 'Изменить название, данные для входа, маршрутизацию, статус или среду.'
+  no-system-webhook-url-is-available-yet: Системного адреса вебхука пока нет.
+  system-webhook-url-copied: Системный адрес вебхука скопирован.
+  unable-to-copy-webhook-url: Не удалось скопировать адрес вебхука.
+  routing: Маршрутизация
+  review: Проверить
+  gateway: Платёжный сервис
+  testing-gateway-credentials: Проверяем данные платёжной системы...
+  gateway-verified: Платёжная система проверена
+  gateway-test-failed: Проверка не прошла
+  ready-to-verify: Можно проверять
+  complete-credentials-to-verify: Для проверки заполните данные для входа
+  run-a-credential-test-before-using-this: 'Проверьте данные для входа, прежде чем принимать оплату по счетам.'
+  test-the-entered-provider-credentials-before-cre: Проверьте введённые данные перед созданием платёжной системы.
+  ledger-is-checking-the-configured-credentials-wi: Ledger проверяет данные для входа у платёжного провайдера.
+  the-gateway-credential-check-completed: Проверка данных для входа завершена.
+  could-not-load-available-payment-drivers: Не удалось загрузить список платёжных систем.
+  choose-a-gateway-and-complete-the-required: Перед проверкой выберите платёжную систему и введите данные для входа.
+  gateway-credential-test-failed: Проверка данных платёжной системы не прошла.
+  no-webhook-url-is-available-yet: Адреса вебхука пока нет.
+  webhook-url-copied: Адрес вебхука скопирован.
+  payment-gateway: Платёжная система
+  privacy-preserving-wallet-payments-qr-checkout-w: 'Приватная оплата кошельком: QR-код, подтверждение вебхуком, возвраты и проверка расчётов.'
+  card-and-digital-wallet-processing-with-webhook: Оплата картами и электронными кошельками с подтверждением вебхуком и возвратами.
+  record-offline-or-in-person-payments-without: 'Запись оплаты наличными или вне системы, без вебхуков.'
+  regional-gateway-support-for-qr-and-local: Местная платёжная система с QR-кодами и локальными способами оплаты.
+  active-gateways: Активные платёжные системы
+  ready-to-collect-payments: Готовы принимать оплату
+  live-ready: Готовы к работе
+  production-connections: Рабочие подключения
+  webhook-issues: Проблемы с вебхуками
+  need-provisioning-review: Нужно проверить настройку
+  no-open-warnings: Предупреждений нет
+  sandbox: Тестовый режим
+  testing-connections: Тестовые подключения
+  full-remaining-amount: Весь остаток
+  custom-partial-amount: Другая сумма
+  refund-completed: Возврат завершён
+  refund-uri-issued: Ссылка на возврат создана
+  the-refund-was-accepted-by-the-customer: 'Кошелёк клиента принял возврат, он завершён.'
+  share-this-refund-uri-with-the-customer: 'Отправьте эту ссылку клиенту, чтобы принять возврат в кошельке GNU Taler.'
+  profit-loss: Прибыль и убытки
+  balance-sheet: Баланс
+  cash-flow: Движение денег
+  trial-balance: Оборотная ведомость
+  ar-aging: Задолженность по срокам
+  wallets: Кошельки
+  general-ledger: Главная книга
+  as-of-daylabel: 'На {dayLabel}'
+  as-of-today: На сегодня
+  all-time: За всё время
+  unable-to-load-activity: Не удалось загрузить активность
+  unable-to-load-ar-aging: Не удалось загрузить задолженность по срокам
+  net-cash-flow: Чистый денежный поток
+  unable-to-load-cash-flow: Не удалось загрузить денежный поток
+  unable-to-load-invoice-status: Не удалось загрузить статусы счетов
+  grouped-by-currency: По валютам
+  unable-to-load-metric: Не удалось загрузить показатель
+  unable-to-load-revenue-trend: Не удалось загрузить график выручки
+  unable-to-load-wallet-balances: Не удалось загрузить остатки кошельков
+  overview: Обзор
+  general-ledger-2: Главная книга
+  asset: Объект
+  liability: Обязательство
+  equity: Капитал
+  revenue: Выручка
+  expense: Расход
+  active: Активен
+  inactive: Неактивный
+  all-types: Все типы
+  delete: Удалить
+  permanently-delete-this-journal-entry-system-ent: Удалить эту проводку навсегда. Системные проводки удалить нельзя.
+  delete-journal-entry: Удалить проводку?
+  this-action-cannot-be-undone: Это действие нельзя отменить.
+  journal-entry-deleted: Проводка удалена.
+  general: Общие
+  adjustment: Корректировка
+  deposit: Пополнение
+  withdrawal: Снятие
+  transfer: Перемещение
+  posted: Проведена
+  draft: Черновик
+  voided: Аннулирован
+  dashboard: Панель управления
+  ledger-dashboard-and-financial-overview: Сводка Ledger и финансов.
+  billing: Счета
+  invoices-and-reusable-invoice-templates: Счета и шаблоны счетов.
+  invoices: Счета
+  create-send-and-manage-customer-invoices: 'Создавайте счета клиентам, отправляйте и ведите их.'
+  invoice-templates: Шаблоны счетов
+  design-reusable-invoice-templates: Создавайте шаблоны счетов.
+  payments: Платежи
+  transactions-wallets-and-payment-gateways: 'Операции, кошельки и платёжные системы.'
+  transactions: Операции
+  review-payment-and-wallet-transaction-history: История платежей и операций по кошелькам.
+  manage-company-customer-and-driver-wallets: 'Кошельки компании, клиентов и водителей.'
+  driver-cash: Наличные у водителей
+  cash-on-delivery-drivers-hold-and-their: Наложенные платежи на руках у водителей и их сдача в виде проводок.
+  cash-desk: Касса
+  take-cash-from-drivers-at-the-depot: 'Приём наличных у водителей: код передачи, пересчёт и подтверждение.'
+  gateways: Платёжные сервисы
+  configure-payment-gateway-integrations: Настройка платёжных систем.
+  accounting: Бухгалтерия
+  chart-of-accounts-journals-and-general-ledger: 'План счетов, проводки и главная книга.'
+  chart-of-accounts: План счетов
+  manage-the-ledger-account-structure: Структура бухгалтерских счетов.
+  journal-entries: Проводки
+  browse-and-create-double-entry-journal-entries: Просмотр и создание проводок с двойной записью.
+  review-posted-activity-across-accounts: Проведённые операции по всем счетам.
+  reports: Отчёты
+  financial-statements-and-operational-reports: Финансовая отчётность и рабочие отчёты.
+  income-statement: Отчёт о прибыли
+  revenue-expenses-and-net-income: 'Выручка, расходы и чистая прибыль.'
+  balance-sheet-2: Баланс
+  assets-liabilities-and-equity: 'Активы, обязательства и капитал.'
+  trial-balance-2: Оборотная ведомость
+  debit-and-credit-balances-by-account: Остатки по дебету и кредиту на счетах.
+  cash-flow-2: Движение денег
+  cash-movement-over-the-selected-period: Движение денег за выбранный период.
+  ar-aging-2: Долги клиентов по срокам
+  outstanding-receivables-by-age-bucket: Неоплаченная задолженность по срокам.
+  wallet-summary: Сводка по кошелькам
+  wallet-balances-and-activity-summary: Остатки и операции по кошелькам.
+  settings: Настройки
+  ledger-billing-payment-and-accounting-settings: 'Настройки счетов, оплаты и учёта в Ledger.'
+  invoice-settings: Настройки счетов
+  configure-invoice-numbering-defaults-and-templat: 'Нумерация счетов, значения по умолчанию и шаблоны.'
+  payment-settings: Настройки платежей
+  configure-payment-defaults-and-gateway-behavior: Оплата по умолчанию и работа платёжных систем.
+  accounting-settings: Настройки бухгалтерии
+  configure-accounting-automation-and-posting-beha: Автоматический учёт и проведение операций.
+  invoice-template-template-saved: 'Шаблон счёта «{template}» сохранён.'
+  invoice-template-saved-created-successfully: 'Шаблон счёта «{saved}» создан.'
+  details: Детали
+  preview: Предпросмотр
+  edit: Изменить
+  send-invoice: Отправить счёт
+  view-refunds: Показать возвраты
+  issue-refund: Оформить возврат
+  this-invoice-has-no-refundable-gateway-payments: 'По этому счёту нет платежей, которые можно вернуть.'
+  issue-refund-number: 'Возврат по счёту {number}'
+  select-a-refundable-payment: Выберите платёж для возврата.
+  enter-a-refund-amount-greater-than-zero: Сумма возврата должна быть больше нуля.
+  refund-amount-exceeds-the-selected-payment-remai: Сумма возврата больше остатка по выбранному платежу.
+  confirm-refund-number: 'Подтвердите возврат {number}'
+  issue-a-amountlabel-refund-through-gatewaylabel: 'Вернуть {amountLabel} через {gatewayLabel}? В платёжной системе создастся возврат, а в Ledger — обратная проводка.{talerNote}'
+  refund-issued-successfully: Возврат оформлен.
+  refunds-number: 'Возвраты {number}'
+  done: Готово
+  refund-issued: Возврат оформлен
+  unable-to-resolve-the-refund-transaction: Не удалось найти операцию возврата.
+  refund-uri-sent-to-customer: Ссылка на возврат отправлена клиенту.
+  refund-status-verified: Статус возврата проверен.
+  order: Заказ
+  sent: Отправлен
+  viewed: Просмотрен
+  partial: Частично
+  paid: Оплачено
+  partial-refund-pending: Ожидает частичного возврата
+  refund-pending: Ожидает возврата
+  refunded: Возвращено
+  overdue: Просрочено
+  void: Аннулировать
+  cancelled: Отменён
+  record-payment: Внести оплату
+  preview-invoice: Предпросмотр счёта
+  date: Дата
+  reference: Номер
+  customer: Клиент
+  amount: Сумма
+  setup: Настройка
+  diagnostics: Диагностика
+  edit-this-payment-gateway-configuration: Изменить настройки этой платёжной системы.
+  permanently-remove-this-payment-gateway-this-can: Удалить эту платёжную систему навсегда. Отменить это нельзя.
+  delete-gateway-gateway: 'Удалить платёжную систему {gateway}?'
+  gateway-deleted: Платёжная система удалена.
+  live: Сейчас
+  card: Карта
+  bank-transfer: Банковский перевод
+  wallet: Кошелёк
+  cash: Наличные
+  add-funds: Пополнить
+  add-funds-to-this-wallet-balance: Пополнить баланс этого кошелька.
+  transfer-funds-from-this-wallet-to-another: Перевести средства с этого кошелька на другой.
+  unfreeze: Разморозить
+  freeze: Заморозить
+  unfreeze-this-wallet-to-allow-debits: 'Разморозить кошелёк, чтобы разрешить списания.'
+  freeze-this-wallet-to-block-all-debits: 'Заморозить кошелёк, чтобы запретить списания.'
+  freeze-wallet: 'Заморозить {wallet}?'
+  freezing-this-wallet-will-block-all-debit: 'Списания с кошелька остановятся, пополнения продолжат приниматься. Разморозить его можно в любое время.'
+  freeze-wallet-2: Заморозить кошелёк
+  wallet-has-been-frozen: '{wallet}: кошелёк заморожен.'
+  unfreeze-wallet: 'Разморозить {wallet}?'
+  unfreezing-this-wallet-will-restore-normal-opera: 'Кошелёк снова заработает, списания будут разрешены.'
+  unfreeze-wallet-2: Разморозить кошелёк
+  wallet-has-been-unfrozen: '{wallet}: кошелёк разморожен.'
+  add-funds-wallet: 'Пополнение — {wallet}'
+  please-enter-a-valid-amount-greater-than: Введите сумму больше нуля.
+  manual-top-up: Ручное пополнение
+  funds-added-to-wallet: 'Кошелёк {wallet} пополнен.'
+  transfer-funds-wallet: 'Перевод — {wallet}'
+  please-select-a-destination-wallet: Выберите кошелёк получателя.
+  cannot-transfer-funds-to-the-same-wallet: Нельзя перевести средства на тот же кошелёк.
+  internal-transfer: Внутренний перевод
+  funds-transferred-to-towallet: 'Средства переведены: {toWallet}.'
+  company: Компания
+  user: Пользователь
+  frozen: Заморожен
+  suspended: Отстранён
+  'yes': Да
+  'no': Нет
+  january: Январь
+  february: Февраль
+  march: Март
+  april: Апрель
+  may: Май
+  june: Июнь
+  july: Июль
+  august: Август
+  september: Сентябрь
+  october: Октябрь
+  november: Ноябрь
+  december: Декабрь
+  accounting-settings-saved: Настройки учёта сохранены.
+  configuration: Конфигурация
+  webhook-events: События вебхука
+  remove: Убрать
+  remove-payment-gateway: Удалить платёжную систему?
+  this-will-remove-model-any-active-integrations: 'Платёжная система «{model}» будет удалена. Интеграции, которые её используют, перестанут работать.'
+  gateway-removed: Платёжная система удалена.
+  add-gateway: Добавить платёжный сервис
+  this-will-remove-gateway-any-active-integrations: 'Платёжная система «{gateway}» будет удалена. Интеграции, которые её используют, перестанут работать.'
+  due-on-receipt: Оплата при получении
+  net-7: Срок 7 дней
+  net-14: Срок 14 дней
+  net-15: Срок 15 дней
+  net-30: Срок 30 дней
+  net-45: Срок 45 дней
+  net-60: Срок 60 дней
+  net-90: Срок 90 дней
+  invoice-settings-saved: Настройки счетов сохранены.
+  payment-settings-saved: Настройки оплаты сохранены.
+  withdraw: Снять
+  wallet-frozen: Кошелёк заморожен.
+  wallet-unfrozen: Кошелёк разморожен.
+  type: Тип
+  currency: Валюта
+  invoicing-payments-accounting-and-real-time-fina: 'Счета, оплата, учёт и финансовые отчёты в реальном времени.'
+  manage-driver-customer-and-company-wallets-and: 'Кошельки и остатки водителей, клиентов и компании.'
+  a-chronological-record-of-every-transaction: Все операции по порядку.
+  payment-gateways: Платёжные сервисы
+  configure-and-manage-payment-gateway-integration: Настройка и управление платёжными системами.
+  view-and-manage-the-full-chart-of: Просмотр и изменение плана счетов.
+  review-all-posted-transactions-across-every-acco: Все проведённые операции по каждому счёту.
+  invoice: Счёт
+  taler-refund: Возврат Taler
+  total-revenue-for-the-current-period-with: Выручка за период в сравнении с прошлым.
+  total-expenses-for-the-current-period-with: Расходы за период в сравнении с прошлым.
+  revenue-less-expenses-for-the-current-period: Выручка минус расходы за период.
+  unpaid-receivables-balance-across-open-invoices: Неоплаченная задолженность по открытым счетам.
+  overdue-receivables-requiring-collection-attenti: 'Просроченная задолженность, которую нужно взыскать.'
+  draft-sent-and-overdue-invoices-still-requiring: 'Черновики, отправленные и просроченные счета, по которым нужны действия.'
+  active-wallet-balances-grouped-by-currency-when: 'Остатки активных кошельков, при необходимости по валютам.'
+  count-of-active-wallets-with-current-balances: Количество активных кошельков с остатком.
+  revenue-and-expense-trend-over-selectable-period: Выручка и расходы за выбранный период.
+  operating-financing-and-investing-cash-movement: 'Денежный поток: операционный, финансовый и инвестиционный.'
+  counts-and-balances-by-invoice-status: Количество и суммы счетов по статусам.
+  condensed-accounts-receivable-aging-buckets: 'Кратко: задолженность клиентов по срокам.'
+  total-wallet-balances-grouped-by-currency-across: Общие остатки кошельков водителей и клиентов по валютам.
+  live-feed-of-the-most-recent-double: Последние проводки с двойной записью.
+  shortcuts-into-ledger-financial-reports: Быстрый переход к финансовым отчётам.
+  legacy-grouped-kpi-widget-replaced-by-individual: Старый общий виджет показателей. Заменён отдельными виджетами Ledger.
+  financial-overview: Обзор финансов
+  legacy-daily-revenue-bar-widget-replaced-by: Старый виджет дневной выручки. Заменён графиком выручки.
+  revenue-chart: График выручки
+  legacy-invoice-counts-widget-replaced-by-invoice: Старый виджет количества счетов. Заменён виджетом статусов счетов.
+  invoice-summary: Сводка по счетам
+  transaction: Операция
+  account: Аккаунт
+  cheque: Чек
+  credit-card: Кредитная карта
+  debit-card: Дебетовая карта
+  other: Другое
+  please-enter-a-valid-payment-amount-greater: Сумма оплаты должна быть больше нуля.
+  month-to-date: С начала месяца
+  due-due: 'Оплатить до {due}'
+  money-so-far: 'Уже {money}'
+  not-yet: Ещё нет
+  credited: Скорректирован
+  tax-value: 'Налог {value}%'

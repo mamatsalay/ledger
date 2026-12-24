@@ -4,6 +4,7 @@ import { inject as service } from '@ember/service';
 import { action } from '@ember/object';
 import { task } from 'ember-concurrency';
 import copyToClipboard from '@fleetbase/ember-core/utils/copy-to-clipboard';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 export default class GatewayFormComponent extends Component {
     @service fetch;
@@ -22,18 +23,17 @@ export default class GatewayFormComponent extends Component {
 
     get setupSteps() {
         const steps = [
-            { icon: 'key', label: 'Credentials', complete: this.hasRequiredConfig },
-            { icon: 'route', label: 'Routing', complete: Boolean(this.args.resource?.environment && this.args.resource?.status) },
-            { icon: 'circle-check', label: 'Review', complete: Boolean(this.args.resource?.name && this.args.resource?.driver) },
+            { icon: 'key', key: 'credentials', label: translate('ledger-js.credentials', 'Credentials'), complete: this.hasRequiredConfig },
+            { icon: 'route', key: 'routing', label: translate('ledger-js.routing', 'Routing'), complete: Boolean(this.args.resource?.environment && this.args.resource?.status) },
+            { icon: 'circle-check', key: 'review', label: translate('ledger-js.review', 'Review'), complete: Boolean(this.args.resource?.name && this.args.resource?.driver) },
         ];
 
         if (this.canSelectDriver) {
-            steps.unshift({ icon: 'plug', label: 'Gateway', complete: Boolean(this.selectedDriver) });
+            steps.unshift({ icon: 'plug', key: 'gateway', label: translate('ledger-js.gateway', 'Gateway'), complete: Boolean(this.selectedDriver) });
         }
 
         return steps.map((step, index) => ({
             ...step,
-            key: step.label.toLowerCase(),
             active: this.activeStep === index,
             complete: index < this.activeStep && step.complete,
         }));
@@ -82,32 +82,36 @@ export default class GatewayFormComponent extends Component {
             return 'idle';
         }
 
-        return this.connectionTestResult.success ?? this.connectionTestResult.ok ? 'success' : 'failed';
+        return (this.connectionTestResult.success ?? this.connectionTestResult.ok) ? 'success' : 'failed';
     }
 
     get connectionStateTitle() {
         switch (this.connectionState) {
             case 'testing':
-                return 'Testing gateway credentials...';
+                return translate('ledger-js.testing-gateway-credentials', 'Testing gateway credentials...');
             case 'success':
-                return 'Gateway verified';
+                return translate('ledger-js.gateway-verified', 'Gateway verified');
             case 'failed':
-                return 'Gateway test failed';
+                return translate('ledger-js.gateway-test-failed', 'Gateway test failed');
             default:
-                return this.canTestCredentials ? 'Ready to verify' : 'Complete credentials to verify';
+                return this.canTestCredentials
+                    ? translate('ledger-js.ready-to-verify', 'Ready to verify')
+                    : translate('ledger-js.complete-credentials-to-verify', 'Complete credentials to verify');
         }
     }
 
     get connectionStateMessage() {
         if (this.connectionState === 'idle') {
-            return this.args.resource?.id ? 'Run a credential test before using this gateway for invoice payments.' : 'Test the entered provider credentials before creating this gateway.';
+            return this.args.resource?.id
+                ? translate('ledger-js.run-a-credential-test-before-using-this', 'Run a credential test before using this gateway for invoice payments.')
+                : translate('ledger-js.test-the-entered-provider-credentials-before-cre', 'Test the entered provider credentials before creating this gateway.');
         }
 
         if (this.connectionState === 'testing') {
-            return 'Ledger is checking the configured credentials with the payment provider.';
+            return translate('ledger-js.ledger-is-checking-the-configured-credentials-wi', 'Ledger is checking the configured credentials with the payment provider.');
         }
 
-        return this.connectionTestResult?.message ?? 'The gateway credential check completed.';
+        return this.connectionTestResult?.message ?? translate('ledger-js.the-gateway-credential-check-completed', 'The gateway credential check completed.');
     }
 
     get canTestCredentials() {
@@ -143,7 +147,7 @@ export default class GatewayFormComponent extends Component {
                 }
             }
         } catch (err) {
-            this.notifications.warning('Could not load available payment drivers.');
+            this.notifications.warning(translate('ledger-js.could-not-load-available-payment-drivers', 'Could not load available payment drivers.'));
         }
     }
 
@@ -224,7 +228,7 @@ export default class GatewayFormComponent extends Component {
 
     @task *testCredentials() {
         if (!this.canTestCredentials) {
-            this.notifications.info('Choose a gateway and complete the required credentials before testing.');
+            this.notifications.info(translate('ledger-js.choose-a-gateway-and-complete-the-required', 'Choose a gateway and complete the required credentials before testing.'));
             return;
         }
 
@@ -242,7 +246,7 @@ export default class GatewayFormComponent extends Component {
         } catch (error) {
             this.connectionTestResult = {
                 success: false,
-                message: error.message ?? 'Gateway credential test failed.',
+                message: error.message ?? translate('ledger-js.gateway-credential-test-failed', 'Gateway credential test failed.'),
                 metadata: {},
             };
             this.notifications.serverError(error);
@@ -277,12 +281,12 @@ export default class GatewayFormComponent extends Component {
     @action copyWebhookUrl() {
         const url = this.args.resource?.system_webhook_url ?? this.args.resource?.webhook_url;
         if (!url) {
-            return this.notifications.warning('No webhook URL is available yet.');
+            return this.notifications.warning(translate('ledger-js.no-webhook-url-is-available-yet', 'No webhook URL is available yet.'));
         }
 
         copyToClipboard(url)
-            .then(() => this.notifications.success('Webhook URL copied.'))
-            .catch(() => this.notifications.error('Unable to copy webhook URL.'));
+            .then(() => this.notifications.success(translate('ledger-js.webhook-url-copied', 'Webhook URL copied.')))
+            .catch(() => this.notifications.error(translate('ledger-js.unable-to-copy-webhook-url', 'Unable to copy webhook URL.')));
     }
 
     driverCategory(code) {
@@ -292,7 +296,7 @@ export default class GatewayFormComponent extends Component {
                 stripe: 'Cards and wallets',
                 cash: 'Manual payment',
                 qpay: 'Regional payment',
-            }[code] ?? 'Payment gateway'
+            }[code] ?? translate('ledger-js.payment-gateway', 'Payment gateway')
         );
     }
 

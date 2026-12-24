@@ -4,6 +4,7 @@ import { action } from '@ember/object';
 import { inject as service } from '@ember/service';
 import { task } from 'ember-concurrency';
 import getCurrency from '@fleetbase/ember-ui/utils/get-currency';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 export default class SettingsInvoiceController extends Controller {
     @service fetch;
@@ -33,14 +34,14 @@ export default class SettingsInvoiceController extends Controller {
     currencies = getCurrency();
 
     paymentTermsOptions = [
-        { label: 'Due on Receipt', value: 0 },
-        { label: 'Net 7', value: 7 },
-        { label: 'Net 14', value: 14 },
-        { label: 'Net 15', value: 15 },
-        { label: 'Net 30', value: 30 },
-        { label: 'Net 45', value: 45 },
-        { label: 'Net 60', value: 60 },
-        { label: 'Net 90', value: 90 },
+        { label: translate('ledger-js.due-on-receipt', 'Due on Receipt'), value: 0 },
+        { label: translate('ledger-js.net-7', 'Net 7'), value: 7 },
+        { label: translate('ledger-js.net-14', 'Net 14'), value: 14 },
+        { label: translate('ledger-js.net-15', 'Net 15'), value: 15 },
+        { label: translate('ledger-js.net-30', 'Net 30'), value: 30 },
+        { label: translate('ledger-js.net-45', 'Net 45'), value: 45 },
+        { label: translate('ledger-js.net-60', 'Net 60'), value: 60 },
+        { label: translate('ledger-js.net-90', 'Net 90'), value: 90 },
     ];
 
     constructor() {
@@ -136,7 +137,7 @@ export default class SettingsInvoiceController extends Controller {
                 },
                 { namespace: 'ledger/int/v1' }
             );
-            this.notifications.success('Invoice settings saved.');
+            this.notifications.success(translate('ledger-js.invoice-settings-saved', 'Invoice settings saved.'));
         } catch (error) {
             this.notifications.serverError(error);
         }

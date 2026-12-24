@@ -4,6 +4,7 @@ import { action } from '@ember/object';
 import { inject as service } from '@ember/service';
 import { task } from 'ember-concurrency';
 import getCurrency from '@fleetbase/ember-ui/utils/get-currency';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 export default class SettingsAccountingController extends Controller {
     @service fetch;
@@ -30,18 +31,18 @@ export default class SettingsAccountingController extends Controller {
     currencies = getCurrency();
 
     fiscalYearMonthOptions = [
-        { label: 'January', value: 1 },
-        { label: 'February', value: 2 },
-        { label: 'March', value: 3 },
-        { label: 'April', value: 4 },
-        { label: 'May', value: 5 },
-        { label: 'June', value: 6 },
-        { label: 'July', value: 7 },
-        { label: 'August', value: 8 },
-        { label: 'September', value: 9 },
-        { label: 'October', value: 10 },
-        { label: 'November', value: 11 },
-        { label: 'December', value: 12 },
+        { label: translate('ledger-js.january', 'January'), value: 1 },
+        { label: translate('ledger-js.february', 'February'), value: 2 },
+        { label: translate('ledger-js.march', 'March'), value: 3 },
+        { label: translate('ledger-js.april', 'April'), value: 4 },
+        { label: translate('ledger-js.may', 'May'), value: 5 },
+        { label: translate('ledger-js.june', 'June'), value: 6 },
+        { label: translate('ledger-js.july', 'July'), value: 7 },
+        { label: translate('ledger-js.august', 'August'), value: 8 },
+        { label: translate('ledger-js.september', 'September'), value: 9 },
+        { label: translate('ledger-js.october', 'October'), value: 10 },
+        { label: translate('ledger-js.november', 'November'), value: 11 },
+        { label: translate('ledger-js.december', 'December'), value: 12 },
     ];
 
     constructor() {
@@ -133,7 +134,7 @@ export default class SettingsAccountingController extends Controller {
                 },
                 { namespace: 'ledger/int/v1' }
             );
-            this.notifications.success('Accounting settings saved.');
+            this.notifications.success(translate('ledger-js.accounting-settings-saved', 'Accounting settings saved.'));
         } catch (error) {
             this.notifications.serverError(error);
         }

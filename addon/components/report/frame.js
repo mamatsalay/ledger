@@ -1,14 +1,50 @@
 import Component from '@glimmer/component';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 /** The statements and books one report window moves between (H6). */
 export const REPORT_TABS = [
-    { route: 'reports.income-statement', label: 'Profit & loss' },
-    { route: 'reports.balance-sheet', label: 'Balance sheet' },
-    { route: 'reports.cash-flow', label: 'Cash flow' },
-    { route: 'reports.trial-balance', label: 'Trial balance' },
-    { route: 'reports.ar-aging', label: 'AR aging' },
-    { route: 'reports.wallet-summary', label: 'Wallets' },
-    { route: 'accounting.general-ledger', label: 'General ledger' },
+    {
+        route: 'reports.income-statement',
+        get label() {
+            return translate('ledger-js.profit-loss', 'Profit & loss');
+        },
+    },
+    {
+        route: 'reports.balance-sheet',
+        get label() {
+            return translate('ledger-js.balance-sheet', 'Balance sheet');
+        },
+    },
+    {
+        route: 'reports.cash-flow',
+        get label() {
+            return translate('ledger-js.cash-flow', 'Cash flow');
+        },
+    },
+    {
+        route: 'reports.trial-balance',
+        get label() {
+            return translate('ledger-js.trial-balance', 'Trial balance');
+        },
+    },
+    {
+        route: 'reports.ar-aging',
+        get label() {
+            return translate('ledger-js.ar-aging', 'AR aging');
+        },
+    },
+    {
+        route: 'reports.wallet-summary',
+        get label() {
+            return translate('ledger-js.wallets', 'Wallets');
+        },
+    },
+    {
+        route: 'accounting.general-ledger',
+        get label() {
+            return translate('ledger-js.general-ledger', 'General ledger');
+        },
+    },
 ];
 
 /**
