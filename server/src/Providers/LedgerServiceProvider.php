@@ -151,6 +151,9 @@ class LedgerServiceProvider extends CoreServiceProvider
             $this->registerDriverCash();
         }
 
+        // What a carrier is paid, on the order Fleet-Ops prints for that carrier.
+        \Fleetbase\Ledger\Support\OrderPaperPay::register();
+
         // Pallet, when it is installed: its sales orders are invoiced, and its returns credited, here.
         \Fleetbase\Ledger\Support\Pallet\Extension::register();
 
