@@ -1,0 +1,80 @@
+<Report::Frame @isLoading={{this.loadReport.isRunning}} @error={{this.failed}} @onRetry={{this.reload}}>
+    <:controls>
+        <Report::Period @range={{this.range}} @preset={{this.preset}} @onChoose={{this.choosePeriod}} />
+    </:controls>
+    <:default>
+        {{#if this.data.loads.length}}
+            <div role="table" aria-label={{t "load-finance.report.totals"}} class="ledger-statement-table is-load-totals">
+                <div role="row" class="ledger-statement-row is-head">
+                    <span role="columnheader">{{t "load-finance.report.totals"}}</span>
+                    <span role="columnheader" class="is-amount">{{t "load-finance.price"}}</span>
+                    <span role="columnheader" class="is-amount">{{t "load-finance.costs"}}</span>
+                    <span role="columnheader" class="is-amount">{{t "load-finance.profit"}}</span>
+                    <span role="columnheader" class="is-amount">{{t "load-finance.owed-to-us"}}</span>
+                    <span role="columnheader" class="is-amount">{{t "load-finance.owed-by-us"}}</span>
+                </div>
+                {{#each this.data.totals key="currency" as |total|}}
+                    <div role="row" class="ledger-statement-row is-line is-flat" data-test-loads-total={{total.currency}}>
+                        <span role="rowheader" class="ledger-statement-account"><strong>{{total.currency}}</strong>
+                            <span class="ledger-statement-muted">{{t "load-finance.report.loads" count=total.loads}}{{#if total.incomplete}}
+                                    · {{t "load-finance.report.without-profit" count=total.incomplete}}{{/if}}</span></span>
+                        <span role="cell" class="is-amount">{{format-currency total.price total.currency}}</span>
+                        <span role="cell" class="is-amount">{{format-currency total.cost total.currency}}</span>
+                        <span role="cell" class="is-amount {{if (lt total.profit 0) 'is-bad' 'is-good'}}">{{format-currency total.profit total.currency}}</span>
+                        <span role="cell" class="is-amount">{{format-currency total.owed_to_us total.currency}}</span>
+                        <span role="cell" class="is-amount">{{format-currency total.owed_by_us total.currency}}</span>
+                    </div>
+                {{/each}}
+            </div>
+
+            <div class="ledger-load-filters" role="group" aria-label={{t "load-finance.report.show"}}>
+                {{#each this.filters key="id" as |filter|}}
+                    <button type="button" class="ledger-statement-chip {{if filter.isActive 'is-selected'}}" aria-pressed="{{filter.isActive}}" data-test-loads-filter={{filter.id}} {{on "click" (fn this.show filter.id)}}>{{t
+                            (concat "load-finance.report.filter." filter.id)
+                        }}
+                        {{filter.count}}</button>
+                {{/each}}
+            </div>
+            {{#if this.data.is_partial}}
+                <p class="ledger-load-note is-padded" role="status" data-test-loads-partial>{{t "load-finance.report.partial" count=this.data.loads.length}}</p>
+            {{/if}}
+
+            <div role="table" aria-label={{t "load-finance.report.title"}} class="ledger-statement-table is-loads">
+                <div role="row" class="ledger-statement-row is-head">
+                    <span role="columnheader">{{t "load-finance.report.load"}}</span>
+                    <span role="columnheader">{{t "load-finance.report.customer"}}</span>
+                    <span role="columnheader">{{t "load-finance.report.carrier"}}</span>
+                    <span role="columnheader" class="is-amount">{{t "load-finance.price"}}</span>
+                    <span role="columnheader" class="is-amount">{{t "load-finance.costs"}}</span>
+                    <span role="columnheader" class="is-amount">{{t "load-finance.profit"}}</span>
+                    <span role="columnheader" class="is-amount">{{t "load-finance.owed-by-us"}}</span>
+                </div>
+                {{#each this.rows key="id" as |load|}}
+                    <div role="row" class="ledger-statement-row is-line is-flat" data-test-loads-row={{load.label}}>
+                        <span role="rowheader" class="ledger-statement-account">
+                            <button type="button" class="ledger-statement-link" {{on "click" (fn this.open load)}}>{{load.label}}</button>
+                            <span class="ledger-statement-muted">{{format-date-fns load.created_at "dd.MM.yyyy"}}{{#if load.route}} · {{load.route}}{{/if}}</span></span>
+                        <span role="cell" class="ledger-statement-account">{{or load.customer "—"}}</span>
+                        <span role="cell" class="ledger-statement-account">{{or load.carrier "—"}}</span>
+                        <span role="cell" class="is-amount">{{if (eq load.price null) "—" (format-currency load.price load.currency)}}</span>
+                        <span role="cell" class="is-amount">{{if (eq load.cost null) "—" (format-currency load.cost load.currency)}}</span>
+                        <span role="cell" class="is-amount {{if load.isLoss 'is-bad'}}" data-test-loads-profit>
+                            {{#if load.missing}}
+                                <span class="ledger-statement-muted">{{t "load-finance.report.no-rate" currencies=load.missing}}</span>
+                            {{else if (eq load.profit null)}}
+                                <span class="ledger-statement-muted">{{t "load-finance.report.no-price"}}</span>
+                            {{else}}
+                                {{format-currency load.profit load.currency}}
+                            {{/if}}
+                        </span>
+                        <span role="cell" class="is-amount {{if load.is_overdue 'is-bad'}}">{{if (eq load.owed_by_us null) "—" (format-currency load.owed_by_us load.currency)}}</span>
+                    </div>
+                {{else}}
+                    <div role="row" class="ledger-statement-row is-line is-empty"><span role="cell">{{t "load-finance.report.none-match"}}</span></div>
+                {{/each}}
+            </div>
+        {{else}}
+            <div class="ledger-statement-state" data-test-loads-empty>{{t "load-finance.report.none"}}</div>
+        {{/if}}
+    </:default>
+</Report::Frame>

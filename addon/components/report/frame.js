@@ -4,6 +4,12 @@ import translate from '@fleetbase/ember-ui/utils/translate';
 /** The statements and books one report window moves between (H6). */
 export const REPORT_TABS = [
     {
+        route: 'reports.loads',
+        get label() {
+            return translate('ledger-js.loads', 'Loads');
+        },
+    },
+    {
         route: 'reports.income-statement',
         get label() {
             return translate('ledger-js.profit-loss', 'Profit & loss');

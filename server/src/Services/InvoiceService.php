@@ -11,6 +11,7 @@ use Fleetbase\Ledger\Models\CreditApplication;
 use Fleetbase\Ledger\Models\Invoice;
 use Fleetbase\Ledger\Models\InvoiceActivity;
 use Fleetbase\Ledger\Models\InvoiceItem;
+use Fleetbase\Ledger\Models\LoadFinance;
 use Fleetbase\Ledger\Models\Transaction;
 use Fleetbase\Ledger\Notifications\CustomerStatement;
 use Fleetbase\Ledger\Notifications\InvoiceSent;
@@ -110,12 +111,27 @@ class InvoiceService
     }
 
     /**
-     * What an order would be charged as: its service quote's lines, else its goods and fees.
+     * What an order would be charged as: the price agreed for the load, else its service quote's
+     * lines, else its goods and fees.
      *
      * @return array<int, array<string, mixed>>
      */
     public function linesFor(Order $order): array
     {
+        // A price agreed for the load is what the customer owes, whatever a rate card says.
+        if ($load = LoadFinance::priced($order->uuid)) {
+            $route = LoadFinanceService::routeOf($order);
+
+            return [[
+                'description' => 'Перевозка груза' . ($route ? ': ' . $route : '') . ', заказ ' . OrderBilling::label($order),
+                'quantity'    => 1,
+                'unit_price'  => $load->price,
+                'amount'      => $load->price,
+                'tax_rate'    => 0,
+                'tax_amount'  => 0,
+            ]];
+        }
+
         $rate = $order->purchaseRate;
 
         return $rate ? $this->linesFromPurchaseRate($rate, $order) : $this->linesFromOrder($order);
@@ -124,6 +140,10 @@ class InvoiceService
     /** The currency an order was quoted in. */
     public function currencyFor(Order $order): string
     {
+        if ($load = LoadFinance::priced($order->uuid)) {
+            return $load->price_currency;
+        }
+
         return strtoupper((string) (data_get($order, 'purchaseRate.serviceQuote.currency') ?? $order->getMeta('currency') ?? data_get(Setting::lookupForCompany($order->company_uuid, 'ledger.invoice-settings', []), 'default_currency') ?? 'USD'));
     }
 

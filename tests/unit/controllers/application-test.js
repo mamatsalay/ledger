@@ -110,6 +110,7 @@ module('Unit | Controller | application', function (hooks) {
         assert.deepEqual(
             items[4].children.map((item) => item.route),
             [
+                'console.ledger.reports.loads',
                 'console.ledger.reports.income-statement',
                 'console.ledger.reports.balance-sheet',
                 'console.ledger.reports.trial-balance',

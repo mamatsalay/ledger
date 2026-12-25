@@ -1417,7 +1417,87 @@ ledger-ui:
   investing-activities: Investing activities
   financing-activities-2: Financing activities
 
+load-finance:
+  price: Price
+  costs: Costs
+  profit: Profit
+  owed-to-us: Customer owes
+  owed-by-us: We owe
+  failed: The money of this load couldn't be loaded.
+  try-again: Try again
+  missing-rates: 'Enter the exchange rate for {currencies} to see the profit.'
+  customer-pays: The customer pays
+  we-pay: We pay
+  currency: Currency
+  count-profit-in: Count the profit in
+  rate: '1 {of} in {to}'
+  bad-rate: Enter a number above zero.
+  suggested-rate: The rate last used. Check it and save.
+  notes: Notes
+  save: Save
+  saved: Saved
+  save-first: Save the changes first.
+  invoice: 'Invoice {number}'
+  create-invoice: Create an invoice for the customer
+  left: 'Left to pay: {amount}'
+  paid-up: Paid in full
+  due: 'by {date}'
+  pay: Pay
+  edit: Edit
+  remove: Remove
+  remove-cost: Remove this cost?
+  remove-payment: Remove this payment?
+  cannot-undo: This can't be undone.
+  amount: Amount
+  paid-on: Paid on
+  how: How
+  reference: Document number
+  record-payment: Record payment
+  cancel: Cancel
+  no-costs: No costs yet. Add what the carrier is paid.
+  add-cost: Add a cost
+  what-for: What for
+  payee: Who is paid
+  pay-by: Pay by
+  details: Details
+  less-than-paid: More than this was paid already.
+  more-than-due: This is more than is left to pay.
+  kind:
+    carrier: Carrier
+    customs: Customs
+    border: Border
+    fuel: Fuel
+    insurance: Insurance
+    storage: Storage
+    other: Other
+  method:
+    cash: Cash
+    bank: Bank transfer
+    card: Card
+    other: Other
+  report:
+    title: Profit by load
+    totals: Totals
+    loads: '{count, plural, one {# load} other {# loads}}'
+    without-profit: '{count} without a profit'
+    show: Show
+    filter:
+      all: All
+      owed-to-us: Customer owes
+      owed-by-us: We owe
+      overdue: Overdue
+      incomplete: Without a profit
+    partial: 'Only the {count} newest loads are shown and counted. Choose a shorter period.'
+    load: Load
+    customer: Customer
+    carrier: Carrier
+    no-rate: 'no rate: {currencies}'
+    no-price: no price
+    none-match: No loads match.
+    none: No loads in this period.
 ledger-js:
+  money: Money
+  loads: Loads
   widget-expenses: 'Expenses'
   widget-net-income: 'Net Income'
   widget-outstanding-ar: 'Outstanding AR'

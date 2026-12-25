@@ -321,11 +321,11 @@ test('payment gateway management renders hub catalog and full page details', fun
         ->toContain('@drivers={{this.drivers}}');
 
     expect($hub)
-        ->toContain('Payment Gateways')
+        ->toContain('ledger-ui.payment-gateways')
         ->toContain('ledger-gateway-connections-panel')
         ->toContain('@searchInputClass="ledger-gateway-connections-search"')
-        ->toContain('Connected Gateways')
-        ->toContain('Supported Gateways')
+        ->toContain('ledger-ui.connected-gateways')
+        ->toContain('ledger-ui.supported-gateways')
         ->toContain('<Layout::Resource::Tabular')
         ->toContain('<Gateway::CatalogCard');
 
@@ -336,15 +336,15 @@ test('payment gateway management renders hub catalog and full page details', fun
         ->toContain('.ledger-gateway-kpi-accent-amber');
 
     expect($catalogCard)
-        ->toContain('Manage gateway')
-        ->toContain('Connect gateway');
+        ->toContain('ledger-ui.manage-gateway')
+        ->toContain('ledger-ui.connect-gateway');
 
     expect($providerCell)
         ->toContain('this.gateway.name')
         ->toContain('this.subtitle');
 
     expect($detailsTemplate)
-        ->toContain('Gateway sections')
+        ->toContain('ledger-ui.gateway-sections')
         ->toContain('{{#each this.tabs as |tab|}}')
         ->toContain("{{if tab.active 'ledger-accent-line ledger-ink'")
         ->toContain("{{if this.isTransactionsTab 'min-w-0'")
@@ -364,12 +364,12 @@ test('payment gateway management renders hub catalog and full page details', fun
     $formTemplate   = file_get_contents(__DIR__ . '/../../addon/components/gateway/form.hbs');
 
     expect($newTemplate)
-        ->toContain('Connect Payment Gateway')
+        ->toContain('ledger-ui.connect-payment-gateway')
         ->toContain('<Gateway::Form')
         ->not->toContain('Layout::Resource::Panel');
 
     expect($editTemplate)
-        ->toContain('Edit {{@model.name}}')
+        ->toContain('{{t "ledger-ui.edit"}} {{@model.name}}')
         ->toContain('<Gateway::Form')
         ->not->toContain('Layout::Resource::Panel');
 
@@ -378,11 +378,11 @@ test('payment gateway management renders hub catalog and full page details', fun
         ->toContain("this.hostRouter.transitionTo('console.ledger.payments.gateways.details', gateway)");
 
     expect($formTemplate)
-        ->toContain('Choose Payment Gateway')
+        ->toContain('ledger-ui.choose-payment-gateway')
         ->toContain('this.currentStep')
-        ->toContain('Gateway Credentials')
-        ->toContain('Routing And Status')
-        ->toContain('Review Gateway Setup');
+        ->toContain('ledger-ui.gateway-credentials')
+        ->toContain('ledger-ui.routing-and-status')
+        ->toContain('ledger-ui.review-gateway-setup');
 
     expect($formComponent)
         ->toContain('this.args.initialDriverCode')
@@ -403,10 +403,10 @@ test('payment gateway management renders hub catalog and full page details', fun
         ->not->toContain('(not @resource.id)');
 
     expect($detailsComponent)
-        ->toContain('Provider Status')
-        ->toContain('Recent Gateway Activity')
-        ->toContain('Gateway Setup')
-        ->toContain('Provider Tools')
+        ->toContain('ledger-ui.provider-status-2')
+        ->toContain('ledger-ui.recent-gateway-activity')
+        ->toContain('ledger-ui.gateway-setup')
+        ->toContain('ledger-ui.provider-tools')
         ->toContain('format-date-fns')
         ->toContain('setupIdentityRows')
         ->toContain('setupRoutingRows')
@@ -514,31 +514,31 @@ test('invoice refund workflow routes controller and ui are registered', function
         ->toContain('sendRefundUri(invoice, refund, email)');
 
     expect($modal)
-        ->toContain('Remaining refundable')
-        ->toContain('Refund Type')
-        ->toContain('custom for a partial refund')
-        ->toContain('GNU Taler may return a refund URI')
+        ->toContain('ledger-ui.remaining-refundable')
+        ->toContain('ledger-ui.refund-type')
+        ->toContain('ledger-ui.use-full-for-the-selected-payment-s')
+        ->toContain('ledger-ui.gnu-taler-may-return-a-refund-uri')
         ->toContain('<MoneyInput');
 
     expect($result)
-        ->toContain('Customer Refund Link')
-        ->toContain('Wallet URI')
+        ->toContain('ledger-ui.customer-refund-link')
+        ->toContain('ledger-ui.wallet-uri')
         ->toContain('<ClickToCopy')
-        ->toContain('Gateway refund transaction')
+        ->toContain('ledger-ui.gateway-refund-transaction')
         ->toContain('mb-4 rounded-md')
-        ->toContain('Send Email')
+        ->toContain('ledger-ui.send-email')
         ->not->toContain('@type="text" class="w-full form-input" readonly={{true}}');
 
     expect($history)
-        ->toContain('Customer Email')
+        ->toContain('ledger-ui.customer-email')
         ->toContain('<ClickToCopy')
-        ->toContain('Send Email')
+        ->toContain('ledger-ui.send-email')
         ->toContain('refund.taler_refund_uri')
-        ->toContain('No refund URI has been issued');
+        ->toContain('ledger-ui.no-refund-uri-has-been-issued-for');
 
     expect($handoff)
-        ->toContain('GNU Taler Refund')
-        ->toContain('Open GNU Taler Wallet')
+        ->toContain('ledger-ui.gnu-taler-refund')
+        ->toContain('ledger-ui.open-gnu-taler-wallet')
         ->toContain('<ClickToCopy')
         ->toContain('this.qrImageSrc')
         ->toContain('href={{this.talerRefundUri}}');
@@ -672,7 +672,7 @@ test('taler refund verification command scheduler and ui are registered', functi
         ->toContain('Refund status verified.');
 
     expect($history)
-        ->toContain('Verify Status')
+        ->toContain('ledger-ui.verify-status')
         ->toContain('this.verifyRefundStatus');
 });
 

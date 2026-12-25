@@ -2634,6 +2634,16 @@ body.fleetbase-console .ember-basic-dropdown-content.ledger-statement-popover {
     grid-template-columns: minmax(0, 1fr) 150px 80px 150px 80px;
 }
 
+.ledger-statement-table.is-load-totals .ledger-statement-row {
+    grid-template-columns: minmax(160px, 1fr) repeat(5, minmax(110px, 150px));
+}
+
+.ledger-statement-table.is-loads .ledger-statement-row {
+    grid-template-columns: minmax(180px, 2fr) minmax(90px, 1fr) minmax(90px, 1fr) repeat(4, minmax(100px, 130px));
+    height: auto;
+    min-height: 44px;
+}
+
 .ledger-statement-table.is-entries .ledger-statement-row {
     grid-template-columns: 100px 120px minmax(0, 1fr) 120px 120px 130px;
 }
@@ -3295,4 +3305,162 @@ body .ledger-cp-way[aria-checked='true'] {
         grid-row: 1;
         grid-column: 3;
     }
+}
+
+/* ── The money of a load: its tab in the order, and the report on loads ────── */
+.ledger-load {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 14px;
+    font-size: 13px;
+}
+
+.ledger-load-part,
+.ledger-load-part > fieldset,
+.ledger-load-form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 0;
+}
+
+.ledger-load-part {
+    padding-top: 14px;
+    border-top: 1px solid var(--fb-border);
+}
+
+.ledger-load-part > h3 {
+    margin: 0;
+    color: var(--fb-text);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.ledger-load-form {
+    padding: 12px;
+    border-radius: 10px;
+    background-color: var(--fb-subtle);
+}
+
+.ledger-load-amount {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 92px;
+    gap: 12px;
+}
+
+body .ledger-load textarea.form-input {
+    height: auto;
+    min-height: 56px;
+    resize: vertical;
+}
+
+.ledger-load-buttons {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+}
+
+.ledger-load-note {
+    margin: 0;
+    color: var(--fb-muted);
+    font-size: 12px;
+}
+
+.ledger-load-note.is-padded {
+    padding: 0 24px 8px;
+}
+
+.ledger-load-problem {
+    color: var(--fb-critical);
+    font-size: 12px;
+}
+
+.ledger-load-cost {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--fb-border);
+}
+
+.ledger-load-line {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    color: var(--fb-text);
+    font-variant-numeric: tabular-nums;
+}
+
+.ledger-load-line > :first-child {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.ledger-load-line > :last-child {
+    flex: none;
+}
+
+.ledger-load-line small {
+    display: block;
+    color: var(--fb-muted);
+    font-size: 12px;
+}
+
+.ledger-load-line.is-payment {
+    color: var(--fb-muted);
+    font-size: 12px;
+}
+
+.ledger-load-line.is-payment.is-over > :first-child {
+    color: var(--fb-critical);
+}
+
+body .ledger-load-line.is-button {
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: none;
+    text-align: left;
+    cursor: pointer;
+}
+
+.ledger-load-actions {
+    display: flex;
+    gap: 10px;
+}
+
+body .ledger-load-actions > button,
+body .ledger-load-icon {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--fb-accent);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+body .ledger-load-icon {
+    color: var(--fb-muted);
+}
+
+body .ledger-load button:disabled {
+    cursor: default;
+    opacity: 0.5;
+}
+
+.ledger-load-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 16px 24px 8px;
+}
+
+.ledger-statement-table.is-loads .ledger-statement-account > .ledger-statement-muted {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-size: 12px;
 }

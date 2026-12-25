@@ -60,6 +60,7 @@ export const LEDGER_PAGE_SECTIONS = [
         title: 'menu.reports',
         icon: 'chart-line',
         items: [
+            ['load-finance.report.title', 'truck', 'reports.loads', 'ledger view load-finance'],
             ['menu.income-statement', 'chart-line', 'reports.income-statement'],
             ['menu.balance-sheet', 'scale-balanced', 'reports.balance-sheet'],
             ['menu.trial-balance', 'list-check', 'reports.trial-balance'],
@@ -327,6 +328,19 @@ export default {
                 onClick: (menuItem) => {
                     universe.transitionMenuItem('virtual', menuItem);
                 },
+            })
+        );
+
+        // What a load earns: price, carrier pay, rates, profit. Before Invoice, so its button shows first.
+        menuService.registerMenuItem(
+            'fleet-ops:component:order:details',
+            new MenuItem({
+                title: 'Money',
+                route: 'operations.orders.index.details.virtual',
+                component: new ExtensionComponent('@fleetbase/ledger-engine', 'load-finance'),
+                icon: 'sack-dollar',
+                slug: 'money',
+                permission: 'ledger view load-finance',
             })
         );
 

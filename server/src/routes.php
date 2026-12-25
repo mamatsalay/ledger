@@ -287,6 +287,21 @@ Route::prefix(config('ledger.api.routing.prefix', 'ledger'))->namespace('Fleetba
                                 $router->get('driver-cash', 'DriverCashController@summary');
 
                                 // ----------------------------------------------------------------
+                                // Load money (an order's price, carrier pay, other costs, profit)
+                                // ----------------------------------------------------------------
+                                $router->prefix('loads')->group(function ($router) {
+                                    $router->get('/', 'LoadFinanceController@index');
+                                    $router->get('{order}', 'LoadFinanceController@show');
+                                    $router->put('{order}', 'LoadFinanceController@update');
+                                    $router->post('{order}/invoice', 'LoadFinanceController@invoice');
+                                    $router->post('{order}/costs', 'LoadFinanceController@addCost');
+                                    $router->put('{order}/costs/{cost}', 'LoadFinanceController@updateCost');
+                                    $router->delete('{order}/costs/{cost}', 'LoadFinanceController@removeCost');
+                                    $router->post('{order}/costs/{cost}/payments', 'LoadFinanceController@pay');
+                                    $router->delete('{order}/costs/{cost}/payments/{payment}', 'LoadFinanceController@removePayment');
+                                });
+
+                                // ----------------------------------------------------------------
                                 // Search
                                 // ----------------------------------------------------------------
                                 $router->get('search', 'SearchController@search');

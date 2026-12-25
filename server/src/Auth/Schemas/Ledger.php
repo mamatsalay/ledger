@@ -60,6 +60,15 @@ class Ledger
             'actions' => ['transfer', 'credit', 'topup', 'payout', 'freeze', 'unfreeze', 'recalculate', 'export'],
         ],
 
+        // ── Loads ────────────────────────────────────────────────────────────────
+        // An order's price, carrier pay and profit: apart from invoices, so that whoever sends
+        // invoices does not have to see what a load earns.
+        [
+            'name'           => 'load-finance',
+            'actions'        => [],
+            'remove_actions' => ['create', 'delete', 'list', 'see', 'export', 'import'],
+        ],
+
         // ── Accounting ───────────────────────────────────────────────────────────
         [
             'name'    => 'account',
@@ -167,6 +176,7 @@ class Ledger
                 'see extension',
                 '* account',
                 '* journal',
+                '* load-finance',
                 'see transaction',
                 'list transaction',
                 'view transaction',
@@ -186,6 +196,7 @@ class Ledger
                 'view-ar-aging report',
                 'view-wallet-summary report',
                 'view-dashboard report',
+                'view load-finance',
                 'see invoice',
                 'list invoice',
                 'view invoice',
@@ -263,6 +274,7 @@ class Ledger
                 'view-ar-aging report',
                 'view-wallet-summary report',
                 'view-dashboard report',
+                'view load-finance',
                 'view accounting-sync',
             ],
         ],

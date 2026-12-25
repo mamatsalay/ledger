@@ -1,0 +1,243 @@
+<div class="ledger-load" data-test-load-finance {{did-update this.reload this.order.id}} ...attributes>
+    {{#if this.failed}}
+        <div class="ledger-iv-alert is-critical" role="alert" data-test-load-error>
+            <div>
+                <p>{{t "load-finance.failed"}}</p>
+                <button type="button" class="ledger-iv-alert-link" {{on "click" this.reload}}>{{t "load-finance.try-again"}}</button>
+            </div>
+        </div>
+    {{else if this.load}}
+        {{#let this.load.totals this.load.currency as |totals currency|}}
+            <dl class="ledger-ie-sum" data-test-load-totals>
+                <div><dt>{{t "load-finance.price"}}</dt><dd>{{if (eq totals.price null) "—" (format-currency totals.price currency)}}</dd></div>
+                <div><dt>{{t "load-finance.costs"}}</dt><dd>{{if (eq totals.cost null) "—" (format-currency totals.cost currency)}}</dd></div>
+                <div class="is-total {{if this.isLoss 'is-over'}}" data-test-load-profit>
+                    <dt>{{t "load-finance.profit"}}</dt>
+                    <dd>{{if (eq totals.profit null) "—" (format-currency totals.profit currency)}}{{#if totals.margin}} <small>{{totals.margin}}%</small>{{/if}}</dd>
+                </div>
+                <div><dt>{{t "load-finance.owed-to-us"}}</dt><dd>{{if (eq totals.owed_to_us null) "—" (format-currency totals.owed_to_us currency)}}</dd></div>
+                <div><dt>{{t "load-finance.owed-by-us"}}</dt><dd>{{if (eq totals.owed_by_us null) "—" (format-currency totals.owed_by_us currency)}}</dd></div>
+            </dl>
+        {{/let}}
+
+        {{#if this.load.missing_rates.length}}
+            <div class="ledger-iv-alert is-warn" role="status" data-test-missing-rates>
+                <FaIcon @icon="triangle-exclamation" @size="sm" aria-hidden="true" />
+                <p>{{t "load-finance.missing-rates" currencies=this.missingRates}}</p>
+            </div>
+        {{/if}}
+
+        <form class="ledger-load-part" aria-label={{t "load-finance.customer-pays"}} data-test-load-price {{on "submit" this.save}}>
+            <h3>{{t "load-finance.customer-pays"}}</h3>
+            <fieldset disabled={{not this.canUpdate}}>
+                <div class="ledger-load-amount">
+                    <div class="ledger-ie-field">
+                        <span class="ledger-ie-label">{{t "load-finance.price"}}</span>
+                        <MoneyInput
+                            class="w-full"
+                            @value={{this.startPrice}}
+                            @currency={{this.form.price_currency}}
+                            @onChange={{this.setPrice}}
+                            disabled={{not this.canUpdate}}
+                            aria-label={{t "load-finance.price"}}
+                            data-test-load-price-amount
+                        />
+                    </div>
+                    <label class="ledger-ie-field">
+                        <span class="ledger-ie-label">{{t "load-finance.currency"}}</span>
+                        <select class="form-select w-full" data-test-load-price-currency {{on "change" (fn this.setField "price_currency")}}>
+                            {{#each this.currencies as |code|}}
+                                <option value={{code}} selected={{eq code this.form.price_currency}}>{{code}}</option>
+                            {{/each}}
+                        </select>
+                    </label>
+                </div>
+                <label class="ledger-ie-field">
+                    <span class="ledger-ie-label">{{t "load-finance.count-profit-in"}}</span>
+                    <select class="form-select w-full" data-test-load-currency {{on "change" (fn this.setField "currency")}}>
+                        {{#each this.currencies as |code|}}
+                            <option value={{code}} selected={{eq code this.form.currency}}>{{code}}</option>
+                        {{/each}}
+                    </select>
+                </label>
+                {{#each this.rates key="key" as |row|}}
+                    <label class="ledger-ie-field" data-test-load-rate={{row.key}}>
+                        <span class="ledger-ie-label">{{t "load-finance.rate" of=row.of to=row.to}}</span>
+                        <input
+                            type="text"
+                            inputmode="decimal"
+                            class="form-input w-full {{if row.isBad 'is-invalid'}}"
+                            value={{row.rate}}
+                            aria-invalid={{if row.isBad "true" "false"}}
+                            {{on "input" (fn this.setRate row)}}
+                        />
+                        {{#if row.isBad}}
+                            <span class="ledger-load-problem" role="alert">{{t "load-finance.bad-rate"}}</span>
+                        {{else if row.isSuggested}}
+                            <span class="ledger-load-note">{{t "load-finance.suggested-rate"}}</span>
+                        {{/if}}
+                    </label>
+                {{/each}}
+                <label class="ledger-ie-field">
+                    <span class="ledger-ie-label">{{t "load-finance.notes"}}</span>
+                    <textarea class="form-input w-full" rows="2" maxlength="2000" value={{this.form.notes}} {{on "input" (fn this.setField "notes")}}></textarea>
+                </label>
+            </fieldset>
+            {{#if this.canUpdate}}
+                <div class="ledger-load-buttons">
+                    <Button @buttonType="submit" @type="primary" @size="sm" @text={{t "load-finance.save"}} @disabled={{not this.canSave}} data-test-load-save />
+                </div>
+            {{/if}}
+            {{#each this.load.invoices key="id" as |invoice|}}
+                <button type="button" class="ledger-load-line is-button" data-test-load-invoice={{invoice.number}} {{on "click" (fn this.openInvoice invoice)}}>
+                    <span><strong>{{t "load-finance.invoice" number=invoice.number}}</strong>
+                        <small>{{if invoice.due (t "load-finance.left" amount=(format-currency invoice.due invoice.currency)) (t "load-finance.paid-up")}}</small></span>
+                    <strong>{{format-currency invoice.billed invoice.currency}}</strong>
+                </button>
+            {{/each}}
+            {{#if this.canInvoice}}
+                <button type="button" class="ledger-ie-add" disabled={{or this.isBusy this.isDirty}} data-test-load-create-invoice {{on "click" this.invoice}}>{{t
+                        "load-finance.create-invoice"
+                    }}</button>
+                {{#if this.isDirty}}<span class="ledger-load-note">{{t "load-finance.save-first"}}</span>{{/if}}
+            {{/if}}
+        </form>
+
+        <section class="ledger-load-part">
+            <h3>{{t "load-finance.we-pay"}}</h3>
+            {{#each this.costs key="id" as |cost|}}
+                <div class="ledger-load-cost" data-test-load-cost={{cost.kind}}>
+                    <div class="ledger-load-line">
+                        <span><strong>{{t (concat "load-finance.kind." cost.kind)}}</strong>
+                            {{#if cost.payee}}<small>{{cost.payee}}</small>{{/if}}
+                            {{#if cost.description}}<small>{{cost.description}}</small>{{/if}}</span>
+                        <strong>{{format-currency cost.amount cost.currency}}</strong>
+                    </div>
+                    {{#each cost.payments key="id" as |payment|}}
+                        <div class="ledger-load-line is-payment" data-test-load-payment>
+                            <span>{{format-date-fns payment.paid_on "dd.MM.yyyy"}}{{#if payment.method}}
+                                    · {{t (concat "load-finance.method." payment.method)}}{{/if}}{{#if payment.reference}} · {{payment.reference}}{{/if}}</span>
+                            <span>−{{format-currency payment.amount cost.currency}}
+                                {{#if this.canUpdate}}
+                                    <button type="button" class="ledger-load-icon" aria-label={{t "load-finance.remove-payment"}} disabled={{this.isBusy}} {{on "click" (fn this.removePayment cost payment)}}><FaIcon
+                                            @icon="xmark"
+                                            @size="xs"
+                                        /></button>
+                                {{/if}}</span>
+                        </div>
+                    {{/each}}
+                    <div class="ledger-load-line is-payment {{if cost.is_overdue 'is-over'}}">
+                        <span data-test-load-cost-left>{{if cost.due (t "load-finance.left" amount=(format-currency cost.due cost.currency)) (t "load-finance.paid-up")}}{{#if (and cost.due cost.due_on)}}
+                                · {{t "load-finance.due" date=(format-date-fns cost.due_on "dd.MM.yyyy")}}{{/if}}</span>
+                        {{#if this.canUpdate}}
+                            <span class="ledger-load-actions">
+                                {{#if cost.due}}<button type="button" data-test-load-pay {{on "click" (fn this.pay cost)}}>{{t "load-finance.pay"}}</button>{{/if}}
+                                <button type="button" data-test-load-edit-cost {{on "click" (fn this.editCost cost)}}>{{t "load-finance.edit"}}</button>
+                                {{#unless cost.paid}}<button type="button" disabled={{this.isBusy}} data-test-load-remove-cost {{on "click" (fn this.removeCost cost)}}>{{t "load-finance.remove"}}</button>{{/unless}}
+                            </span>
+                        {{/if}}
+                    </div>
+                    {{#if cost.isPaying}}
+                        <form class="ledger-load-form" aria-label={{t "load-finance.record-payment"}} data-test-load-payment-form {{on "submit" this.savePayment}}>
+                            <div class="ledger-ic-grid">
+                                <div class="ledger-ie-field">
+                                    <span class="ledger-ie-label">{{t "load-finance.amount"}}</span>
+                                    <MoneyInput
+                                        class="w-full"
+                                        @value={{this.startPayment}}
+                                        @currency={{this.payment.currency}}
+                                        @onChange={{this.setPaymentAmount}}
+                                        aria-label={{t "load-finance.amount"}}
+                                        data-test-load-payment-amount
+                                    />
+                                </div>
+                                <label class="ledger-ie-field">
+                                    <span class="ledger-ie-label">{{t "load-finance.paid-on"}}</span>
+                                    <input type="date" class="form-input w-full" value={{this.payment.paid_on}} {{on "change" (fn this.setPaymentField "paid_on")}} />
+                                </label>
+                                <label class="ledger-ie-field">
+                                    <span class="ledger-ie-label">{{t "load-finance.how"}}</span>
+                                    <select class="form-select w-full" {{on "change" (fn this.setPaymentField "method")}}>
+                                        {{#each this.methods as |method|}}
+                                            <option value={{method}} selected={{eq method this.payment.method}}>{{t (concat "load-finance.method." method)}}</option>
+                                        {{/each}}
+                                    </select>
+                                </label>
+                                <label class="ledger-ie-field">
+                                    <span class="ledger-ie-label">{{t "load-finance.reference"}}</span>
+                                    <input type="text" class="form-input w-full" maxlength="255" value={{this.payment.reference}} {{on "input" (fn this.setPaymentField "reference")}} />
+                                </label>
+                            </div>
+                            {{#if this.paymentProblem}}<span class="ledger-load-problem" role="alert">{{this.paymentProblem}}</span>{{/if}}
+                            <div class="ledger-load-buttons">
+                                <Button @size="sm" @text={{t "load-finance.cancel"}} @onClick={{this.closePayment}} />
+                                <Button @buttonType="submit" @type="primary" @size="sm" @text={{t "load-finance.record-payment"}} @disabled={{not this.canPay}} data-test-load-payment-save />
+                            </div>
+                        </form>
+                    {{/if}}
+                </div>
+            {{else}}
+                <p class="ledger-load-note" data-test-load-no-costs>{{t "load-finance.no-costs"}}</p>
+            {{/each}}
+
+            {{#if this.cost}}
+                <form class="ledger-load-form" aria-label={{t "load-finance.we-pay"}} data-test-load-cost-form {{on "submit" this.saveCost}}>
+                    <div class="ledger-ic-grid">
+                        <label class="ledger-ie-field">
+                            <span class="ledger-ie-label">{{t "load-finance.what-for"}}</span>
+                            <select class="form-select w-full" data-test-load-cost-kind {{on "change" (fn this.setCostField "kind")}}>
+                                {{#each this.kinds as |kind|}}
+                                    <option value={{kind}} selected={{eq kind this.cost.kind}}>{{t (concat "load-finance.kind." kind)}}</option>
+                                {{/each}}
+                            </select>
+                        </label>
+                        <label class="ledger-ie-field">
+                            <span class="ledger-ie-label">{{t "load-finance.payee"}}</span>
+                            <input type="text" class="form-input w-full" maxlength="255" value={{this.cost.payee}} data-test-load-cost-payee {{on "input" (fn this.setCostField "payee")}} />
+                        </label>
+                    </div>
+                    <div class="ledger-load-amount">
+                        <div class="ledger-ie-field">
+                            <span class="ledger-ie-label">{{t "load-finance.amount"}}</span>
+                            <MoneyInput
+                                class="w-full"
+                                @value={{this.startCost}}
+                                @currency={{this.cost.currency}}
+                                @onChange={{this.setCostAmount}}
+                                aria-label={{t "load-finance.amount"}}
+                                data-test-load-cost-amount
+                            />
+                        </div>
+                        <label class="ledger-ie-field">
+                            <span class="ledger-ie-label">{{t "load-finance.currency"}}</span>
+                            <select class="form-select w-full" disabled={{gt this.cost.paid 0}} data-test-load-cost-currency {{on "change" (fn this.setCostField "currency")}}>
+                                {{#each this.currencies as |code|}}
+                                    <option value={{code}} selected={{eq code this.cost.currency}}>{{code}}</option>
+                                {{/each}}
+                            </select>
+                        </label>
+                    </div>
+                    <div class="ledger-ic-grid">
+                        <label class="ledger-ie-field">
+                            <span class="ledger-ie-label">{{t "load-finance.pay-by"}}</span>
+                            <input type="date" class="form-input w-full" value={{this.cost.due_on}} {{on "change" (fn this.setCostField "due_on")}} />
+                        </label>
+                        <label class="ledger-ie-field">
+                            <span class="ledger-ie-label">{{t "load-finance.details"}}</span>
+                            <input type="text" class="form-input w-full" maxlength="500" value={{this.cost.description}} {{on "input" (fn this.setCostField "description")}} />
+                        </label>
+                    </div>
+                    {{#if this.costProblem}}<span class="ledger-load-problem" role="alert">{{this.costProblem}}</span>{{/if}}
+                    <div class="ledger-load-buttons">
+                        <Button @size="sm" @text={{t "load-finance.cancel"}} @onClick={{this.closeCost}} />
+                        <Button @buttonType="submit" @type="primary" @size="sm" @text={{t "load-finance.save"}} @disabled={{not this.canSaveCost}} data-test-load-cost-save />
+                    </div>
+                </form>
+            {{else if this.canUpdate}}
+                <button type="button" class="ledger-ie-add" data-test-load-add-cost {{on "click" this.addCost}}>{{t "load-finance.add-cost"}}</button>
+            {{/if}}
+        </section>
+    {{else}}
+        <div class="flex items-center justify-center py-12"><Spinner /></div>
+    {{/if}}
+</div>

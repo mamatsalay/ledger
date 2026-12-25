@@ -93,6 +93,7 @@ class LedgerServiceProvider extends CoreServiceProvider
         $this->app->singleton(RevenueLifecycleService::class);
         $this->app->singleton(TalerRefundVerificationService::class);
         $this->app->singleton(DriverCashService::class);
+        $this->app->singleton(\Fleetbase\Ledger\Services\LoadFinanceService::class);
         $this->app->singleton(\Fleetbase\Ledger\Services\CreditNoteService::class);
 
         // Payment gateway system

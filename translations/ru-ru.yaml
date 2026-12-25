@@ -1408,7 +1408,87 @@ ledger-ui:
   investing-activities: Инвестиционная деятельность
   financing-activities-2: Финансовая деятельность
 
+load-finance:
+  price: Цена
+  costs: Расходы
+  profit: Прибыль
+  owed-to-us: Должен клиент
+  owed-by-us: Должны мы
+  failed: Не удалось загрузить деньги по этому грузу.
+  try-again: Повторить
+  missing-rates: 'Чтобы увидеть прибыль, укажите курс: {currencies}.'
+  customer-pays: Клиент платит нам
+  we-pay: Мы платим
+  currency: Валюта
+  count-profit-in: Считать прибыль в
+  rate: '1 {of} в {to}'
+  bad-rate: Введите число больше нуля.
+  suggested-rate: Последний использованный курс. Проверьте и сохраните.
+  notes: Заметки
+  save: Сохранить
+  saved: Сохранено
+  save-first: Сначала сохраните изменения.
+  invoice: 'Счёт {number}'
+  create-invoice: Создать счёт для клиента
+  left: 'Осталось оплатить: {amount}'
+  paid-up: Оплачено полностью
+  due: 'до {date}'
+  pay: Оплатить
+  edit: Изменить
+  remove: Удалить
+  remove-cost: Удалить этот расход?
+  remove-payment: Удалить эту оплату?
+  cannot-undo: Это действие нельзя отменить.
+  amount: Сумма
+  paid-on: Дата оплаты
+  how: Способ
+  reference: Номер документа
+  record-payment: Записать оплату
+  cancel: Отмена
+  no-costs: Расходов пока нет. Добавьте оплату перевозчику.
+  add-cost: Добавить расход
+  what-for: За что
+  payee: Кому
+  pay-by: Оплатить до
+  details: Подробности
+  less-than-paid: Уже оплачено больше этой суммы.
+  more-than-due: Это больше, чем осталось оплатить.
+  kind:
+    carrier: Перевозчик
+    customs: Таможня
+    border: Граница
+    fuel: Топливо
+    insurance: Страховка
+    storage: Хранение
+    other: Другое
+  method:
+    cash: Наличные
+    bank: Банковский перевод
+    card: Карта
+    other: Другое
+  report:
+    title: Прибыль по грузам
+    totals: Итого
+    loads: '{count, plural, one {# груз} few {# груза} many {# грузов} other {# груза}}'
+    without-profit: 'прибыль неизвестна: {count}'
+    show: Показать
+    filter:
+      all: Все
+      owed-to-us: Должен клиент
+      owed-by-us: Должны мы
+      overdue: Просрочено
+      incomplete: Прибыль неизвестна
+    partial: 'Показаны и посчитаны только последние грузы: {count}. Выберите период короче.'
+    load: Груз
+    customer: Клиент
+    carrier: Перевозчик
+    no-rate: 'нет курса: {currencies}'
+    no-price: нет цены
+    none-match: Подходящих грузов нет.
+    none: За этот период грузов нет.
 ledger-js:
+  money: Деньги
+  loads: Грузы
   widget-expenses: 'Расходы'
   widget-net-income: 'Чистая прибыль'
   widget-outstanding-ar: 'Долг клиентов'

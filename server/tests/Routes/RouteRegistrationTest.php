@@ -21,7 +21,7 @@ test('Ledger registers public API internal resource action settings search and r
         $routes
     );
 
-    expect($routes)->toHaveCount(124)
+    expect($routes)->toHaveCount(133)
         ->and($signatures)->toContain(
             'POST|webhooks/{driver}|WebhookController@handle',
             'GET|accounting/{provider}/callback|Public\AccountingCallbackController@handle',

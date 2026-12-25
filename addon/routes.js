@@ -90,6 +90,7 @@ export default buildRoutes(function () {
 
     // Reports
     this.route('reports', function () {
+        this.route('loads');
         this.route('income-statement');
         this.route('balance-sheet');
         this.route('trial-balance');
